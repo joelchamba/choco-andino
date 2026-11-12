@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "choco-andino": {
+      "root": "choco-andino",
+      "framework": "astro"
+    },
+    "backup_20261019_fase3": {
+      "root": "choco-andino/backup_20261019_fase3",
+      "framework": "astro"
+    },
+    "backup_20261027_fase4": {
+      "root": "choco-andino/backup_20261027_fase4",
+      "framework": "astro"
+    },
+    "backup_20261111_fase5_limpieza": {
+      "root": "choco-andino/backup_20261111_fase5_limpieza",
+      "framework": "astro"
+    }
+  },
+  "rewrites": []
+}
