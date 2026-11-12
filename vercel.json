@@ -1,29 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "astro"
-    },
-    "backup_20261019_fase3": {
-      "root": "backup_20261019_fase3",
-      "framework": "astro"
-    },
-    "backup_20261027_fase4": {
-      "root": "backup_20261027_fase4",
-      "framework": "astro"
-    },
-    "backup_20261111_fase5_limpieza": {
-      "root": "backup_20261111_fase5_limpieza",
-      "framework": "astro"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "app"
-      }
-    }
-  ]
+  "framework": "astro",
+  "buildCommand": "npm run build"
 }
