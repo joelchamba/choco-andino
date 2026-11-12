@@ -1,16 +1,22 @@
 {
   "name": "choco-andino",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": "22.x"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "seed": "node ./scripts/seed.cjs",
+    "test:db": "node ./scripts/test-database-and-api.cjs",
+    "astro": "astro"
+  },
   "dependencies": {
-    "@astrojs/vercel": "^11.0.21"
+    "@astrojs/vercel": "^11.0.21",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.0",
+    "tailwindcss": "^4.3.3"
   }
 }

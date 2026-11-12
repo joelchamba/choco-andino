@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
-// https://astro.build/config
+import tailwindcss from '@tailwindcss/vite';
+
 export default defineConfig({
-  adapter: vercel()
+  output: 'server',
+  adapter: vercel(),
+  vite: { plugins: [tailwindcss()] },
 });
