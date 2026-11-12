@@ -3,20 +3,25 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": "22.x"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "seed": "node ./scripts/seed.cjs",
+    "seed": "node --experimental-strip-types ./scripts/seed.mjs",
     "test:db": "node ./scripts/test-database-and-api.cjs",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.21",
+    "@neondatabase/serverless": "^1.2.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.0",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "dotenv": "^16.6.1"
   }
 }

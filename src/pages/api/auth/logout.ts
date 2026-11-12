@@ -6,7 +6,7 @@ export const prerender = false;
 export const POST: APIRoute = async ({ cookies, redirect }) => {
   const token = cookies.get('choco_session')?.value;
   if (token) {
-    deleteSession(token);
+    await deleteSession(token);
   }
 
   cookies.delete('choco_session', { path: '/' });
@@ -20,7 +20,7 @@ export const POST: APIRoute = async ({ cookies, redirect }) => {
 export const GET: APIRoute = async ({ cookies, redirect }) => {
   const token = cookies.get('choco_session')?.value;
   if (token) {
-    deleteSession(token);
+    await deleteSession(token);
   }
   cookies.delete('choco_session', { path: '/' });
   return redirect('/admin/login');

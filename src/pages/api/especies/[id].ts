@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ params }) => {
     return new Response(JSON.stringify({ ok: false, error: 'Identificador no proporcionado' }), { status: 400 });
   }
 
-  const especie = getSpeciesById(id);
+  const especie = await getSpeciesById(id);
   if (!especie) {
     return new Response(JSON.stringify({ ok: false, error: 'Especie no encontrada' }), { status: 404 });
   }
@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ params }) => {
 export const PUT: APIRoute = async ({ params, request, cookies }) => {
   // 1. Autorización del administrador
   const sessionToken = cookies.get('choco_session')?.value;
-  const user = verifySession(sessionToken);
+  const user = await verifySession(sessionToken);
   if (!user) {
     return new Response(
       JSON.stringify({ ok: false, error: 'No autorizado. Debes iniciar sesión como administrador.' }),
@@ -39,7 +39,7 @@ export const PUT: APIRoute = async ({ params, request, cookies }) => {
 
   try {
     const body = await request.json();
-    const updated = updateSpecies(id, body);
+    const updated = await updateSpecies(id, body);
 
     return new Response(
       JSON.stringify({
@@ -61,7 +61,7 @@ export const PUT: APIRoute = async ({ params, request, cookies }) => {
 export const DELETE: APIRoute = async ({ params, cookies }) => {
   // 1. Autorización del administrador
   const sessionToken = cookies.get('choco_session')?.value;
-  const user = verifySession(sessionToken);
+  const user = await verifySession(sessionToken);
   if (!user) {
     return new Response(
       JSON.stringify({ ok: false, error: 'No autorizado. Debes iniciar sesión como administrador.' }),
@@ -75,7 +75,7 @@ export const DELETE: APIRoute = async ({ params, cookies }) => {
   }
 
   try {
-    const deleted = deleteSpecies(id);
+    const deleted = await deleteSpecies(id);
     if (!deleted) {
       return new Response(JSON.stringify({ ok: false, error: 'La especie no existe o ya fue eliminada' }), { status: 404 });
     }

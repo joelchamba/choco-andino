@@ -26,7 +26,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       );
     }
 
-    const user = authenticateUser(username, password);
+    const user = await authenticateUser(username, password);
     if (!user) {
       return new Response(
         JSON.stringify({ ok: false, error: 'Usuario o contraseña incorrectos' }),
@@ -34,7 +34,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       );
     }
 
-    const sessionToken = createSession(user.id);
+    const sessionToken = await createSession(user.id);
 
     // Configurar cookie de sesión segura HTTP-only
     cookies.set('choco_session', sessionToken, {

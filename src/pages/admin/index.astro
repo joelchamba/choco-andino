@@ -7,13 +7,13 @@ export const prerender = false;
 
 // Protección estricta de ruta en el servidor
 const token = Astro.cookies.get('choco_session')?.value;
-const user = verifySession(token);
+const user = await verifySession(token);
 if (!user) {
   return Astro.redirect('/admin/login');
 }
 
-const especies = getAllSpecies();
-const counts = getCategoryCounts();
+const especies = await getAllSpecies();
+const counts = await getCategoryCounts();
 ---
 
 <Layout title="Panel de Administración | Catálogo Chocó Andino">

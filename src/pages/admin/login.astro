@@ -6,7 +6,7 @@ export const prerender = false;
 
 // Si ya tiene sesión activa, redirigir directo al panel
 const token = Astro.cookies.get('choco_session')?.value;
-const user = verifySession(token);
+const user = await verifySession(token);
 if (user) {
   return Astro.redirect('/admin');
 }

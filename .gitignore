@@ -26,3 +26,6 @@ pnpm-debug.log*
 choco-andino/
 data/*.db*
 public/uploads/
+.vercel
+.env*
+.env.local

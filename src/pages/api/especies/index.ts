@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ url }) => {
     const category = url.searchParams.get('categoria') || undefined;
     const search = url.searchParams.get('q') || undefined;
 
-    const especies = getAllSpecies({ category, search });
+    const especies = await getAllSpecies({ category, search });
     return new Response(JSON.stringify({ ok: true, count: especies.length, especies }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ url }) => {
 export const POST: APIRoute = async ({ request, cookies }) => {
   // 1. Autorización en el servidor
   const sessionToken = cookies.get('choco_session')?.value;
-  const user = verifySession(sessionToken);
+  const user = await verifySession(sessionToken);
   if (!user) {
     return new Response(
       JSON.stringify({ ok: false, error: 'No autorizado. Debes iniciar sesión como administrador.' }),
@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       distribucionPotencial: body.distribucionPotencial || undefined,
     };
 
-    const nuevaEspecie = createSpecies(input);
+    const nuevaEspecie = await createSpecies(input);
 
     return new Response(
       JSON.stringify({

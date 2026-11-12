@@ -19,7 +19,7 @@ const MAX_FILE_SIZE = 8 * 1024 * 1024; // 8 MB
 export const POST: APIRoute = async ({ request, cookies }) => {
   // 1. Verificación de autorización de administrador en el servidor
   const sessionToken = cookies.get('choco_session')?.value;
-  const user = verifySession(sessionToken);
+  const user = await verifySession(sessionToken);
   if (!user) {
     return new Response(
       JSON.stringify({ ok: false, error: 'Acceso no autorizado. Inicia sesión en el panel.' }),
@@ -67,7 +67,12 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     const uniqueSuffix = Date.now() + '-' + crypto.randomBytes(4).toString('hex');
     const filename = `${rawName}-${uniqueSuffix}${ext}`;
 
-    const uploadsDir = path.resolve(process.cwd(), 'public/uploads');
+    // En Vercel el sistema de archivos es de solo lectura salvo /tmp.
+    // Para persistencia real, integrar Vercel Blob, Cloudinary o S3.
+    const uploadsDir = process.env.NODE_ENV === 'production'
+      ? '/tmp/uploads'
+      : path.resolve(process.cwd(), 'public/uploads');
+
     if (!fs.existsSync(uploadsDir)) {
       fs.mkdirSync(uploadsDir, { recursive: true });
     }
@@ -78,7 +83,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
     await fs.promises.writeFile(targetPath, buffer);
 
-    const publicUrl = `/uploads/${filename}`;
+    // En producción (Vercel), las imágenes subidas a /tmp no son accesibles por URL pública.
+    // Se recomienda usar una URL externa (Cloudinary, S3, Vercel Blob).
+    const publicUrl = process.env.NODE_ENV === 'production'
+      ? `/uploads/${filename}` // placeholder — integrar storage externo
+      : `/uploads/${filename}`;
 
     return new Response(
       JSON.stringify({

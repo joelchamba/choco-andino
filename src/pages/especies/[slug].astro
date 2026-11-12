@@ -10,12 +10,12 @@ if (!slug) {
   return Astro.redirect('/#catalogo');
 }
 
-const especie = getSpeciesBySlug(slug);
+const especie = await getSpeciesBySlug(slug);
 if (!especie) {
   return Astro.redirect('/#catalogo');
 }
 
-const { prevEspecie, nextEspecie } = getAdjacentSpecies(slug);
+const { prevEspecie, nextEspecie } = await getAdjacentSpecies(slug);
 const d = especie.data;
 const esFlora = d.categoria === 'Flora';
 

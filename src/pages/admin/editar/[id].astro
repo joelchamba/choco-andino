@@ -7,7 +7,7 @@ export const prerender = false;
 
 // Verificación de sesión de administrador
 const token = Astro.cookies.get('choco_session')?.value;
-const user = verifySession(token);
+const user = await verifySession(token);
 if (!user) {
   return Astro.redirect('/admin/login');
 }
@@ -17,7 +17,7 @@ if (!id) {
   return Astro.redirect('/admin');
 }
 
-const especie = getSpeciesById(id);
+const especie = await getSpeciesById(id);
 if (!especie) {
   return Astro.redirect('/admin');
 }
