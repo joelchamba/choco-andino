@@ -18,8 +18,8 @@ import { getAllSpecies } from '../db/species';
 
 export const prerender = false;
 
-// 1. Obtención de especies directamente desde la base de datos SQLite
-const especies = getAllSpecies();
+// 1. Obtención de especies directamente desde la base de datos (con fallback seguro)
+const especies = (await getAllSpecies()) || [];
 
 // 2. Categorías oficiales del catálogo (5 categorías exactas + opción Todas)
 const categorias = ['Todas', 'Aves', 'Mamíferos', 'Anfibios', 'Insectos', 'Flora'];
