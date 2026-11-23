@@ -1,0 +1,578 @@
+---
+// src/components/Traductor.astro
+// Componente de Traducción Científica y Ecológica (Inglés ⇄ Español)
+// Diseñado para la plataforma educativa del Chocó Andino
+
+const ic = {
+  translate: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  swap: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M8 6V4h8v2"/>',
+  sparkles: '<path d="M9.9 2.9 11 6.7a2 2 0 0 0 1.3 1.3l3.8 1.1-3.8 1.1a2 2 0 0 0-1.3 1.3l-1.1 3.8-1.1-3.8a2 2 0 0 0-1.3-1.3L3.7 9.1 7.5 8a2 2 0 0 0 1.3-1.3z"/><path d="M19 14v4"/><path d="M17 16h4"/>',
+  speaker: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/>'
+};
+---
+
+<!-- =====================================================================
+     SECCIÓN: TRADUCTOR CIENTÍFICO Y EDUCATIVO (INGLÉS ⇄ ESPAÑOL)
+     - Ubicado en la página de inicio para acceso inmediato de los visitantes.
+     - Permite traducir textos biológicos, notas de campo y artículos de conservación.
+     ===================================================================== -->
+<section 
+  id="traductor" 
+  class="w-full bg-[var(--color-surface-alt,#f1ecd9)] py-16 md:py-20 px-4 sm:px-6 md:px-12 lg:px-16 border-b border-emerald-200 relative overflow-hidden z-10 shadow-sm scroll-mt-20"
+>
+  {/* Siluetas botánicas sutiles en el fondo */}
+  <div class="absolute -top-12 -left-12 w-80 h-80 text-[var(--color-sage,#8fb39b)] opacity-15 pointer-events-none rotate-45" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="currentColor">
+      <path d="M8 112C36 84 70 52 112 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path transform="translate(24 96) rotate(-105) scale(1.1)" d="M0 0C6-10 18-10 24 0C18 10 6 10 0 0z"/>
+      <path transform="translate(44 76) rotate(-105) scale(1.1)" d="M0 0C6-10 18-10 24 0C18 10 6 10 0 0z"/>
+      <path transform="translate(64 56) rotate(-105)" d="M0 0C6-10 18-10 24 0C18 10 6 10 0 0z"/>
+    </svg>
+  </div>
+  <div class="absolute -bottom-16 -right-16 w-88 h-88 text-[var(--color-sage,#8fb39b)] opacity-15 pointer-events-none -rotate-12" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c2 2 2.6 3.5 3.7 9.2A7 7 0 0 1 11 20z"/>
+    </svg>
+  </div>
+
+  <div class="w-full max-w-6xl mx-auto space-y-10 relative z-10">
+    
+    {/* Cabecera de la Sección */}
+    <div class="text-center space-y-3 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-accent-soft,#f6e7b8)] border border-[var(--color-accent,#d4a63a)]/70 text-[var(--color-deep,#14301f)] text-xs font-black uppercase tracking-wider shadow-sm">
+        <svg class="w-4 h-4 text-[var(--color-primary,#1e4d36)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.translate}></svg>
+        <span>Herramienta Educativa y Científica</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--color-ink,#1b2a22)] tracking-tight">
+        Traductor de Biodiversidad
+      </h2>
+
+      <p class="text-zinc-700 text-sm sm:text-base leading-relaxed">
+        Traduce al instante términos ecológicos, artículos científicos, notas de campo o información sobre la Reserva de Biosfera del Chocó Andino entre <strong>inglés y español</strong>.
+      </p>
+    </div>
+
+    {/* Consola Principal del Traductor */}
+    <div class="bg-white rounded-[32px] border border-emerald-200/90 shadow-2xl p-4 sm:p-6 md:p-8 space-y-6 relative overflow-hidden backdrop-blur-sm">
+      
+      {/* Barra Superior: Selector de Idiomas e Intercambio */}
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+        
+        {/* Controles de Idiomas */}
+        <div class="flex items-center gap-2 sm:gap-4 bg-emerald-50/80 p-1.5 sm:p-2 rounded-2xl border border-emerald-200 shadow-inner">
+          
+          {/* Idioma Origen */}
+          <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white text-[var(--color-ink,#1b2a22)] font-black text-xs sm:text-sm shadow-sm border border-emerald-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            <span id="labelSourceLang">Inglés (EN)</span>
+          </div>
+
+          {/* Botón de Intercambio */}
+          <button 
+            type="button" 
+            id="btnSwapLang" 
+            title="Intercambiar idiomas (Inglés ⇄ Español)"
+            aria-label="Intercambiar idiomas"
+            class="cho-btn w-10 h-10 rounded-xl bg-white hover:bg-[var(--color-primary,#1e4d36)] text-[var(--color-primary,#1e4d36)] hover:text-white flex items-center justify-center transition-all border border-emerald-200 shadow-sm cursor-pointer group"
+          >
+            <svg class="w-5 h-5 transform group-hover:rotate-180 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.swap}></svg>
+          </button>
+
+          {/* Idioma Destino */}
+          <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white text-[var(--color-ink,#1b2a22)] font-black text-xs sm:text-sm shadow-sm border border-emerald-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent,#d4a63a)]"></span>
+            <span id="labelTargetLang">Español (ES)</span>
+          </div>
+
+        </div>
+
+        {/* Botón para Limpiar Todo */}
+        <div class="flex items-center gap-2">
+          <button 
+            type="button" 
+            id="btnClearAll" 
+            title="Borrar todo el contenido"
+            class="cho-btn text-xs font-bold text-zinc-600 hover:text-rose-700 bg-zinc-50 hover:bg-rose-50 border border-zinc-200 hover:border-rose-200 px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 text-zinc-500 hover:text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.trash}></svg>
+            <span>Borrar todo</span>
+          </button>
+        </div>
+
+      </div>
+
+      {/* Grid de Dos Columnas: Entrada y Resultado */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        
+        {/* PANEL 1: ENTRADA DE TEXTO */}
+        <div class="flex flex-col bg-zinc-50/90 rounded-2xl p-4 border border-emerald-100 focus-within:border-[var(--color-secondary,#2e7d52)] focus-within:bg-white transition-all shadow-inner relative">
+          
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-200/80 text-xs font-bold text-zinc-600">
+            <span class="flex items-center gap-1.5 text-emerald-900">
+              <span id="badgeInputLang" class="font-black text-emerald-800 uppercase tracking-wider text-[11px]">Texto en Inglés</span>
+            </span>
+            <span id="charCounter" class="text-zinc-500 font-mono text-[11px]">0 / 2500</span>
+          </div>
+
+          <div class="relative flex-grow min-h-[170px] sm:min-h-[190px]">
+            <textarea 
+              id="txtSourceInput" 
+              placeholder="Escribe o pega aquí el texto en inglés (ej: The spectacled bear lives in the cloud forest of Ecuador)..."
+              maxlength="2500"
+              class="w-full h-full min-h-[170px] sm:min-h-[190px] bg-transparent resize-y text-zinc-900 text-sm sm:text-base leading-relaxed placeholder:text-zinc-400 focus:outline-none p-1"
+            ></textarea>
+
+            {/* Botón rápido para limpiar solo la entrada */}
+            <button 
+              type="button" 
+              id="btnClearInput" 
+              title="Borrar texto de entrada" 
+              class="hidden absolute top-1 right-1 w-7 h-7 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-700 items-center justify-center text-sm font-black transition-all cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+
+          {/* Barra de Acciones del Panel de Entrada */}
+          <div class="pt-3 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] text-zinc-500 hidden sm:inline">
+              Tip: Presiona <kbd class="px-1.5 py-0.5 rounded bg-zinc-200 text-zinc-700 font-mono text-[10px] font-bold">Ctrl + Enter</kbd> para traducir
+            </span>
+
+            <button 
+              type="button" 
+              id="btnTranslate" 
+              class="cho-btn ml-auto bg-[var(--color-primary,#1e4d36)] hover:bg-[var(--color-secondary,#2e7d52)] text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer border border-emerald-400/40"
+            >
+              <svg class="w-4 h-4 text-[var(--color-accent,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
+              <span>Traducir texto</span>
+              <span class="text-[var(--color-accent,#d4a63a)] font-bold">&rarr;</span>
+            </button>
+          </div>
+
+        </div>
+
+        {/* PANEL 2: RESULTADO DE LA TRADUCCIÓN */}
+        <div class="flex flex-col bg-emerald-50/50 rounded-2xl p-4 border border-emerald-200/80 relative shadow-inner">
+          
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-emerald-200/60 text-xs font-bold text-zinc-600">
+            <span class="flex items-center gap-1.5 text-emerald-900">
+              <span id="badgeOutputLang" class="font-black text-emerald-800 uppercase tracking-wider text-[11px]">Traducción en Español</span>
+            </span>
+
+            {/* Indicador de proveedor o estado */}
+            <span id="translationBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-emerald-800 border border-emerald-200 hidden">
+              Listo
+            </span>
+          </div>
+
+          {/* Área de Visualización del Resultado */}
+          <div class="relative flex-grow min-h-[170px] sm:min-h-[190px]">
+            
+            {/* Estado Vacío */}
+            <div id="outputPlaceholder" class="h-full min-h-[170px] flex flex-col items-center justify-center text-center text-zinc-500 p-4 space-y-2">
+              <div class="w-10 h-10 rounded-2xl bg-white text-emerald-600 flex items-center justify-center shadow-sm border border-emerald-200">
+                <svg class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ic.book}></svg>
+              </div>
+              <p class="text-xs sm:text-sm font-medium max-w-xs text-zinc-500">
+                La traducción aparecerá aquí al escribir tu texto y presionar el botón <strong>«Traducir texto»</strong>.
+              </p>
+            </div>
+
+            {/* Estado Cargando */}
+            <div id="outputLoading" class="hidden h-full min-h-[170px] flex flex-col items-center justify-center text-center p-6 space-y-3">
+              <div class="w-9 h-9 border-3 border-emerald-200 border-t-[var(--color-primary,#1e4d36)] rounded-full animate-spin"></div>
+              <p class="text-xs sm:text-sm font-bold text-emerald-900 animate-pulse">
+                Traduciendo texto científico con precisión ecológica...
+              </p>
+            </div>
+
+            {/* Estado con Texto Traducido */}
+            <div 
+              id="outputContainer" 
+              class="hidden h-full min-h-[170px] text-zinc-900 text-sm sm:text-base leading-relaxed p-1 overflow-y-auto max-h-[360px] whitespace-pre-wrap select-text font-medium"
+            ></div>
+
+          </div>
+
+          {/* Barra de Acciones del Panel de Resultado */}
+          <div class="pt-3 border-t border-emerald-200/60 flex flex-wrap items-center justify-between gap-2">
+            
+            <div class="flex items-center gap-2">
+              {/* Botón Escuchar Pronunciación (Speech Synthesis) */}
+              <button 
+                type="button" 
+                id="btnSpeakResult" 
+                title="Escuchar pronunciación del resultado"
+                class="cho-btn text-xs font-bold text-emerald-900 hover:text-white bg-white hover:bg-[var(--color-primary,#1e4d36)] border border-emerald-200 px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                disabled
+              >
+                <svg class="w-3.5 h-3.5 text-emerald-700 group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.speaker}></svg>
+                <span class="hidden sm:inline">Escuchar</span>
+              </button>
+            </div>
+
+            {/* Botón Copiar al Portapapeles */}
+            <button 
+              type="button" 
+              id="btnCopyResult" 
+              title="Copiar texto traducido al portapapeles"
+              class="cho-btn text-xs font-bold text-emerald-900 hover:text-white bg-white hover:bg-[var(--color-secondary,#2e7d52)] border border-emerald-200 px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ml-auto"
+              disabled
+            >
+              <span id="copyIcon">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.copy}></svg>
+              </span>
+              <span id="copyText">Copiar resultado</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Alerta de Error / Notificación */}
+      <div 
+        id="translatorError" 
+        class="hidden bg-rose-50 border border-rose-200 text-rose-900 p-3.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 shadow-sm transition-all animate-shake"
+        role="alert"
+      >
+        <svg class="w-4 h-4 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.alert}></svg>
+        <span id="translatorErrorMessage" class="font-medium">Ocurrió un error al traducir.</span>
+        <button type="button" id="btnCloseError" class="ml-auto text-rose-600 hover:text-rose-900 font-bold px-2 py-1">&times;</button>
+      </div>
+
+      {/* Ejemplos Rápidos de Prueba (Chips interactivos de 1 clic) */}
+      <div class="pt-2 border-t border-emerald-100 space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold text-zinc-600">
+          <span class="p-1 rounded-lg bg-emerald-100 text-emerald-800">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
+          </span>
+          <span>Textos sugeridos del Chocó Andino para probar en un clic:</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button 
+            type="button" 
+            class="sample-prompt cho-btn bg-emerald-50/70 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer text-left"
+            data-sample="The spectacled bear (Tremarctos ornatus) is the only living species of bear native to South America."
+          >
+            🐾 Oso de anteojos
+          </button>
+          
+          <button 
+            type="button" 
+            class="sample-prompt cho-btn bg-emerald-50/70 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer text-left"
+            data-sample="The Andean cock-of-the-rock gathers in leks deep inside the subtropical cloud forest."
+          >
+            🕊️ Gallo de la peña
+          </button>
+
+          <button 
+            type="button" 
+            class="sample-prompt cho-btn bg-emerald-50/70 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer text-left"
+            data-sample="Glass frogs and rain frogs are bioindicators of clean mountain streams and ecosystem health."
+          >
+            🐸 Ranas y bioindicadores
+          </button>
+
+          <button 
+            type="button" 
+            class="sample-prompt cho-btn bg-emerald-50/70 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer text-left"
+            data-sample="Epiphytes, orchids and bromeliads absorb atmospheric moisture directly from clouds and mist."
+          >
+            🌸 Orquídeas y flora epífita
+          </button>
+
+          <button 
+            type="button" 
+            class="sample-prompt cho-btn bg-emerald-50/70 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer text-left"
+            data-sample="Wildlife corridors protect ecological connectivity and water sources in the Chocó Andino biosphere reserve."
+          >
+            🛡️ Conservación y corredores
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Script Cliente: Controlador Interactivo del Traductor -->
+<script>
+  // Variables de Estado del Traductor
+  let currentSourceLang = 'en';
+  let currentTargetLang = 'es';
+  let isTranslating = false;
+
+  // Elementos del DOM
+  const txtSourceInput = document.getElementById('txtSourceInput') as HTMLTextAreaElement | null;
+  const btnTranslate = document.getElementById('btnTranslate');
+  const btnSwapLang = document.getElementById('btnSwapLang');
+  const btnClearAll = document.getElementById('btnClearAll');
+  const btnClearInput = document.getElementById('btnClearInput');
+  const btnCopyResult = document.getElementById('btnCopyResult') as HTMLButtonElement | null;
+  const btnSpeakResult = document.getElementById('btnSpeakResult') as HTMLButtonElement | null;
+  const copyText = document.getElementById('copyText');
+  const copyIcon = document.getElementById('copyIcon');
+
+  const charCounter = document.getElementById('charCounter');
+  const labelSourceLang = document.getElementById('labelSourceLang');
+  const labelTargetLang = document.getElementById('labelTargetLang');
+  const badgeInputLang = document.getElementById('badgeInputLang');
+  const badgeOutputLang = document.getElementById('badgeOutputLang');
+  const translationBadge = document.getElementById('translationBadge');
+
+  const outputPlaceholder = document.getElementById('outputPlaceholder');
+  const outputLoading = document.getElementById('outputLoading');
+  const outputContainer = document.getElementById('outputContainer');
+
+  const translatorError = document.getElementById('translatorError');
+  const translatorErrorMessage = document.getElementById('translatorErrorMessage');
+  const btnCloseError = document.getElementById('btnCloseError');
+
+  // Actualizar contador de caracteres
+  function updateCharCount() {
+    if (!txtSourceInput || !charCounter) return;
+    const len = txtSourceInput.value.length;
+    charCounter.textContent = `${len} / 2500`;
+    if (btnClearInput) {
+      if (len > 0) btnClearInput.classList.remove('hidden');
+      else btnClearInput.classList.add('hidden');
+    }
+  }
+
+  txtSourceInput?.addEventListener('input', updateCharCount);
+
+  // Mostrar / Ocultar Errores
+  function showError(msg: string) {
+    if (!translatorError || !translatorErrorMessage) return;
+    translatorErrorMessage.textContent = msg;
+    translatorError.classList.remove('hidden');
+  }
+
+  function hideError() {
+    if (!translatorError) return;
+    translatorError.classList.add('hidden');
+  }
+
+  btnCloseError?.addEventListener('click', hideError);
+
+  // Intercambiar Idiomas (EN ⇄ ES)
+  function swapLanguages() {
+    hideError();
+    const tempLang = currentSourceLang;
+    currentSourceLang = currentTargetLang;
+    currentTargetLang = tempLang;
+
+    // Actualizar etiquetas
+    const isEnToEs = currentSourceLang === 'en';
+    if (labelSourceLang) labelSourceLang.textContent = isEnToEs ? 'Inglés (EN)' : 'Español (ES)';
+    if (labelTargetLang) labelTargetLang.textContent = isEnToEs ? 'Español (ES)' : 'Inglés (EN)';
+    if (badgeInputLang) badgeInputLang.textContent = isEnToEs ? 'Texto en Inglés' : 'Texto en Español';
+    if (badgeOutputLang) badgeOutputLang.textContent = isEnToEs ? 'Traducción en Español' : 'Traducción en Inglés';
+    if (txtSourceInput) {
+      txtSourceInput.placeholder = isEnToEs 
+        ? 'Escribe o pega aquí el texto en inglés (ej: The spectacled bear lives in the cloud forest)...' 
+        : 'Escribe o pega aquí el texto en español (ej: El oso de anteojos vive en el bosque nublado)...';
+    }
+
+    // Si ya existe texto traducido, intercambiar el contenido de las cajas
+    const currentTranslated = outputContainer?.textContent?.trim() || '';
+    const currentSource = txtSourceInput?.value?.trim() || '';
+
+    if (currentTranslated && txtSourceInput) {
+      txtSourceInput.value = currentTranslated;
+      updateCharCount();
+      if (outputContainer) outputContainer.textContent = currentSource;
+    }
+  }
+
+  btnSwapLang?.addEventListener('click', swapLanguages);
+
+  // Limpiar Todo
+  function clearAll() {
+    hideError();
+    if (txtSourceInput) {
+      txtSourceInput.value = '';
+      updateCharCount();
+    }
+    if (outputContainer) {
+      outputContainer.textContent = '';
+      outputContainer.classList.add('hidden');
+    }
+    if (outputPlaceholder) outputPlaceholder.classList.remove('hidden');
+    if (outputLoading) outputLoading.classList.add('hidden');
+    if (translationBadge) translationBadge.classList.add('hidden');
+    if (btnCopyResult) btnCopyResult.disabled = true;
+    if (btnSpeakResult) btnSpeakResult.disabled = true;
+  }
+
+  btnClearAll?.addEventListener('click', clearAll);
+  btnClearInput?.addEventListener('click', () => {
+    if (txtSourceInput) {
+      txtSourceInput.value = '';
+      updateCharCount();
+      txtSourceInput.focus();
+    }
+  });
+
+  // Copiar Resultado al Portapapeles
+  async function copyResult() {
+    const text = outputContainer?.textContent?.trim();
+    if (!text) return;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback tradicional
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      // Feedback visual
+      if (copyText) copyText.textContent = '¡Copiado!';
+      if (copyIcon) copyIcon.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      btnCopyResult?.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-400');
+
+      setTimeout(() => {
+        if (copyText) copyText.textContent = 'Copiar resultado';
+        if (copyIcon) copyIcon.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+        btnCopyResult?.classList.remove('bg-emerald-100', 'text-emerald-900', 'border-emerald-400');
+      }, 2200);
+    } catch (err) {
+      showError('No se pudo copiar automáticamente. Puedes seleccionar el texto con el mouse.');
+    }
+  }
+
+  btnCopyResult?.addEventListener('click', copyResult);
+
+  // Escuchar pronunciación del resultado (SpeechSynthesis)
+  function speakResult() {
+    const text = outputContainer?.textContent?.trim();
+    if (!text || !('speechSynthesis' in window)) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = currentTargetLang === 'es' ? 'es-ES' : 'en-US';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  btnSpeakResult?.addEventListener('click', speakResult);
+
+  // Proceso Principal de Traducción
+  async function performTranslation() {
+    if (isTranslating) return;
+    hideError();
+
+    const text = txtSourceInput?.value?.trim() || '';
+    if (!text) {
+      showError('Por favor escribe o pega un texto antes de presionar traducir.');
+      txtSourceInput?.focus();
+      return;
+    }
+
+    isTranslating = true;
+    if (outputPlaceholder) outputPlaceholder.classList.add('hidden');
+    if (outputContainer) outputContainer.classList.add('hidden');
+    if (outputLoading) outputLoading.classList.remove('hidden');
+    if (btnTranslate) btnTranslate.setAttribute('disabled', 'true');
+    if (btnCopyResult) btnCopyResult.disabled = true;
+    if (btnSpeakResult) btnSpeakResult.disabled = true;
+
+    try {
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text,
+          sourceLang: currentSourceLang,
+          targetLang: currentTargetLang
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Error al comunicarse con el servicio de traducción.');
+      }
+
+      if (outputLoading) outputLoading.classList.add('hidden');
+      if (outputContainer) {
+        outputContainer.textContent = data.translatedText || '';
+        outputContainer.classList.remove('hidden');
+      }
+
+      if (translationBadge) {
+        translationBadge.textContent = data.provider === 'offline-glossary' ? 'Glosario Offline' : 'Traducido';
+        translationBadge.classList.remove('hidden');
+      }
+
+      if (btnCopyResult) btnCopyResult.disabled = false;
+      if (btnSpeakResult) btnSpeakResult.disabled = false;
+
+    } catch (err: any) {
+      if (outputLoading) outputLoading.classList.add('hidden');
+      if (outputPlaceholder) outputPlaceholder.classList.remove('hidden');
+      showError(err.message || 'No fue posible completar la traducción. Por favor verifica tu texto e intenta de nuevo.');
+    } finally {
+      isTranslating = false;
+      if (btnTranslate) btnTranslate.removeAttribute('disabled');
+    }
+  }
+
+  btnTranslate?.addEventListener('click', performTranslation);
+
+  // Atajo de teclado: Ctrl + Enter o Cmd + Enter en el textarea
+  txtSourceInput?.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      performTranslation();
+    }
+  });
+
+  // Ejemplos Rápidos de Prueba (Chips)
+  document.querySelectorAll('.sample-prompt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sampleText = (btn as HTMLElement).dataset.sample || '';
+      if (!sampleText || !txtSourceInput) return;
+
+      // Si el idioma actual no es inglés, restablecer a EN -> ES
+      if (currentSourceLang !== 'en') {
+        swapLanguages();
+      }
+
+      txtSourceInput.value = sampleText;
+      updateCharCount();
+      txtSourceInput.focus();
+
+      // Disparar traducción inmediata para agilidad en la defensa de tesis
+      performTranslation();
+    });
+  });
+</script>
+
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
+</style>

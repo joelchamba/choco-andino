@@ -9,6 +9,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Territorio from '../components/Territorio.astro';
+import Traductor from '../components/Traductor.astro';
 import SpeciesCard from '../components/SpeciesCard.astro';
 import AprendeModal from '../components/AprendeModal.astro';
 import FichaModal from '../components/FichaModal.astro';
@@ -17,8 +18,8 @@ import { getAllSpecies } from '../db/species';
 
 export const prerender = false;
 
-// 1. Obtención de especies directamente desde la base de datos PostgreSQL/Neon
-const especies = await getAllSpecies();
+// 1. Obtención de especies directamente desde la base de datos SQLite
+const especies = getAllSpecies();
 
 // 2. Categorías oficiales del catálogo (5 categorías exactas + opción Todas)
 const categorias = ['Todas', 'Aves', 'Mamíferos', 'Anfibios', 'Insectos', 'Flora'];
@@ -111,7 +112,13 @@ const secciones = [
     <Territorio />
 
     {/* =====================================================================
-         4. CATÁLOGO CIENTÍFICO DE BIODIVERSIDAD (5 CATEGORÍAS)
+         4. TRADUCTOR CIENTÍFICO Y ECOLÓGICO (INGLÉS ⇄ ESPAÑOL)
+         - Herramienta visible en portada para investigadores y estudiantes
+         ===================================================================== */}
+    <Traductor />
+
+    {/* =====================================================================
+         5. CATÁLOGO CIENTÍFICO DE BIODIVERSIDAD (5 CATEGORÍAS)
          ===================================================================== */}
     <section id="catalogo" class="w-full bg-[var(--color-background,#faf6ea)] py-20 px-6 md:px-12 lg:px-16 flex-grow z-10 relative overflow-hidden">
       
