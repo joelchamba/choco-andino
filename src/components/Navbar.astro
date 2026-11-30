@@ -87,6 +87,29 @@ const ic = {
       </a>
 
       {/* 3. ÚNICA OPCIÓN: PANEL DE ADMINISTRADOR */}
+      {/* Botón de Cambio de Idioma */}
+      <button id="langToggle" type="button" class="ml-auto ml-4 p-2 rounded-md bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-medium">
+        ES
+      </button>
+      <script>
+                const toggle = document.getElementById('langToggle');
+        if (toggle) {
+          const current = localStorage.getItem('lang') || 'es';
+          // Set page language attribute
+          document.documentElement.lang = current;
+          // Show current language on button
+          toggle.textContent = current.toUpperCase();
+          toggle.addEventListener('click', () => {
+            const cur = localStorage.getItem('lang') || 'es';
+            const newLang = cur === 'es' ? 'en' : 'es';
+            localStorage.setItem('lang', newLang);
+            document.documentElement.lang = newLang;
+            // Update button label before reload (optional)
+            toggle.textContent = newLang.toUpperCase();
+            location.reload();
+          });
+        }
+      </script>
       <a 
         href="/admin" 
         class="cho-btn hover:text-white transition-all flex items-center gap-2 bg-gradient-to-r from-emerald-900/90 to-teal-900/90 hover:from-emerald-800 hover:to-teal-800 border border-[var(--color-accent,#d4a63a)]/70 px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm min-h-[44px] text-[var(--color-accent,#d4a63a)] hover:shadow-xl"
