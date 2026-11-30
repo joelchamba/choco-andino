@@ -25,10 +25,10 @@ const ic = {
         </div>
         <div class="min-w-0">
           <h2 id="aprendeModalTitle" class="text-base md:text-lg font-black text-[var(--color-ink,#1b2a22)] flex items-center gap-2">
-            Asistente IA del Chocó Andino 
+            <span data-i18n="aprende.title">Asistente IA del Chocó Andino</span>
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent,#d4a63a)] animate-pulse shrink-0"></span>
           </h2>
-          <p class="text-xs text-[var(--color-secondary,#2e7d52)] font-bold">Explora la biodiversidad y aprende sobre la reserva</p>
+          <p class="text-xs text-[var(--color-secondary,#2e7d52)] font-bold" data-i18n="aprende.subtitle">Explora la biodiversidad y aprende sobre la reserva</p>
         </div>
       </div>
       
@@ -40,7 +40,7 @@ const ic = {
           class="cho-btn text-zinc-500 hover:text-red-600 text-xs font-bold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200 cursor-pointer transition-colors flex items-center gap-1 shadow-sm min-h-[40px]"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.trash}></svg> 
-          <span>Limpiar</span>
+          <span data-i18n="aprende.clear">Limpiar</span>
         </button>
         <button 
           id="closeAprende" 
@@ -57,7 +57,7 @@ const ic = {
     <div id="chatMessages" class="flex-grow overflow-y-auto py-4 space-y-4 pr-2 scroll-smooth">
       <div class="flex items-start gap-3">
         <div class="w-9 h-9 rounded-2xl bg-emerald-700 flex items-center justify-center text-white text-xs shrink-0 shadow-md">🌿</div>
-        <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl rounded-tl-sm text-sm text-zinc-800 max-w-[85%] leading-relaxed shadow-sm">
+        <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl rounded-tl-sm text-sm text-zinc-800 max-w-[85%] leading-relaxed shadow-sm" data-i18n="aprende.welcome">
           ¡Hola! Soy tu asistente del Chocó Andino 🌿 Puedo contarte sobre las especies del catálogo, la reserva y cómo protegerla. Elige una sugerencia o escribe tu pregunta.
         </div>
       </div>

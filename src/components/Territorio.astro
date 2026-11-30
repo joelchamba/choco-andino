@@ -22,18 +22,18 @@ const ic = {
     <div class="lg:col-span-6 space-y-6">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-accent-soft,#f6e7b8)] border border-[var(--color-accent,#d4a63a)]/60 text-[var(--color-deep,#14301f)] text-xs font-black uppercase tracking-wider">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.mountain}></svg> 
-        <span>Santuario Ecológico Andino</span>
+        <span data-i18n="territory.badge">Santuario Ecológico Andino</span>
       </div>
 
-      <h2 class="text-3xl md:text-4xl font-black text-[var(--color-ink,#1b2a22)] border-l-4 border-[var(--color-accent,#d4a63a)] pl-4 leading-tight">
+      <h2 class="text-3xl md:text-4xl font-black text-[var(--color-ink,#1b2a22)] border-l-4 border-[var(--color-accent,#d4a63a)] pl-4 leading-tight" data-i18n="territory.title">
         El territorio y su importancia vital
       </h2>
 
-      <p class="text-zinc-700 text-base leading-relaxed">
+      <p class="text-zinc-700 text-base leading-relaxed" data-i18n="territory.p1">
         Ubicado en el noroccidente de Quito, abarca más de 286 mil hectáreas de refugio ecológico desde los altos páramos andinos hasta la exuberante selva subtropical.
       </p>
 
-      <p class="text-zinc-700 text-base leading-relaxed">
+      <p class="text-zinc-700 text-base leading-relaxed" data-i18n="territory.p2">
         Es el hogar indispensable del oso andino, cientos de aves endémicas y comunidades locales dedicadas a la conservación sostenible y protección de fuentes hídricas.
       </p>
     </div>
@@ -47,7 +47,7 @@ const ic = {
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.mountain}></svg>
         </span>
         <span class="block text-3xl md:text-4xl font-black text-[var(--color-primary,#1e4d36)] mb-1 group-hover:scale-105 transition-transform">+286k</span>
-        <span class="text-xs md:text-sm text-zinc-700 font-bold">Hectáreas Protegidas</span>
+        <span class="text-xs md:text-sm text-zinc-700 font-bold" data-i18n="territory.stat1">Hectáreas Protegidas</span>
       </div>
 
       {/* Métrica 2: Aves */}
@@ -56,7 +56,7 @@ const ic = {
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.bird}></svg>
         </span>
         <span class="block text-3xl md:text-4xl font-black text-[var(--color-primary,#1e4d36)] mb-1 group-hover:scale-105 transition-transform">270+</span>
-        <span class="text-xs md:text-sm text-zinc-700 font-bold">Especies de Aves</span>
+        <span class="text-xs md:text-sm text-zinc-700 font-bold" data-i18n="territory.stat2">Especies de Aves</span>
       </div>
 
       {/* Métrica 3: Parroquias */}
@@ -65,7 +65,7 @@ const ic = {
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.tree}></svg>
         </span>
         <span class="block text-3xl md:text-4xl font-black text-[var(--color-primary,#1e4d36)] mb-1 group-hover:scale-105 transition-transform">6</span>
-        <span class="text-xs md:text-sm text-zinc-700 font-bold">Parroquias Rurales</span>
+        <span class="text-xs md:text-sm text-zinc-700 font-bold" data-i18n="territory.stat3">Parroquias Rurales</span>
       </div>
 
       {/* Métrica 4: UNESCO */}
@@ -74,7 +74,7 @@ const ic = {
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.globe}></svg>
         </span>
         <span class="block text-3xl md:text-4xl font-black text-[var(--color-primary,#1e4d36)] mb-1 group-hover:scale-105 transition-transform">UNESCO</span>
-        <span class="text-xs md:text-sm text-zinc-700 font-bold">Reserva de Biosfera</span>
+        <span class="text-xs md:text-sm text-zinc-700 font-bold" data-i18n="territory.stat4">Reserva de Biosfera</span>
       </div>
 
     </div>

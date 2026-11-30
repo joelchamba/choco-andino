@@ -44,7 +44,7 @@ const ic = {
     {/* Panel de Información y Atributos Científicos */}
     <div class="relative p-6 md:p-9 md:overflow-y-auto flex flex-col gap-5">
       <div class="relative">
-        <p class="text-[11px] font-bold tracking-widest text-[var(--color-secondary,#2e7d52)] uppercase mb-1.5">Ficha de especie &bull; Chocó Andino</p>
+        <p class="text-[11px] font-bold tracking-widest text-[var(--color-secondary,#2e7d52)] uppercase mb-1.5" data-i18n="ficha.eyebrow">Ficha de especie &bull; Chocó Andino</p>
         <h2 id="fichaNombre" class="text-3xl md:text-4xl font-black leading-tight text-[var(--color-ink,#1b2a22)] pr-12" data-f="nombre"></h2>
         <p class="cho-serif italic text-lg md:text-xl text-[var(--color-primary,#1e4d36)] mt-1 font-serif" data-f="cientifico"></p>
         <div class="mt-4 h-[3px] w-20 rounded-full bg-[var(--color-accent,#d4a63a)]"></div>
@@ -57,7 +57,7 @@ const ic = {
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.shield}></svg>
           </span>
           <div>
-            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">Estado de conservación</dt>
+            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider" data-i18n="ficha.conservation">Estado de conservación</dt>
             <dd class="mt-0.5">
               <span class="cho-estado inline-block text-xs font-black px-2.5 py-1 rounded-full border" data-f="estado" data-tono="neutro"></span>
             </dd>
@@ -70,7 +70,7 @@ const ic = {
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.mountain}></svg>
           </span>
           <div>
-            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">Hábitat</dt>
+            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider" data-i18n="ficha.habitat">Hábitat</dt>
             <dd class="text-sm font-semibold text-[var(--color-ink,#1b2a22)]" data-f="habitat"></dd>
           </div>
         </div>
@@ -81,7 +81,7 @@ const ic = {
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.leaf}></svg>
           </span>
           <div>
-            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">Alimentación</dt>
+            <dt class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider" data-i18n="ficha.diet">Alimentación</dt>
             <dd class="text-sm font-semibold text-[var(--color-ink,#1b2a22)]" data-f="alimentacion"></dd>
           </div>
         </div>

@@ -136,14 +136,14 @@ const secciones = [
         <div class="text-center space-y-4 max-w-3xl mx-auto">
           <div class="inline-flex items-center gap-2 bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-black px-4 py-1.5 rounded-full shadow-sm uppercase tracking-widest">
             <svg class="w-4 h-4 text-[var(--color-secondary,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.leaf}></svg> 
-            <span>CHOCÓ ANDINO DE PICHINCHA</span>
+            <span data-i18n="catalog.badge">CHOCÓ ANDINO DE PICHINCHA</span>
           </div>
 
-          <h2 class="text-4xl md:text-5xl font-black text-[var(--color-ink,#1b2a22)] tracking-tight">
+          <h2 class="text-4xl md:text-5xl font-black text-[var(--color-ink,#1b2a22)] tracking-tight" data-i18n="catalog.title">
             Catálogo de Biodiversidad
           </h2>
 
-          <p class="text-zinc-600 text-sm md:text-base leading-relaxed">
+          <p class="text-zinc-600 text-sm md:text-base leading-relaxed" data-i18n="catalog.subtitle">
             Conoce las especies emblemáticas que habitan en la Reserva de Biosfera del Chocó Andino. Explora sus fichas y mapas de distribución potencial.
           </p>
 
@@ -157,6 +157,7 @@ const secciones = [
                 type="text" 
                 id="searchInput" 
                 placeholder="Buscar especie por nombre científico o común..." 
+                data-i18n-placeholder="catalog.searchPlaceholder"
                 class="w-full bg-zinc-50 border border-emerald-100 rounded-2xl pl-11 pr-4 py-3 text-xs md:text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
               />
             </div>
@@ -173,7 +174,7 @@ const secciones = [
                   }`}
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconoCat(cat)}></svg>
-                  <span>{cat}</span>
+                  <span data-i18n={`cat.${cat}`}>{cat}</span>
                 </button>
               ))}
             </div>
@@ -192,8 +193,8 @@ const secciones = [
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={sec.icono}></svg>
                   </div>
                   <div>
-                    <h3 class="text-xl md:text-2xl font-black text-[var(--color-ink,#1b2a22)]">{sec.titulo}</h3>
-                    <p class="text-xs text-zinc-500 font-medium">{sec.sub}</p>
+                    <h3 class="text-xl md:text-2xl font-black text-[var(--color-ink,#1b2a22)]" data-i18n={`sec.${sec.cat}.title`}>{sec.titulo}</h3>
+                    <p class="text-xs text-zinc-500 font-medium" data-i18n={`sec.${sec.cat}.sub`}>{sec.sub}</p>
                   </div>
                 </div>
               </div>
@@ -213,10 +214,10 @@ const secciones = [
                 <span class="relative z-10 text-[var(--color-accent,#d4a63a)]">
                   <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic.leaf}></svg>
                 </span>
-                <h3 class="relative z-10 text-2xl md:text-3xl font-black italic tracking-tight max-w-2xl">
+                <h3 class="relative z-10 text-2xl md:text-3xl font-black italic tracking-tight max-w-2xl" data-i18n="catalog.bannerQuote">
                   “Conocer nuestra biodiversidad es el primer paso para protegerla”
                 </h3>
-                <p class="relative z-10 text-xs md:text-sm text-emerald-200 font-medium">
+                <p class="relative z-10 text-xs md:text-sm text-emerald-200 font-medium" data-i18n="catalog.bannerSub">
                   Reserva de la Biosfera del Chocó Andino de Pichincha &bull; UNESCO
                 </p>
               </div>
@@ -225,7 +226,7 @@ const secciones = [
         ))}
 
         {/* Mensaje de Sin Resultados */}
-        <div id="noResults" class="hidden text-center py-16 text-zinc-500 text-sm font-medium">
+        <div id="noResults" class="hidden text-center py-16 text-zinc-500 text-sm font-medium" data-i18n="catalog.noResults">
           No se encontraron especies que coincidan con la búsqueda.
         </div>
 

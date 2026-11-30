@@ -34,7 +34,7 @@
 
   {/* Indicador lateral para explorar */}
   <a href="#catalogo" class="cho-scroll absolute left-6 xl:left-10 bottom-36 z-20 hidden lg:flex flex-col items-center gap-3 text-[#f4efe0] text-xs font-semibold" aria-label="Explorar el catálogo de biodiversidad">
-    <span class="tracking-widest" style="writing-mode: vertical-rl;">Explora</span>
+    <span class="tracking-widest" style="writing-mode: vertical-rl;" data-i18n="hero.exploreSide">Explora</span>
     <span class="cho-scroll-line"></span>
   </a>
 
@@ -42,14 +42,14 @@
   <div class="relative z-20 text-center max-w-4xl mx-auto px-6 space-y-4 pb-64 md:pb-28">
     <span style="--d:.05s" class="cho-in inline-flex items-center gap-2 bg-emerald-950/90 text-emerald-100 text-xs font-black px-5 py-2.5 rounded-full border border-[var(--color-accent,#d4a63a)]/80 uppercase tracking-widest shadow-2xl backdrop-blur-md">
       <svg class="w-4 h-4 text-[var(--color-accent,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c2 2 2.6 3.5 3.7 9.2A7 7 0 0 1 11 20z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/><path d="M12 11c-2 2-3 4-3 6"/></svg> 
-      <span>Reserva de la Biosfera UNESCO</span>
+      <span data-i18n="hero.badge">Reserva de la Biosfera UNESCO</span>
       <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent,#d4a63a)] animate-pulse"></span>
       <span>Chocó Andino</span>
     </span>
     
     <h1 class="cho-title text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white drop-shadow-2xl">
-      <span class="cho-title-top cho-in" style="--d:.15s">SANTUARIO NATURAL DE PICHINCHA</span>
-      <span class="cho-title-main cho-in text-[var(--color-accent,#d4a63a)]" style="--d:.3s">VIVE NUESTRA BIODIVERSIDAD</span>
+      <span class="cho-title-top cho-in" style="--d:.15s" data-i18n="hero.titleTop">SANTUARIO NATURAL DE PICHINCHA</span>
+      <span class="cho-title-main cho-in text-[var(--color-accent,#d4a63a)]" style="--d:.3s" data-i18n="hero.titleMain">VIVE NUESTRA BIODIVERSIDAD</span>
     </h1>
 
     {/* Divisor ornamental */}
@@ -61,14 +61,14 @@
       <span class="cho-rule"></span>
     </div>
 
-    <p style="--d:.55s" class="cho-sub cho-in text-base sm:text-lg md:text-xl text-zinc-100 font-medium drop-shadow-md max-w-2xl mx-auto leading-relaxed">
+    <p style="--d:.55s" class="cho-sub cho-in text-base sm:text-lg md:text-xl text-zinc-100 font-medium drop-shadow-md max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
       Descubre las 40 especies emblemáticas y el tesoro natural vivo del noroccidente de Pichincha
     </p>
 
     {/* Frase inspiradora */}
     <div style="--d:.65s" class="cho-in max-w-2xl mx-auto bg-black/45 backdrop-blur-md border border-[var(--color-accent,#d4a63a)]/40 px-5 py-2.5 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-xs sm:text-sm text-emerald-100 font-medium">
       <span class="text-base text-[var(--color-accent,#d4a63a)] font-serif select-none">❝</span>
-      <p class="italic text-center">Conocer nuestra biodiversidad es el primer paso para protegerla y convivir en armonía con la naturaleza.</p>
+      <p class="italic text-center" data-i18n="hero.quote">Conocer nuestra biodiversidad es el primer paso para protegerla y convivir en armonía con la naturaleza.</p>
       <span class="text-base text-[var(--color-accent,#d4a63a)] font-serif select-none">❞</span>
     </div>
 
@@ -79,7 +79,7 @@
         class="cho-btn bg-[var(--color-secondary,#2e7d52)] hover:bg-emerald-600 text-white font-black px-6 py-3.5 rounded-2xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-emerald-400/40"
       >
         <svg class="w-4 h-4 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c2 2 2.6 3.5 3.7 9.2A7 7 0 0 1 11 20z"/></svg>
-        Explorar Catálogo (40 Especies)
+        <span data-i18n="hero.ctaCatalog">Explorar Catálogo (40 Especies)</span>
         <span class="text-[var(--color-accent,#d4a63a)]">&rarr;</span>
       </a>
       <button 
@@ -87,7 +87,7 @@
         class="js-open-aprende cho-btn bg-black/55 hover:bg-black/75 text-emerald-100 hover:text-white font-bold px-6 py-3.5 rounded-2xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-emerald-500/40 backdrop-blur-md cursor-pointer"
       >
         <svg class="w-4 h-4 text-[var(--color-accent,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 2.9 11 6.7a2 2 0 0 0 1.3 1.3l3.8 1.1-3.8 1.1a2 2 0 0 0-1.3 1.3l-1.1 3.8-1.1-3.8a2 2 0 0 0-1.3-1.3L3.7 9.1 7.5 8a2 2 0 0 0 1.3-1.3z"/></svg>
-        Preguntar al Asistente IA
+        <span data-i18n="hero.ctaAssistant">Preguntar al Asistente IA</span>
       </button>
 
     </div>
@@ -103,8 +103,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
         </div>
         <div>
-          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold">Catálogo</span>
-          <span class="text-xs font-black tracking-wide text-zinc-900">COLECCIÓN DE 40 ESPECIES</span>
+          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold" data-i18n="hero.card1Tag">Catálogo</span>
+          <span class="text-xs font-black tracking-wide text-zinc-900" data-i18n="hero.card1Title">COLECCIÓN DE 40 ESPECIES</span>
         </div>
       </div>
       <span class="w-7 h-7 rounded-full bg-zinc-100 flex items-center justify-center text-xs text-zinc-600 group-hover:bg-[var(--color-secondary,#2e7d52)] group-hover:text-white transition-colors">&gt;</span>
@@ -117,8 +117,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
         </div>
         <div>
-          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold">Aprende</span>
-          <span class="text-xs font-black tracking-wide text-zinc-900">ASISTENTE INTERACTIVO IA</span>
+          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold" data-i18n="hero.card2Tag">Aprende</span>
+          <span class="text-xs font-black tracking-wide text-zinc-900" data-i18n="hero.card2Title">ASISTENTE INTERACTIVO IA</span>
         </div>
       </div>
       <span class="w-7 h-7 rounded-full bg-zinc-100 flex items-center justify-center text-xs text-zinc-600 group-hover:bg-[var(--color-secondary,#2e7d52)] group-hover:text-white transition-colors">&gt;</span>
@@ -131,8 +131,8 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/><path d="M2 12h20"/></svg>
         </div>
         <div>
-          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold">Distribución</span>
-          <span class="text-xs font-black tracking-wide text-zinc-900">MAPAS Y NICHOS ECOLÓGICOS</span>
+          <span class="block text-[10px] uppercase tracking-widest text-[var(--color-secondary,#2e7d52)] font-bold" data-i18n="hero.card3Tag">Distribución</span>
+          <span class="text-xs font-black tracking-wide text-zinc-900" data-i18n="hero.card3Title">MAPAS Y NICHOS ECOLÓGICOS</span>
         </div>
       </div>
       <span class="w-7 h-7 rounded-full bg-zinc-100 flex items-center justify-center text-xs text-zinc-600 group-hover:bg-[var(--color-secondary,#2e7d52)] group-hover:text-white transition-colors">&gt;</span>

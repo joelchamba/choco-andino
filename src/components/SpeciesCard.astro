@@ -41,7 +41,7 @@ const iconoCat = (cat: string) =>
     />
     <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-emerald-950 text-[10px] font-black px-3 py-1 rounded-full border border-emerald-200 shadow-md inline-flex items-center gap-1.5 uppercase tracking-wider">
       <svg class="w-3.5 h-3.5 text-[var(--color-secondary,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconoCat(d.categoria)}></svg>
-      {d.categoria}
+      <span data-i18n={`cat.${d.categoria}`}>{d.categoria}</span>
     </span>
   </div>
 
@@ -58,17 +58,17 @@ const iconoCat = (cat: string) =>
 
     <div class="space-y-1.5 text-xs text-zinc-600 pt-3 border-t border-emerald-50 mt-auto">
       <p>
-        <strong class="text-zinc-500 font-bold">Conservación:</strong> 
+        <strong class="text-zinc-500 font-bold" data-i18n="card.conservation">Conservación:</strong> 
         <span class="text-amber-800 font-semibold">{d.estadoConservacion}</span>
       </p>
       <p class="truncate" title={d.habitat}>
-        <strong class="text-zinc-500 font-bold">Hábitat:</strong> {d.habitat}
+        <strong class="text-zinc-500 font-bold" data-i18n="card.habitat">Hábitat:</strong> {d.habitat}
       </p>
 
       {/* Botón de acción hacia la ficha completa */}
       <div class="pt-2">
         <span class="btn-ficha-completa w-full inline-flex items-center justify-between text-xs font-bold text-emerald-800 group-hover:text-white bg-emerald-50 group-hover:bg-[var(--color-primary,#1e4d36)] px-3.5 py-2.5 rounded-xl transition-all border border-emerald-200/80 group-hover:border-transparent shadow-sm">
-          <span>Ver ficha completa</span>
+          <span data-i18n="card.viewMore">Ver ficha completa</span>
           <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
         </span>
       </div>

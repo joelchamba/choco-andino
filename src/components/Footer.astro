@@ -35,45 +35,45 @@ const ic = {
         </div>
       </div>
 
-      <p class="text-xs sm:text-sm text-emerald-200/90 leading-relaxed max-w-sm">
+      <p class="text-xs sm:text-sm text-emerald-200/90 leading-relaxed max-w-sm" data-i18n="footer.desc">
         Plataforma académica y de divulgación científica dedicada a la conservación y estudio de las especies de la Reserva de la Biosfera del Chocó Andino.
       </p>
 
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/70 border border-[var(--color-accent,#d4a63a)]/50 text-[var(--color-accent,#d4a63a)] text-[11px] font-bold">
-        <span>Reserva de Biosfera UNESCO</span>
+        <span data-i18n="nav.unesco">Reserva de Biosfera UNESCO</span>
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent,#d4a63a)] animate-pulse"></span>
-        <span class="text-emerald-300 font-medium">Desde 2018</span>
+        <span class="text-emerald-300 font-medium" data-i18n="footer.since">Desde 2018</span>
       </div>
     </div>
 
     {/* Columna 2: Navegación Rápida */}
     <div class="md:col-span-4 space-y-3">
-      <h3 class="text-xs font-black uppercase tracking-widest text-[var(--color-accent,#d4a63a)] border-b border-emerald-800/80 pb-2">
+      <h3 class="text-xs font-black uppercase tracking-widest text-[var(--color-accent,#d4a63a)] border-b border-emerald-800/80 pb-2" data-i18n="footer.navTitle">
         Navegación del Proyecto
       </h3>
       <ul class="space-y-2 text-sm text-emerald-100">
         <li>
           <a href="#catalogo" class="hover:text-[var(--color-accent,#d4a63a)] transition-colors inline-flex items-center gap-2">
             <span class="text-emerald-500">&rsaquo;</span>
-            <span>Catálogo de 40 Especies</span>
+            <span data-i18n="footer.navCatalog">Catálogo de 40 Especies</span>
           </a>
         </li>
         <li>
           <button type="button" class="js-open-aprende hover:text-[var(--color-accent,#d4a63a)] transition-colors inline-flex items-center gap-2 text-left cursor-pointer">
             <span class="text-emerald-500">&rsaquo;</span>
-            <span>Asistente Interactivo IA (Aprende)</span>
+            <span data-i18n="footer.navAssistant">Asistente Interactivo IA (Aprende)</span>
           </button>
         </li>
         <li>
           <a href="#traductor" class="hover:text-[var(--color-accent,#d4a63a)] transition-colors inline-flex items-center gap-2">
             <span class="text-emerald-500">&rsaquo;</span>
-            <span>Traductor Científico (Inglés ⇄ Español)</span>
+            <span data-i18n="footer.navTranslator">Traductor Científico (Inglés ⇄ Español)</span>
           </a>
         </li>
         <li>
           <a href="/admin" class="hover:text-[var(--color-accent,#d4a63a)] transition-colors inline-flex items-center gap-2">
             <span class="text-emerald-500">&rsaquo;</span>
-            <span>Panel de administrador</span>
+            <span data-i18n="footer.navAdmin">Panel de administrador</span>
           </a>
         </li>
       </ul>
@@ -81,13 +81,13 @@ const ic = {
 
     {/* Columna 3: Información de Tesis y Defensa */}
     <div class="md:col-span-3 space-y-3">
-      <h3 class="text-xs font-black uppercase tracking-widest text-[var(--color-accent,#d4a63a)] border-b border-emerald-800/80 pb-2">
+      <h3 class="text-xs font-black uppercase tracking-widest text-[var(--color-accent,#d4a63a)] border-b border-emerald-800/80 pb-2" data-i18n="footer.thesisTitle">
         Presentación de Tesis
       </h3>
       <div class="text-xs text-emerald-200/80 space-y-1.5 leading-relaxed">
-        <p class="font-bold text-white">Aplicación Web Educativa sobre Biodiversidad</p>
-        <p>Desarrollada con Astro, JavaScript, SQLite y Leaflet.</p>
-        <p class="text-[11px] text-emerald-400">Diseño responsive adaptable a móviles, tabletas y computadoras.</p>
+        <p class="font-bold text-white" data-i18n="footer.thesisApp">Aplicación Web Educativa sobre Biodiversidad</p>
+        <p data-i18n="footer.thesisTech">Desarrollada con Astro, JavaScript, SQLite y Leaflet.</p>
+        <p class="text-[11px] text-emerald-400" data-i18n="footer.thesisResp">Diseño responsive adaptable a móviles, tabletas y computadoras.</p>
       </div>
     </div>
 
@@ -95,7 +95,7 @@ const ic = {
 
   {/* Barra de Derechos y Créditos */}
   <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-emerald-900/60 flex flex-col sm:flex-row justify-between items-center text-xs text-emerald-400 gap-3 text-center sm:text-left">
-    <p>&copy; {new Date().getFullYear()} Chocó Andino de Pichincha &bull; Proyecto Educativo y Científico.</p>
-    <p class="text-[11px] text-emerald-500">Diseñado para la conservación y divulgación de la Reserva de Biosfera.</p>
+    <p>&copy; {new Date().getFullYear()} <span data-i18n="footer.copy">Chocó Andino de Pichincha &bull; Proyecto Educativo y Científico.</span></p>
+    <p class="text-[11px] text-emerald-500" data-i18n="footer.credits">Diseñado para la conservación y divulgación de la Reserva de Biosfera.</p>
   </div>
 </footer>

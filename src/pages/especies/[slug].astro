@@ -80,16 +80,25 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           class="text-emerald-100 hover:text-white transition-all font-bold inline-flex items-center gap-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-3.5 py-1.5 rounded-xl border border-emerald-700/50 shadow-sm"
         >
           <svg class="w-3.5 h-3.5 text-[var(--cho-gold,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic.arrowLeft}></svg>
-          Volver al Catálogo
+          <span data-i18n="nav.backCatalog">Volver al Catálogo</span>
         </a>
         <span class="text-emerald-700 hidden sm:inline">•</span>
-        <span class="text-emerald-300 font-semibold hidden sm:inline">{d.categoria}</span>
+        <span class="text-emerald-300 font-semibold hidden sm:inline" data-i18n={`cat.${d.categoria}`}>{d.categoria}</span>
         <span class="text-emerald-700 hidden md:inline">•</span>
         <span class="text-emerald-100 font-medium truncate max-w-[200px] sm:max-w-xs">{d.nombre}</span>
       </div>
 
       <div class="flex items-center gap-3 text-[11px] tracking-wider text-emerald-200 font-bold uppercase">
-        <span class="hidden md:inline text-emerald-300">Reserva de Biosfera UNESCO</span>
+        <button 
+          id="langToggle" 
+          type="button" 
+          class="js-lang-toggle cursor-pointer px-2.5 py-1 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-600/50 text-white text-[11px] font-black tracking-wider flex items-center gap-1 transition-all"
+          title="Cambiar idioma (ES / EN)"
+        >
+          <span class="text-[var(--cho-gold,#d4a63a)]">🌐</span>
+          <span class="js-lang-label">ES</span>
+        </button>
+        <span class="hidden md:inline text-emerald-300" data-i18n="nav.unesco">Reserva de Biosfera UNESCO</span>
         <span class="w-2 h-2 rounded-full bg-[var(--cho-gold,#d4a63a)] animate-pulse"></span>
         <span class="text-white">Chocó Andino</span>
       </div>
