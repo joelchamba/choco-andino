@@ -20,6 +20,16 @@ if (user) {
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-200/30 rounded-full blur-[120px] pointer-events-none"></div>
 
     <div class="w-full max-w-md relative z-10 space-y-6">
+      <div class="flex justify-end">
+        <button 
+          type="button" 
+          class="js-lang-toggle cursor-pointer px-3 py-1.5 rounded-xl bg-[var(--cho-deep,#14301f)] hover:bg-emerald-800 border border-emerald-700/50 text-white text-xs font-black tracking-wider flex items-center gap-1.5 shadow-sm transition-all"
+          title="Cambiar idioma (ES / EN)"
+        >
+          <span class="text-[var(--cho-gold,#d4a63a)]">🌐</span>
+          <span class="js-lang-label">ES</span>
+        </button>
+      </div>
       
       {/* Encabezado e Isotipo */}
       <div class="text-center space-y-2">
@@ -30,10 +40,10 @@ if (user) {
             <path d="M12 11c-2 2-3 4-3 6"></path>
           </svg>
         </a>
-        <h1 class="text-2xl sm:text-3xl font-black text-[var(--cho-deep,#14301f)] tracking-tight">
+        <h1 class="text-2xl sm:text-3xl font-black text-[var(--cho-deep,#14301f)] tracking-tight" data-i18n="admin.loginTitle">
           Panel de Administración
         </h1>
-        <p class="text-xs sm:text-sm text-zinc-600 font-medium">
+        <p class="text-xs sm:text-sm text-zinc-600 font-medium" data-i18n="admin.loginSubtitle">
           Gestión del Catálogo de Biodiversidad del Chocó Andino
         </p>
       </div>
@@ -46,7 +56,7 @@ if (user) {
         <form id="loginForm" class="space-y-4">
           
           <div class="space-y-1.5">
-            <label for="username" class="block text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]">
+            <label for="username" class="block text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]" data-i18n="admin.username">
               Usuario Administrador
             </label>
             <div class="relative">
@@ -69,7 +79,7 @@ if (user) {
           </div>
 
           <div class="space-y-1.5">
-            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]">
+            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]" data-i18n="admin.password">
               Contraseña
             </label>
             <div class="relative">
@@ -96,7 +106,7 @@ if (user) {
             id="submitBtn"
             class="w-full min-h-[48px] bg-[var(--cho-forest,#1e4d36)] hover:bg-[var(--cho-deep,#14301f)] text-white font-black py-3 px-6 rounded-2xl text-sm transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer mt-2"
           >
-            <span>Iniciar Sesión</span>
+            <span data-i18n="admin.signIn">Iniciar Sesión</span>
             <svg class="w-4 h-4 text-[var(--cho-gold,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
@@ -106,10 +116,10 @@ if (user) {
         </form>
 
         <div class="pt-2 border-t border-emerald-100 flex items-center justify-between text-xs text-zinc-500">
-          <a href="/" class="hover:text-[var(--cho-forest,#1e4d36)] font-bold transition-colors inline-flex items-center gap-1">
+          <a href="/" class="hover:text-[var(--cho-forest,#1e4d36)] font-bold transition-colors inline-flex items-center gap-1" data-i18n="admin.backPublic">
             &larr; Volver a la web pública
           </a>
-          <span class="text-emerald-700 font-medium">Acceso Seguro</span>
+          <span class="text-emerald-700 font-medium" data-i18n="admin.protectedNote">Acceso Seguro</span>
         </div>
 
       </div>

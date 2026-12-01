@@ -2,6 +2,7 @@
 // src/components/SpeciesCard.astro
 // Componente reutilizable para las tarjetas de especies del catálogo
 import type { Especie } from '../data/especies';
+import { speciesEn } from '../i18n/speciesTranslations';
 
 interface Props {
   especie: Especie;
@@ -9,6 +10,7 @@ interface Props {
 
 const { especie } = Astro.props;
 const d = especie.data;
+const nombreEn = speciesEn[especie.id]?.nombre || d.nombre;
 
 const ic = {
   leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c2 2 2.6 3.5 3.7 9.2A7 7 0 0 1 11 20z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/><path d="M12 11c-2 2-3 4-3 6"/>',
@@ -27,6 +29,7 @@ const iconoCat = (cat: string) =>
   href={`/especies/${especie.id}`}
   data-id={especie.id}
   data-name={d.nombre.toLowerCase()} 
+  data-name-en={nombreEn.toLowerCase()}
   data-scientific={d.nombreCientifico.toLowerCase()}
   data-category={d.categoria}
   class="species-card cho-card cho-reveal w-full bg-white rounded-[28px] overflow-hidden border border-emerald-100 hover:border-[var(--color-secondary,#2e7d52)] transition-all duration-300 shadow-md hover:shadow-xl flex flex-col group text-left no-underline cursor-pointer"
@@ -48,7 +51,7 @@ const iconoCat = (cat: string) =>
   {/* Detalles y Metadatos de la Especie */}
   <div class="p-5 flex flex-col flex-grow space-y-3">
     <div>
-      <h4 class="text-base font-black text-[var(--color-ink,#1b2a22)] group-hover:text-[var(--color-secondary,#2e7d52)] transition-colors leading-tight">
+      <h4 class="text-base font-black text-[var(--color-ink,#1b2a22)] group-hover:text-[var(--color-secondary,#2e7d52)] transition-colors leading-tight" data-species-id={especie.id} data-species-field="nombre">
         {d.nombre}
       </h4>
       <p class="text-[11px] italic text-emerald-800 font-serif font-medium mt-0.5">
@@ -59,10 +62,10 @@ const iconoCat = (cat: string) =>
     <div class="space-y-1.5 text-xs text-zinc-600 pt-3 border-t border-emerald-50 mt-auto">
       <p>
         <strong class="text-zinc-500 font-bold" data-i18n="card.conservation">Conservación:</strong> 
-        <span class="text-amber-800 font-semibold">{d.estadoConservacion}</span>
+        <span class="text-amber-800 font-semibold" data-species-id={especie.id} data-species-field="estadoConservacion">{d.estadoConservacion}</span>
       </p>
       <p class="truncate" title={d.habitat}>
-        <strong class="text-zinc-500 font-bold" data-i18n="card.habitat">Hábitat:</strong> {d.habitat}
+        <strong class="text-zinc-500 font-bold" data-i18n="card.habitat">Hábitat:</strong> <span data-species-id={especie.id} data-species-field="habitat">{d.habitat}</span>
       </p>
 
       {/* Botón de acción hacia la ficha completa */}

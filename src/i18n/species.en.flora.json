@@ -1,0 +1,258 @@
+{
+  "orquidea-andina": {
+    "nombre": "Monkey Face Orchid (Dracula)",
+    "estadoConservacion": "Vulnerable (VU)",
+    "habitat": "Moss-covered trunks and shaded branches with relative humidity above 85%",
+    "alimentacion": "Photosynthesis and absorption of water and nutrients dissolved in mist through epiphytic roots",
+    "descripcion": "One of the most extraordinary flowers on Earth: an epiphytic orchid whose petals, sepals, and lip form with astonishing precision the facial features of a small monkey, while emitting a ripe orange fragrance.",
+    "caracteristicasFisicas": "Epiphytic plant without pseudobulbs. Elongated, leathery, erect dark-green leaves. Its flowers feature three large triangular sepals ending in long slender purple or reddish-brown tails; at the center, the lip and column shape the silhouette of a monkey's face.",
+    "tamanoPeso": "Plant 15 to 30 cm tall; flowers 8 to 15 cm in diameter including sepal tails.",
+    "rasgosIdentificacion": "Central monkey-like facial pattern in the flower; three long dark threadlike tails extending from sepals; epiphytic habit on bryophyte-covered trees.",
+    "distribucionGeografica": "Endemic to very humid montane forests of northwestern Ecuador: Nanegal, Mindo, Pacto, and Pichincha volcano foothills.",
+    "rangoAltitudinal": "1,200 to 2,200 masl in the heart of the cloud forest.",
+    "comportamientoHabitos": "Epiphytic growth on rough bark of mature trees on shaded slopes where mist condenses.",
+    "reproduccionCiclo": "Pollination by deception: mimics the scent and texture of wild fungi to attract fruit flies and specialized bees.",
+    "funcionEcologica": "Contributes to atmospheric water capture in the canopy and maintains complex symbiotic networks with mycorrhizal fungi.",
+    "importanciaChocoAndino": "Flagship species of botanical ecotourism in Pichincha; Quito and the Chocó Andino are recognized as the 'Orchid Capital'.",
+    "amenazasPrincipales": "Illegal collection by plant collectors and logging of centuries-old host trees.",
+    "medidasProteccion": "Strict ban on wild harvesting and in vitro propagation in authorized scientific orchidaria.",
+    "familiaBotanica": "Orchidaceae (Orchids)",
+    "caracteristicasBotanicas": {
+      "hojas": "Erect, leathery, deep green, without storage pseudobulbs.",
+      "flores": "Spread sepals with elongated dark tails; concave lip resembling a monkey's mouth and nose.",
+      "frutosSemillas": "Capsule releasing millions of microscopic wind-borne seeds.",
+      "troncoRaices": "Aerial roots covered by spongy velamen that traps mist water."
+    },
+    "condicionesCrecimiento": "Requires dense shade (filtered light), constant ventilation, and cool temperatures between 12 and 20 °C with permanent humidity.",
+    "relacionOrganismos": "Obligate symbiosis with mycorrhizal fungi for seed germination and mutualism with pollinating flies.",
+    "datosCuriosos": [
+      "The name 'Dracula' means 'little dragon' in Latin, referring to the long fang-like sepal tails.",
+      "The epithet 'simia' refers to its uncanny resemblance to a capuchin monkey's face.",
+      "It emits a pleasant citrus scent reminiscent of freshly peeled ripe oranges."
+    ]
+  },
+  "bromelia-gigante": {
+    "nombre": "Chocó Epiphytic Bromeliad",
+    "estadoConservacion": "Least Concern (LC)",
+    "habitat": "Treetops, thick branches, and vertical trunks of tall trees in the cloud canopy",
+    "alimentacion": "Photosynthesis and nutrient absorption through leaf scales (trichomes) that capture mineral dust and rainwater",
+    "descripcion": "Epiphytic plant growing high in centuries-old trees, forming a natural 'tank' or cistern among its leaves, creating an aquatic microecosystem in the canopy that shelters frogs, insects, and birds.",
+    "caracteristicasFisicas": "Dense, compact rosette of arched strap-like vivid green leaves with reddish-purple tints. Produces multiple flattened bright red flower stalks bearing violet flowers.",
+    "tamanoPeso": "Rosette 40 to 70 cm in diameter; flower spikes 20 to 40 cm long.",
+    "rasgosIdentificacion": "Funnel-shaped rosette storing rainwater; multiple slender crimson inflorescences; non-parasitic, using branches solely for physical support.",
+    "distribucionGeografica": "Abundant across the Chocó Andino: Mindo, Tandayapa, Nanegal, Nono, Pacto, and Maquipucuna.",
+    "rangoAltitudinal": "800 to 3,200 masl in Andean montane forests.",
+    "comportamientoHabitos": "Epiphytic growth on forks and sunlit canopy branches with tenacious anchoring roots.",
+    "reproduccionCiclo": "Pollinated by hummingbirds. Produces dry capsules with plumed wind-dispersed seeds.",
+    "funcionEcologica": "Vertical oasis: stores several liters of water high in the forest, harboring tadpoles and larvae and supplying drinking water to spectacled bears and birds.",
+    "importanciaChocoAndino": "Ecosystem engineer of the Andean canopy; sustains a food web that never touches the forest floor.",
+    "amenazasPrincipales": "Logging of old host trees and harvesting for ornamental use in peri-urban areas.",
+    "medidasProteccion": "Ban on wild harvesting and protection of trees bearing heavy epiphyte loads.",
+    "familiaBotanica": "Bromeliaceae (Bromeliads)",
+    "caracteristicasBotanicas": {
+      "hojas": "Leathery with specialized absorbent trichomes at the base of the funnel.",
+      "flores": "Deep violet tubular flowers sheltered by flattened reddish floral bracts.",
+      "frutosSemillas": "Capsules releasing silky-plumed seeds carried by air currents.",
+      "troncoRaices": "Wiry roots whose sole function is anchoring to the host tree bark."
+    },
+    "condicionesCrecimiento": "Good light in middle and upper forest strata, abundant ambient humidity, and frequent rain.",
+    "relacionOrganismos": "Shelters tree frog tadpoles, provides food for the Andean bear which eats the tender heart of its bases, and attracts hummingbirds.",
+    "datosCuriosos": [
+      "It does not absorb water through roots like terrestrial plants, but through microscopic leaf hairs called trichomes.",
+      "Over 250 different species of microorganisms and insects have been found living in the water of a single bromeliad.",
+      "Spectacled bears climb over 20 meters to tear off these bromeliads and eat their tender hearts."
+    ]
+  },
+  "helecho-arboreo": {
+    "nombre": "Giant Tree Fern",
+    "estadoConservacion": "Near Threatened / CITES Appendix II",
+    "habitat": "Middle stratum of primary cloud forests, humid ravines, and misty slopes",
+    "alimentacion": "Photosynthesis and nutrient absorption through a dense mantle of aerial adventitious roots",
+    "descripcion": "A true living fossil of Andean cloud forests: a tree-sized fern reaching over 12 meters tall, dominating the prehistoric-looking landscape of Chocó Andino ravines.",
+    "caracteristicasFisicas": "Erect columnar fibrous trunk formed by old leaf bases and interwoven adventitious roots. Upper crown with giant fronds 2 to 3.5 meters long bearing golden scales.",
+    "tamanoPeso": "Height 6 to 12 meters; trunk diameter 15 to 30 cm; fronds over 3 meters long.",
+    "rasgosIdentificacion": "Slender fibrous trunk covered in leaf scars; tender spiral-coiled fiddleheads ('churos') at the apex protected by brown scales.",
+    "distribucionGeografica": "Humid ravines and slopes of Nanegalito, Mindo, Tandayapa, Pacto, and Mashpi Reserve.",
+    "rangoAltitudinal": "1,000 to 2,800 masl in montane forests.",
+    "comportamientoHabitos": "Slow-growing (2 to 5 cm per year). Thrives beneath the protective canopy of tall trees under permanent moisture saturation.",
+    "reproduccionCiclo": "Reproduces via microscopic spores produced in circular sori on the underside of fertile fronds, dispersed by wind.",
+    "funcionEcologica": "Thermal and water regulator of the understory: its fibrous trunk is the preferred substrate for miniature orchids, mosses, and liverworts.",
+    "importanciaChocoAndino": "Shapes the plant architecture of the cloud forest and prevents landslides on steep slopes.",
+    "amenazasPrincipales": "Felling to use its fibrous trunk as commercial orchid potting medium ('chachi') and cattle pasture expansion.",
+    "medidasProteccion": "Listed under CITES Appendix II, prohibiting international trade.",
+    "familiaBotanica": "Cyatheaceae (Tree Ferns)",
+    "caracteristicasBotanicas": {
+      "hojas": "Large compound fronds up to 3 meters long that unfurl in a spiral.",
+      "flores": "Produces neither flowers nor seeds (reproduces via spores).",
+      "frutosSemillas": "Globose sori located on the underside of leaflets containing sporangia.",
+      "troncoRaices": "False trunk made of vascular tissue reinforced by outer adventitious roots."
+    },
+    "condicionesCrecimiento": "Organic-rich soils, partial shade, continuous mist, and protection from dry winds.",
+    "relacionOrganismos": "Its trunk acts as a vertical garden hosting orchids, miniature ferns, and bird nests.",
+    "datosCuriosos": [
+      "Tree ferns already inhabited Earth over 300 million years ago, long before dinosaurs.",
+      "Young coiled shoots are known locally in the Andes as 'churos' or 'monkey heads'.",
+      "Its trunk has no true wood or growth rings: it stands upright thanks to a corset of interwoven roots."
+    ]
+  },
+  "palma-pambil": {
+    "nombre": "Pambil Palm (Walking Palm)",
+    "estadoConservacion": "Least Concern (LC)",
+    "habitat": "Slopes of pluvial and lower montane forests of the Chocó Andino",
+    "alimentacion": "Photosynthesis and deep absorption of minerals and water through a cone of stilt roots",
+    "descripcion": "Queen of the Chocó Andino canopy: a majestic palm up to 30 meters tall, famous for its astonishing cone of spiny stilt roots emerging from the trunk base and lifting it above the ground.",
+    "caracteristicasFisicas": "Solitary, smooth, straight, cylindrical grayish trunk with a swollen bulge in the middle. At the base it displays a cone up to 2 meters tall formed by hundreds of hard, sharp stilt roots. Crown of pinnate fronds with deltoid leaflets arranged in multiple planes.",
+    "tamanoPeso": "Height 20 to 35 meters; trunk diameter 25 to 40 cm; leaves 4 to 6 meters long.",
+    "rasgosIdentificacion": "Dense cone of spiny stilt roots at the base; trunk swollen at mid-height; leaflets with jagged fishtail-like tips.",
+    "distribucionGeografica": "Subtropical and montane forests of the Chocó Andino: Mashpi, Pacto, Nanegal, and Guayllabamba foothills.",
+    "rangoAltitudinal": "100 to 1,500 masl in western rainforests.",
+    "comportamientoHabitos": "Emergent forest canopy tree. Its stilt roots anchor it firmly on steep slopes prone to landslides.",
+    "reproduccionCiclo": "Branched inflorescences producing thousands of 2 cm yellowish globose fruits dispersed by birds and mammals.",
+    "funcionEcologica": "Nutritional pillar of the forest: its fruits feed toucans, guans, capuchin monkeys, and peccaries during lean seasons.",
+    "importanciaChocoAndino": "Dominant element of forest structure; its outer wood ('chonta de pambil') has been used by ancestral peoples for its incorruptible hardness.",
+    "amenazasPrincipales": "Selective logging for flooring and posts, and deforestation for monocultures.",
+    "medidasProteccion": "Sustainable forest management and logging bans on steep slopes in protected reserves.",
+    "familiaBotanica": "Arecaceae (Palms)",
+    "caracteristicasBotanicas": {
+      "hojas": "Large curved fronds with asymmetric deltoid leaflets with toothed edges arranged in fans.",
+      "flores": "Branched inflorescences with male and female flowers beneath the crownshaft.",
+      "frutosSemillas": "Globose drupes turning greenish-yellow when ripe with fibrous pulp eaten by wildlife.",
+      "troncoRaices": "Extremely dense black outer wood; basal cone of torsion-resistant adventitious roots."
+    },
+    "condicionesCrecimiento": "High rainfall, deep well-drained soils, and canopy space for full sunlight.",
+    "relacionOrganismos": "Feeds dozens of wildlife species, and its stilt roots create dens for armadillos and small mammals.",
+    "datosCuriosos": [
+      "Stilt roots grow toward brighter light or firmer soil, creating the impression that the palm slowly 'walks' over the years.",
+      "The outer trunk wood is so dense it sinks in water and bends ordinary nails.",
+      "A single mature palm can produce over 10,000 fruits in one fruiting cycle."
+    ]
+  },
+  "anturio-choco": {
+    "nombre": "Mountain Anthurium",
+    "estadoConservacion": "Least Concern (LC)",
+    "habitat": "Shaded humid understory, mossy ravines, and fallen logs with high ambient humidity",
+    "alimentacion": "Photosynthesis under filtered light and root absorption in humus-rich organic matter",
+    "descripcion": "Emblematic herbaceous and low-epiphytic plant of Chocó rainforests. World-famous for its waxy heart-shaped bright red or crimson spathe and cylindrical spadix packed with tiny true flowers.",
+    "caracteristicasFisicas": "Large, leathery, long-petioled heart-shaped leaves in glossy dark green with prominent veins. The inflorescence consists of a large fleshy, glossy heart-shaped modified bract (spathe) and an upright yellow or cream central spike (spadix).",
+    "tamanoPeso": "Height 40 to 90 cm; leaves 25 to 45 cm long; floral spathe 8 to 15 cm wide.",
+    "rasgosIdentificacion": "Glossy heart-shaped leaves; waxy red floral spathe with rigid cylindrical spadix; terrestrial and hemi-epiphytic habit on buttress roots.",
+    "distribucionGeografica": "Rainforests and cloud forests of Mashpi, Pacto, Nanegal, and Mindo.",
+    "rangoAltitudinal": "200 to 1,600 masl in the Chocó biogeographic region.",
+    "comportamientoHabitos": "Grows in dense colonies on fertile understory soil or climbs slowly up mossy tree bases in environments with constant moisture saturation.",
+    "reproduccionCiclo": "Pollinated by small flower beetles and stingless bees attracted by pollen and spadix scent. Produces fleshy globose berries eaten by understory birds.",
+    "funcionEcologica": "Covers and stabilizes organic soil in steep ravines, and its fleshy fruits nourish ground birds and small rodents.",
+    "importanciaChocoAndino": "Flagship species of Ecuadorian flora that gave rise to tropical anthurium floriculture worldwide.",
+    "amenazasPrincipales": "Indiscriminate wild harvesting for the ornamental trade and degradation of humid ravines.",
+    "medidasProteccion": "Harvesting bans in protected areas and sustainable propagation in community nurseries.",
+    "familiaBotanica": "Araceae (Aroids)",
+    "caracteristicasBotanicas": {
+      "hojas": "Smooth-edged heart-shaped leaf blades, glossy dark green above and paler underneath.",
+      "flores": "Dense spadix bearing hundreds of tiny hermaphrodite flowers sheltered by the bright spathe.",
+      "frutosSemillas": "Fleshy globose berries emerging from the spadix with gelatinous seeds.",
+      "troncoRaices": "Short fleshy stem with thick adventitious roots penetrating deep leaf litter."
+    },
+    "condicionesCrecimiento": "Deep shade, relative humidity above 80%, and warm to temperate temperatures between 18 and 24 °C.",
+    "relacionOrganismos": "Its large leaves collect dewdrops drunk by tiny frogs and its fruits feed understory birds.",
+    "datosCuriosos": [
+      "What we commonly call the anthurium 'flower' is not a petal, but a modified leaf called a spathe that attracts pollinators to the tiny true flowers on the central spadix.",
+      "The spathe can remain fresh and glossy on the plant for over two months thanks to its thick waxy cuticle.",
+      "The Chocó Andino harbors dozens of Anthurium species found nowhere else on Earth."
+    ]
+  },
+  "palma-cera": {
+    "nombre": "Andean Wax Palm",
+    "estadoConservacion": "Near Threatened (NT)",
+    "habitat": "Steep mountain slopes of Andean cloud forest and intermontane valleys",
+    "alimentacion": "Full-canopy photosynthesis and deep mineral absorption in volcanic Andean soils",
+    "descripcion": "The botanical monument of the western Andes: a solitary palm braving Andean wind and mist while rising up to 30 meters high, with a marble-like columnar trunk coated in a thick layer of natural white wax.",
+    "caracteristicasFisicas": "Smooth, perfectly cylindrical grayish-white trunk due to a dense coating of whitish wax, marked by regular dark rings of leaf scars. Spherical terminal crown with 12 to 20 pinnate fronds, dark green above and silvery-white waxy beneath.",
+    "tamanoPeso": "Height 15 to 30 meters; trunk diameter 25 to 35 cm; leaves 3 to 5 meters long.",
+    "rasgosIdentificacion": "Chalk-white marble-like trunk coated in natural wax; striking silvery-white leaf undersides flashing in the wind; towering stature above the cloud canopy.",
+    "distribucionGeografica": "Mountain slopes of Nono, Calacalí, Nanegalito, Tandayapa, and Pahuma Reserve.",
+    "rangoAltitudinal": "1,400 to 2,800 masl in upper montane forests.",
+    "comportamientoHabitos": "Slow-growing, light-demanding palm that, once it reaches the upper stratum, dominates mountain landscapes while enduring strong winds and Andean cold.",
+    "reproduccionCiclo": "Dioecious (separate male and female trees). Female palms bear huge clusters of 2 cm orange-red spherical fruits dispersed by toucans and parrots.",
+    "funcionEcologica": "Exclusive nesting and feeding home of the Yellow-eared Parrot and Plate-billed Mountain-Toucan; dead trunks provide cavities for dozens of Andean birds.",
+    "importanciaChocoAndino": "Floristic heritage of the Pichincha Andes and vital to the survival of threatened birds in the reserve.",
+    "amenazasPrincipales": "Historical slope deforestation for cattle pastures and traditional cutting of young shoots for Palm Sunday.",
+    "medidasProteccion": "Awareness campaigns to replace wild palm fronds and community propagation nurseries.",
+    "familiaBotanica": "Arecaceae (Palms)",
+    "caracteristicasBotanicas": {
+      "hojas": "Pinnate, erect or slightly arched with regular leaflets densely silvery underneath.",
+      "flores": "Pendulous branched inflorescences up to 2 meters long protected by woody bracts.",
+      "frutosSemillas": "Globose fruits turning bright red when ripe with a finely warty surface.",
+      "troncoRaices": "Unbranched columnar trunk coated in a water-repellent natural wax layer."
+    },
+    "condicionesCrecimiento": "Direct sunlight at maturity, well-drained volcanic Andean soils, and constant mist moisture.",
+    "relacionOrganismos": "Vital for the Yellow-eared Parrot (Ognorhynchus icterotis) and food for the Andean bear and mountain toucan.",
+    "datosCuriosos": [
+      "In past centuries, Andean residents scraped natural wax from its trunks to make candles and matches before paraffin existed.",
+      "The underside of its leaves is so silvery-white that it reflects moonlight on clear nights in the cordillera.",
+      "It can take up to 40 years to develop its first visible trunk above low vegetation."
+    ]
+  },
+  "orquidea-mariposa": {
+    "nombre": "Butterfly Orchid",
+    "estadoConservacion": "Vulnerable (VU)",
+    "habitat": "Middle and upper branches of mature trees in humid montane forests with good air circulation",
+    "alimentacion": "Photosynthesis and capture of mist and organic dust via aerial epiphytic roots",
+    "descripcion": "One of the most fascinating orchids in world botany: its solitary flower sways at the tip of a slender stem up to 80 cm long, looking like a large golden-and-reddish butterfly hovering mid-flight in the mist.",
+    "caracteristicasFisicas": "Compressed rounded pseudobulbs topped by a single leathery leaf mottled with purple or reddish-brown. Its flowers feature three extremely long, slender upper sepals like insect antennae, and a broad, ruffled golden-yellow lip speckled with reddish-brown.",
+    "tamanoPeso": "Plant 20 to 30 cm; flower spikes 50 to 85 cm; flowers 10 to 14 cm tall.",
+    "rasgosIdentificacion": "Flower with long upper petals like butterfly antennae; ruffled yellow lip spotted fiery red; leaves mottled purplish-brown.",
+    "distribucionGeografica": "Humid montane forests of Pacto, Mashpi, and Nanegal.",
+    "rangoAltitudinal": "300 to 1,600 masl in rain and premontane forests.",
+    "comportamientoHabitos": "Epiphyte on well-lit, airy high forks. Produces one flower at a time sequentially on the same spike for several years.",
+    "reproduccionCiclo": "Pollinated by orchid bees and bumblebees that attempt to mate with or fight the flower mistaking it for a territorial insect (pseudocopulation and mimicry).",
+    "funcionEcologica": "Specialist of high-light niches in the Andean canopy and key component of cloud forest orchid diversity.",
+    "importanciaChocoAndino": "Coveted jewel of regional botanical heritage; its conservation protects microhabitats of long-lived trees.",
+    "amenazasPrincipales": "Poaching by plant collectors and logging of mid-canopy host trees.",
+    "medidasProteccion": "Trade ban on wild specimens under CITES and custody in ecological reserves.",
+    "familiaBotanica": "Orchidaceae (Orchids)",
+    "caracteristicasBotanicas": {
+      "hojas": "Leathery, oblong, attractively marbled purplish-brown over olive green.",
+      "flores": "Erect threadlike chestnut sepals; ruffled lateral petals and broad scalloped golden-yellow lip.",
+      "frutosSemillas": "Spindle-shaped capsule releasing thousands of microscopic winged seeds.",
+      "troncoRaices": "Flattened pseudobulbs with fleshy roots covered in absorbent velamen."
+    },
+    "condicionesCrecimiento": "Bright filtered light (not scorching direct sun), excellent ventilation, and constant ambient humidity.",
+    "relacionOrganismos": "Visual insect mimicry to attract pollinating bees and non-invasive anchoring on host trees.",
+    "datosCuriosos": [
+      "When the wind blows, the flower sways at the tip of its slender stalk accurately mimicking the erratic fluttering of a real butterfly.",
+      "A single flower spike can keep producing blooms one after another for over ten consecutive years if left uncut.",
+      "Its leaf mottling camouflages it among branch lichens to avoid being eaten by herbivorous katydids."
+    ]
+  },
+  "heliconia-platanillo": {
+    "nombre": "Metallic Heliconia / Platanillo",
+    "estadoConservacion": "Least Concern (LC)",
+    "habitat": "Shaded stream edges, humid ravines, and cloud/rainforest clearings",
+    "alimentacion": "Photosynthesis and deep absorption of nutrients and water via perennial rhizomes",
+    "descripcion": "Lush, architectural herbaceous plant of the Chocó Andino, related to wild bananas. Its leaves have a velvety metallic sheen with purple undersides, and it produces upright scarlet-red and green bracts that feed hermit hummingbirds.",
+    "caracteristicasFisicas": "Erect herbaceous habit with false stems (pseudostems) formed by overlapping leaf sheaths. Large oblong leaves satiny dark green above with a pale midrib and gorgeous violet-purple underside. Upright terminal inflorescence with narrow crimson-red bracts edged in green enclosing white-and-green tubular true flowers.",
+    "tamanoPeso": "Height 1.5 to 3 meters; leaves 60 to 120 cm long.",
+    "rasgosIdentificacion": "Metallic dark-purple leaf undersides; upright red-and-green inflorescences; grows in dense clumps beside streams.",
+    "distribucionGeografica": "Abundant in ravines and trail edges of Mindo, Mashpi, Nanegalito, and Pacto.",
+    "rangoAltitudinal": "100 to 1,800 masl in rain and lower montane forests.",
+    "comportamientoHabitos": "Perennial rhizomatous growth. Forms dense riparian thickets in sites with high soil moisture and partial shade.",
+    "reproduccionCiclo": "Obligate bird pollination by curved-bill hummingbirds (hermits). Produces bright cobalt-blue drupe fruits eaten by toucans and tanagers.",
+    "funcionEcologica": "Year-round nectar source for hummingbirds and stabilizer of humid slopes against landslides in ravines.",
+    "importanciaChocoAndino": "Fundamental host plant supporting dozens of hummingbird species and owl butterflies in the Biosphere Reserve.",
+    "amenazasPrincipales": "Stream channelization and indiscriminate clearing of native vegetation along ravine banks.",
+    "medidasProteccion": "Conservation of riparian vegetation along eco-trails and ecological restoration projects.",
+    "familiaBotanica": "Heliconiaceae (Heliconias)",
+    "caracteristicasBotanicas": {
+      "hojas": "Large distichous oblong leaves with velvety upper surface and metallic purple underside.",
+      "flores": "Tubular, slightly curved, sheltered inside rigid red bracts.",
+      "frutosSemillas": "Fleshy drupes ripening to striking cobalt blue with 3 stony seeds.",
+      "troncoRaices": "Fibrous horizontal underground rhizome continuously sprouting new shoots."
+    },
+    "condicionesCrecimiento": "Alluvial soils rich in organic matter, permanent root moisture, and filtered light.",
+    "relacionOrganismos": "Its flowers energetically sustain the White-whiskered Hermit (Phaethornis yaruqui) and its leaves feed owl butterfly caterpillars.",
+    "datosCuriosos": [
+      "Its fruits are such an intense metallic blue that they contain no common blue pigment—instead using a special cellular structure to dazzle birds.",
+      "Nectar accumulates so abundantly in its bracts that hummingbirds of different species queue for their turn to drink.",
+      "Small bats often chew along the midribs of its large leaves to fold them into hanging 'tents' for shelter from rain."
+    ]
+  }
+}

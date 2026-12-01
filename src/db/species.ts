@@ -247,7 +247,23 @@ export async function getSpeciesBySlug(slug: string): Promise<Especie | null> {
 
   // Búsqueda en catálogo base estático
   const match = especiesIniciales.find((e) => e.id === slug);
-  return match || null;
+  if (!match) return null;
+  if (!match.data.distribucionPotencial) {
+    return {
+      ...match,
+      data: {
+        ...match.data,
+        distribucionPotencial: getDistribucionPorSlug(match.id, {
+          nombre: match.data.nombre,
+          nombreCientifico: match.data.nombreCientifico,
+          categoria: match.data.categoria,
+          rangoAltitudinal: match.data.rangoAltitudinal,
+          habitat: match.data.habitat,
+        }),
+      },
+    };
+  }
+  return match;
 }
 
 export async function getSpeciesById(id: string): Promise<Especie | null> {

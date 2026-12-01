@@ -292,10 +292,11 @@ const secciones = [
       cards.forEach((card) => {
         const htmlCard = card as HTMLElement;
         const name = htmlCard.dataset.name || '';
+        const nameEn = htmlCard.dataset.nameEn || '';
         const scientific = htmlCard.dataset.scientific || '';
         const category = htmlCard.dataset.category || '';
 
-        const matchesQuery = name.includes(query) || scientific.includes(query);
+        const matchesQuery = name.includes(query) || nameEn.includes(query) || scientific.includes(query);
         const matchesCategory = activeCategory === 'Todas' || category === activeCategory;
 
         if (matchesQuery && matchesCategory) {
@@ -400,21 +401,22 @@ const secciones = [
 
   clearChat?.addEventListener('click', () => {
     if (!chatMessages) return;
+    const tFn = (k: string, fb: string) => ((window as any).t ? (window as any).t(k, fb) : fb);
     chatMessages.innerHTML = `
       <div class="flex items-start gap-3">
         <div class="w-9 h-9 rounded-2xl bg-emerald-700 flex items-center justify-center text-white text-xs shrink-0 shadow-md">🌿</div>
-        <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl rounded-tl-sm text-sm text-zinc-800 max-w-[85%] leading-relaxed shadow-sm">
-          ¡Hola! Soy tu asistente del Chocó Andino 🌿 Puedo contarte sobre las especies del catálogo, la reserva y cómo protegerla. Elige una sugerencia o escribe tu pregunta.
+        <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl rounded-tl-sm text-sm text-zinc-800 max-w-[85%] leading-relaxed shadow-sm" data-i18n="aprende.welcome">
+          ${tFn('aprende.welcome', '¡Hola! Soy tu asistente del Chocó Andino 🌿 Puedo contarte sobre las especies del catálogo, la reserva y cómo protegerla. Elige una sugerencia o escribe tu pregunta.')}
         </div>
       </div>
       <div class="flex flex-wrap gap-2 pl-12 pt-1 pb-2">
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Dónde vive el oso de anteojos y de qué se alimenta?"><span>🐾</span> Oso de anteojos</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué aves podemos encontrar en el Chocó Andino?"><span>🕊️</span> Aves del Chocó</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué plantas son importantes en este ecosistema?"><span>🌸</span> Flora y plantas</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Cómo podemos ayudar a proteger el Chocó Andino?"><span>🛡️</span> Conservación</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué mamíferos habitan en la reserva?"><span>🐾</span> Mamíferos</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué anfibios viven en la reserva?"><span>🐸</span> Anfibios</button>
-        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué insectos puedo encontrar en el Chocó Andino?"><span>🦋</span> Insectos</button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Dónde vive el oso de anteojos y de qué se alimenta?" data-pregunta-en="Where does the spectacled bear live and what does it eat?"><span>🐾</span> <span data-i18n="aprende.q1">${tFn('aprende.q1', 'Oso de anteojos')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué aves podemos encontrar en el Chocó Andino?" data-pregunta-en="What birds can we find in the Chocó Andino?"><span>🕊️</span> <span data-i18n="aprende.q2">${tFn('aprende.q2', 'Aves del Chocó')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué plantas son importantes en este ecosistema?" data-pregunta-en="What plants are important in this ecosystem?"><span>🌸</span> <span data-i18n="aprende.q3">${tFn('aprende.q3', 'Flora y plantas')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Cómo podemos ayudar a proteger el Chocó Andino?" data-pregunta-en="How can we help protect the Chocó Andino?"><span>🛡️</span> <span data-i18n="aprende.q4">${tFn('aprende.q4', 'Conservación')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué mamíferos habitan en la reserva?" data-pregunta-en="What mammals inhabit the reserve?"><span>🐾</span> <span data-i18n="aprende.q5">${tFn('aprende.q5', 'Mamíferos')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué anfibios viven en la reserva?" data-pregunta-en="What amphibians live in the reserve?"><span>🐸</span> <span data-i18n="aprende.q6">${tFn('aprende.q6', 'Anfibios')}</span></button>
+        <button type="button" class="quick-prompt cho-btn bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer" data-pregunta="¿Qué insectos puedo encontrar en el Chocó Andino?" data-pregunta-en="What insects can I find in the Chocó Andino?"><span>🦋</span> <span data-i18n="aprende.q7">${tFn('aprende.q7', 'Insectos')}</span></button>
       </div>
     `;
     bindQuickPrompts();
@@ -471,11 +473,18 @@ const secciones = [
     if (r.length > 4) r.shift();
   }
 
+  function spField(e: any, field: string, fallback: string) {
+    return (window as any).getSpeciesText ? (window as any).getSpeciesText(e.id, field, fallback) : fallback;
+  }
+  const isEn = () => document.documentElement.lang === 'en';
+
   function buscarEspecies(ws: string[]) {
     const halladas: any[] = [];
+    const spEn = (window as any).__SPECIES_EN__ || {};
     especiesData.forEach((e: any) => {
       const d = e.data;
-      const toks = normalizar(d.nombre + ' ' + d.nombreCientifico).split(' ').map(singular).filter((s) => s.length > 2 && !STOP.includes(s));
+      const enName = spEn[e.id]?.nombre || '';
+      const toks = normalizar(d.nombre + ' ' + enName + ' ' + d.nombreCientifico).split(' ').map(singular).filter((s) => s.length > 2 && !STOP.includes(s));
       const pos = ws.findIndex((w) => toks.includes(w));
       if (pos >= 0) halladas.push({ e, pos });
     });
@@ -483,12 +492,12 @@ const secciones = [
   }
 
   function categoriaDe(ws: string[]) {
-    if (tiene(ws, 'ave', 'pajaro', 'colibri')) return 'Aves';
-    if (tiene(ws, 'mamifero')) return 'Mamíferos';
-    if (tiene(ws, 'anfibio')) return 'Anfibios';
-    if (tiene(ws, 'insecto', 'escarabajo')) return 'Insectos';
-    if (tiene(ws, 'planta', 'flora', 'flor', 'orquidea', 'arbol', 'vegetacion', 'bromelia')) return 'Flora';
-    if (tiene(ws, 'animal', 'fauna')) return 'Fauna';
+    if (tiene(ws, 'ave', 'pajaro', 'colibri', 'bird', 'hummingbird', 'toucan', 'quetzal')) return 'Aves';
+    if (tiene(ws, 'mamifero', 'mammal', 'bear', 'puma', 'sloth')) return 'Mamíferos';
+    if (tiene(ws, 'anfibio', 'amphibian', 'frog', 'toad')) return 'Anfibios';
+    if (tiene(ws, 'insecto', 'escarabajo', 'insect', 'butterfly', 'beetle', 'ant', 'mantis')) return 'Insectos';
+    if (tiene(ws, 'planta', 'flora', 'flor', 'orquidea', 'arbol', 'vegetacion', 'bromelia', 'plant', 'flower', 'orchid', 'tree', 'palm', 'fern')) return 'Flora';
+    if (tiene(ws, 'animal', 'fauna', 'wildlife')) return 'Fauna';
     return null;
   }
 
@@ -496,6 +505,14 @@ const secciones = [
 
   function explicarEstado(est: string) {
     const s = normalizar(est || '');
+    if (isEn()) {
+      if (/datos insuficientes|data deficient/.test(s)) return 'There is not yet enough data to assess its extinction risk.';
+      if (/\bvu\b|vulnerable/.test(s)) return 'It faces a high risk of extinction in the wild.';
+      if (/\bnt\b|casi amenazado|near threatened/.test(s)) return 'It is close to qualifying as threatened if pressures continue.';
+      if (/\blc\b|menor|least concern/.test(s)) return 'It is at lower risk and not currently considered threatened in the wild.';
+      if (/estable|stable/.test(s)) return 'It is recorded with a stable population status.';
+      return '';
+    }
     if (/datos insuficientes/.test(s)) return 'Todavía no hay información suficiente para evaluar su riesgo de extinción.';
     if (/\bvu\b|vulnerable/.test(s)) return 'Enfrenta un riesgo alto de extinción en estado silvestre.';
     if (/\bnt\b|casi amenazado/.test(s)) return 'Está cerca de cumplir los criterios para considerarse amenazada si las presiones continúan.';
@@ -506,30 +523,51 @@ const secciones = [
 
   function fichaTxt(e: any) {
     const d = e.data;
+    const nombre = spField(e, 'nombre', d.nombre);
+    const hab = spField(e, 'habitat', d.habitat);
+    const ali = spField(e, 'alimentacion', d.alimentacion);
+    const est = spField(e, 'estadoConservacion', d.estadoConservacion);
+    const desc = spField(e, 'descripcion', d.descripcion);
+    const catName = (window as any).t ? (window as any).t('cat.' + d.categoria, d.categoria) : d.categoria;
     marcar(e.id, 'habitat', 'alimentacion', 'estado', 'cientifico', 'descripcion');
-    const ini = variar('ficha', [`Información sobre **${d.nombre}**`, `Te cuento sobre **${d.nombre}**`, `Ficha de **${d.nombre}**`]);
-    return [`${ini} (*${d.nombreCientifico}*), del grupo ${d.categoria}:`, linea('Hábitat', d.habitat), linea('Alimentación', d.alimentacion), linea('Conservación', d.estadoConservacion), d.descripcion ? `\n${d.descripcion}` : ''].filter(Boolean).join('\n');
+    if (isEn()) {
+      const ini = variar('ficha', [`Information about **${nombre}**`, `Here is what I know about **${nombre}**`, `Profile of **${nombre}**`]);
+      return [`${ini} (*${d.nombreCientifico}*), from the ${catName} group:`, linea('Habitat', hab), linea('Diet', ali), linea('Conservation', est), desc ? `\n${desc}` : ''].filter(Boolean).join('\n');
+    }
+    const ini = variar('ficha', [`Información sobre **${nombre}**`, `Te cuento sobre **${nombre}**`, `Ficha de **${nombre}**`]);
+    return [`${ini} (*${d.nombreCientifico}*), del grupo ${catName}:`, linea('Hábitat', hab), linea('Alimentación', ali), linea('Conservación', est), desc ? `\n${desc}` : ''].filter(Boolean).join('\n');
   }
 
   function habTxt(e: any) {
     const d = e.data; marcar(e.id, 'habitat');
-    return variar('hab', [`Hábitat de **${d.nombre}**: ${minus1(d.habitat)}.`, `Dónde vive **${d.nombre}**: ${minus1(d.habitat)}.`, `Según el catálogo, el hábitat de **${d.nombre}** es: ${minus1(d.habitat)}.`]);
+    const nombre = spField(e, 'nombre', d.nombre);
+    const hab = spField(e, 'habitat', d.habitat);
+    if (isEn()) return variar('hab', [`Habitat of **${nombre}**: ${minus1(hab)}.`, `Where **${nombre}** lives: ${minus1(hab)}.`]);
+    return variar('hab', [`Hábitat de **${nombre}**: ${minus1(hab)}.`, `Dónde vive **${nombre}**: ${minus1(hab)}.`, `Según el catálogo, el hábitat de **${nombre}** es: ${minus1(hab)}.`]);
   }
 
   function aliTxt(e: any) {
     const d = e.data; marcar(e.id, 'alimentacion');
-    return variar('ali', [`Alimentación de **${d.nombre}**: ${minus1(d.alimentacion)}.`, `Sobre la dieta de **${d.nombre}**: ${minus1(d.alimentacion)}.`]);
+    const nombre = spField(e, 'nombre', d.nombre);
+    const ali = spField(e, 'alimentacion', d.alimentacion);
+    if (isEn()) return variar('ali', [`Diet of **${nombre}**: ${minus1(ali)}.`, `About **${nombre}**'s feeding habits: ${minus1(ali)}.`]);
+    return variar('ali', [`Alimentación de **${nombre}**: ${minus1(ali)}.`, `Sobre la dieta de **${nombre}**: ${minus1(ali)}.`]);
   }
 
   function estTxt(e: any) {
     const d = e.data; marcar(e.id, 'estado');
-    const exp = explicarEstado(d.estadoConservacion);
-    return `**${d.nombre}** — estado de conservación: **${d.estadoConservacion}**. ${exp}`;
+    const nombre = spField(e, 'nombre', d.nombre);
+    const est = spField(e, 'estadoConservacion', d.estadoConservacion);
+    const exp = explicarEstado(est);
+    if (isEn()) return `**${nombre}** — conservation status: **${est}**. ${exp}`;
+    return `**${nombre}** — estado de conservación: **${est}**. ${exp}`;
   }
 
   function cieTxt(e: any) {
     const d = e.data; marcar(e.id, 'cientifico');
-    return variar('cie', [`El nombre científico de **${d.nombre}** es *${d.nombreCientifico}*.`, `Científicamente se clasifica como *${d.nombreCientifico}*.`]);
+    const nombre = spField(e, 'nombre', d.nombre);
+    if (isEn()) return `The scientific name of **${nombre}** is *${d.nombreCientifico}*.`;
+    return variar('cie', [`El nombre científico de **${nombre}** es *${d.nombreCientifico}*.`, `Científicamente se clasifica como *${d.nombreCientifico}*.`]);
   }
 
   const MEDIDAS = [
@@ -538,15 +576,33 @@ const secciones = [
     'No extraer orquídeas, bromelias ni comprar fauna silvestre.',
     'Evitar plásticos de un solo uso y no dejar residuos en las fuentes hídricas.'
   ];
+  const MEDIDAS_EN = [
+    'Visit the reserve with local guides and stay on established trails.',
+    'Support community ecotourism and buy from local sustainable producers.',
+    'Do not harvest orchids or bromeliads, and never buy wild animals.',
+    'Avoid single-use plastics and leave no waste near water sources.'
+  ];
 
   function proTxt(e: any) {
-    const lista = MEDIDAS.slice(0, 3).map((m) => `• ${m}`).join('\n');
-    const para = e ? `**${e.data.nombre}**` : 'el Chocó Andino';
+    const listSrc = isEn() ? MEDIDAS_EN : MEDIDAS;
+    const lista = listSrc.slice(0, 3).map((m) => `• ${m}`).join('\n');
+    const nombre = e ? spField(e, 'nombre', e.data.nombre) : '';
+    if (isEn()) {
+      const para = e ? `**${nombre}**` : 'the Chocó Andino';
+      return `Ways to help protect ${para}:\n${lista}`;
+    }
+    const para = e ? `**${nombre}**` : 'el Chocó Andino';
     return `Formas de contribuir a proteger ${e ? 'a ' : ''}${para}:\n${lista}`;
   }
 
   function listaTxt(cat: string) {
     const lista = enCategoria(cat);
+    if (isEn()) {
+      const catLabel = cat === 'Fauna' ? 'animals' : cat === 'Flora' ? 'plants' : ((window as any).t ? (window as any).t('cat.' + cat, cat).toLowerCase() : cat.toLowerCase());
+      if (!lista.length) return `I currently have no ${catLabel} species registered.`;
+      const items = lista.map((e: any) => `• **${spField(e, 'nombre', e.data.nombre)}** (*${e.data.nombreCientifico}*)`).join('\n');
+      return `${catLabel.charAt(0).toUpperCase() + catLabel.slice(1)} species in the catalog:\n${items}\n\nAsk me about any of them to see details.`;
+    }
     const nombre = cat === 'Fauna' ? 'animales' : cat === 'Flora' ? 'plantas' : cat.toLowerCase();
     if (!lista.length) return `Por ahora no tengo especies de ${nombre} registradas.`;
     const items = lista.map((e: any) => `• **${e.data.nombre}** (*${e.data.nombreCientifico}*)`).join('\n');
@@ -556,16 +612,20 @@ const secciones = [
   function generarRespuesta(texto: string): { texto: string; chips: string[] } {
     const E = estadoAsistente;
     const n = normalizar(texto);
-    if (!n) return { texto: 'Escríbeme una pregunta sobre el Chocó Andino o elige una de las sugerencias.', chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación'] };
+    if (!n) {
+      return isEn()
+        ? { texto: 'Write a question about the Chocó Andino or choose one of the suggestions.', chips: ['Spectacled bear', 'Chocó birds', 'Conservation'] }
+        : { texto: 'Escríbeme una pregunta sobre el Chocó Andino o elige una de las sugerencias.', chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación'] };
+    }
     const ws = palabras(n);
     E.turnos++;
 
     const fl = {
-      ali: /\b(come|comen|comer|comida|aliment\w*|dieta)\b/.test(n),
-      hab: /\b(vive|viven|vivir|habita\w*|donde)\b/.test(n),
-      est: /\b(peligro|amenaz\w*|riesgo|extin\w*|estado|uicn)\b/.test(n),
-      pro: /\b(proteg\w*|ayud\w*|cuid\w*|salv\w*)\b/.test(n),
-      cie: /\bcientific\w*/.test(n)
+      ali: /\b(come|comen|comer|comida|aliment\w*|dieta|eat|eats|feed|diet|food)\b/.test(n),
+      hab: /\b(vive|viven|vivir|habita\w*|donde|live|lives|habitat|where)\b/.test(n),
+      est: /\b(peligro|amenaz\w*|riesgo|extin\w*|estado|uicn|endangered|threat\w*|status|iucn)\b/.test(n),
+      pro: /\b(proteg\w*|ayud\w*|cuid\w*|salv\w*|protect|help|save|conserv\w*)\b/.test(n),
+      cie: /\b(cientific\w*|scientific)\b/.test(n)
     };
 
     const sp = buscarEspecies(ws);
@@ -574,6 +634,7 @@ const secciones = [
     if (sp.length) {
       const e = sp[0];
       recordar(e.id);
+      const nombre = spField(e, 'nombre', e.data.nombre);
       let t = '';
       if (fl.cie) t = cieTxt(e);
       else if (fl.hab) t = habTxt(e);
@@ -581,21 +642,32 @@ const secciones = [
       else if (fl.est) t = estTxt(e);
       else if (fl.pro) t = proTxt(e);
       else t = fichaTxt(e);
-      return { texto: t, chips: [`¿Dónde vive ${e.data.nombre}?`, `¿De qué se alimenta?`, '¿Cómo protegerlo?'] };
+      return isEn()
+        ? { texto: t, chips: [`Where does ${nombre} live?`, `What does ${nombre} eat?`, `How to protect ${nombre}?`] }
+        : { texto: t, chips: [`¿Dónde vive ${nombre}?`, `¿De qué se alimenta?`, '¿Cómo protegerlo?'] };
     }
 
     if (cat) {
-      return { texto: listaTxt(cat), chips: ['¿Cómo podemos ayudar?', 'Oso de anteojos', 'Flora del bosque'] };
+      return isEn()
+        ? { texto: listaTxt(cat), chips: ['How can we help?', 'Spectacled bear', 'Forest flora'] }
+        : { texto: listaTxt(cat), chips: ['¿Cómo podemos ayudar?', 'Oso de anteojos', 'Flora del bosque'] };
     }
 
     if (fl.pro) {
-      return { texto: proTxt(null), chips: ['Aves del Chocó', 'Oso de anteojos', 'Flora y plantas'] };
+      return isEn()
+        ? { texto: proTxt(null), chips: ['Chocó birds', 'Spectacled bear', 'Flora & plants'] }
+        : { texto: proTxt(null), chips: ['Aves del Chocó', 'Oso de anteojos', 'Flora y plantas'] };
     }
 
-    return {
-      texto: 'El Chocó Andino de Pichincha es una Reserva de la Biosfera de la UNESCO con más de 286 mil hectáreas. Puedes preguntarme sobre aves, mamíferos, anfibios, insectos, flora o cómo ayudar a conservarlos.',
-      chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación']
-    };
+    return isEn()
+      ? {
+          texto: 'The Chocó Andino of Pichincha is a UNESCO Biosphere Reserve spanning over 286,000 hectares. You can ask me about birds, mammals, amphibians, insects, flora, or how to help conserve them.',
+          chips: ['Spectacled bear', 'Chocó birds', 'Conservation']
+        }
+      : {
+          texto: 'El Chocó Andino de Pichincha es una Reserva de la Biosfera de la UNESCO con más de 286 mil hectáreas. Puedes preguntarme sobre aves, mamíferos, anfibios, insectos, flora o cómo ayudar a conservarlos.',
+          chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación']
+        };
   }
 
   let asistenteOcupado = false;
@@ -692,12 +764,13 @@ const secciones = [
       if ((btn as HTMLElement).dataset.bound) return;
       (btn as HTMLElement).dataset.bound = '1';
       btn.addEventListener('click', () => {
-        const preguntaFija = (btn as HTMLElement).dataset.pregunta;
+        const el = btn as HTMLElement;
+        const preguntaFija = isEn() ? (el.dataset.preguntaEn || el.dataset.pregunta) : el.dataset.pregunta;
         if (preguntaFija) {
           processQuery(preguntaFija);
         } else {
           const promptText = btn.textContent?.trim().replace(/^[^\w\s]+/, '').trim();
-          if (promptText) processQuery(`¿Dónde vive el ${promptText.toLowerCase()}?`);
+          if (promptText) processQuery(isEn() ? `Where does ${promptText.toLowerCase()} live?` : `¿Dónde vive el ${promptText.toLowerCase()}?`);
         }
       });
     });
@@ -729,28 +802,46 @@ const secciones = [
     return 'neutro';
   }
 
+  let currentFichaId: string | null = null;
+
   function abrirFicha(id: string, origen?: HTMLElement) {
     const esp = especiesData.find((e) => e.id === id);
     if (!esp || !fichaModal) return;
+    currentFichaId = id;
     const d = esp.data;
-    fichaOrigen = origen || null;
-    setF('nombre', d.nombre);
+    fichaOrigen = origen || fichaOrigen;
+    const nombre = spField(esp, 'nombre', d.nombre);
+    const catText = (window as any).t ? (window as any).t('cat.' + d.categoria, d.categoria) : d.categoria;
+    const estado = spField(esp, 'estadoConservacion', d.estadoConservacion);
+    const habitat = spField(esp, 'habitat', d.habitat);
+    const alimentacion = spField(esp, 'alimentacion', d.alimentacion);
+    const desc = spField(esp, 'descripcion', d.descripcion);
+
+    setF('nombre', nombre);
     setF('cientifico', d.nombreCientifico);
-    setF('categoria', d.categoria);
-    setF('estado', d.estadoConservacion);
-    setF('habitat', d.habitat);
-    setF('alimentacion', d.alimentacion);
+    setF('categoria', catText);
+    setF('estado', estado);
+    setF('habitat', habitat);
+    setF('alimentacion', alimentacion);
     fichaModal.querySelector('[data-f="estado"]')?.setAttribute('data-tono', tonoConservacion(d.estadoConservacion || ''));
-    if (fichaImg) { fichaImg.src = d.imagen; fichaImg.alt = d.altImagen || d.nombre; }
+    if (fichaImg) { fichaImg.src = d.imagen; fichaImg.alt = d.altImagen || nombre; }
     if (fichaLink) fichaLink.href = `/especies/${esp.id}`;
     if (fichaDescripcion) {
-      fichaDescripcion.textContent = d.descripcion || 'Descubre la distribución geográfica, hábitat y mapa de condiciones potenciales en la ficha completa.';
+      fichaDescripcion.textContent = desc || (isEn()
+        ? 'Discover the geographic distribution, habitat, and suitability map in the full profile.'
+        : 'Descubre la distribución geográfica, hábitat y mapa de condiciones potenciales en la ficha completa.');
     }
     fichaModal.classList.add('is-open');
     fichaModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('fichaClose')?.focus(), 50);
   }
+
+  window.addEventListener('choco:langchange', () => {
+    if (fichaModal?.classList.contains('is-open') && currentFichaId) {
+      abrirFicha(currentFichaId);
+    }
+  });
 
   function cerrarFicha() {
     if (!fichaModal) return;

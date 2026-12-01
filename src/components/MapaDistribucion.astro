@@ -26,8 +26,9 @@ const {
 } = Astro.props;
 
 const mapContainerId = `mapa-distribucion-${slug}`;
-const esValidado = distribucion.estadoValidacion === 'validado';
-const cantRegistros = distribucion.registrosPresencia ? distribucion.registrosPresencia.length : 0;
+const distSafe = distribucion || ({} as DistribucionPotencialData);
+const esValidado = distSafe.estadoValidacion === 'validado';
+const cantRegistros = distSafe.registrosPresencia ? distSafe.registrosPresencia.length : 0;
 
 // Serializar datos para consumo en cliente de forma segura
 const mapConfigJson = JSON.stringify({
@@ -35,11 +36,11 @@ const mapConfigJson = JSON.stringify({
   nombreComun,
   nombreCientifico,
   categoria,
-  centroMapa: distribucion.centroMapa || [0.065, -78.710],
-  zoomInicial: distribucion.zoomInicial || 11,
-  zonas: distribucion.zonas || [],
-  registrosPresencia: distribucion.registrosPresencia || [],
-  estadoValidacion: distribucion.estadoValidacion
+  centroMapa: distSafe.centroMapa || [0.065, -78.710],
+  zoomInicial: distSafe.zoomInicial || 11,
+  zonas: distSafe.zonas || [],
+  registrosPresencia: distSafe.registrosPresencia || [],
+  estadoValidacion: distSafe.estadoValidacion || 'en-validacion'
 });
 ---
 
@@ -61,10 +62,10 @@ const mapConfigJson = JSON.stringify({
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/><path d="M2 12h20"/>
           </svg>
-          Biorregión del Chocó Andino &middot; Modelado de Nicho Ecológico
+          <span data-i18n="map.eyebrow">Biorregión del Chocó Andino &middot; Modelado de Nicho Ecológico</span>
         </span>
         <h3 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)] mt-1">
-          Distribución Potencial de {nombreComun}
+          <span data-i18n="map.titlePrefix">Distribución Potencial de</span> <span data-species-id={slug} data-species-field="nombre">{nombreComun}</span>
         </h3>
         <p class="font-serif italic text-sm text-[var(--cho-green,#2e7d52)] font-semibold">
           {nombreCientifico}
@@ -76,12 +77,12 @@ const mapConfigJson = JSON.stringify({
         {esValidado ? (
           <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-black px-3.5 py-1.5 rounded-xl shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            Modelo Bioclimático Validado
+            <span data-i18n="map.validated">Modelo Bioclimático Validado</span>
           </span>
         ) : (
           <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-950 border border-amber-300 text-xs font-black px-3.5 py-1.5 rounded-xl shadow-sm">
             <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-            En Proceso de Validación
+            <span data-i18n="map.inValidation">En Proceso de Validación</span>
           </span>
         )}
       </div>
@@ -92,32 +93,32 @@ const mapConfigJson = JSON.stringify({
       <div class="md:col-span-7 space-y-2">
         <h4 class="text-xs font-black uppercase tracking-wider text-[var(--cho-deep,#14301f)] flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-[var(--cho-green,#2e7d52)]"></span>
-          Distribución Geográfica y Hábitat en Ecuador
+          <span data-i18n="map.geoTitle">Distribución Geográfica y Hábitat en Ecuador</span>
         </h4>
-        <p class="font-normal text-zinc-700">
-          {distribucion.resumenDistribucion || `Distribución adaptada al gradiente altitudinal de la vertiente occidental del Chocó Andino de Pichincha.`}
+        <p class="font-normal text-zinc-700" data-species-id={slug} data-species-field="distribucionGeografica">
+          {distSafe.resumenDistribucion || `Distribución adaptada al gradiente altitudinal de la vertiente occidental del Chocó Andino de Pichincha.`}
         </p>
-        <p class="text-xs text-zinc-600">
-          {distribucion.explicacionHabitat || `Habita en microclimas de bosque nublado con alta humedad relativa y condensación de neblina continua.`}
+        <p class="text-xs text-zinc-600" data-species-id={slug} data-species-field="habitat">
+          {distSafe.explicacionHabitat || `Habita en microclimas de bosque nublado con alta humedad relativa y condensación de neblina continua.`}
         </p>
       </div>
 
       {/* Tarjetas de parámetros ambientales */}
       <div class="md:col-span-5 grid grid-cols-2 gap-2.5 text-xs">
         <div class="bg-stone-50 border border-emerald-100 p-3 rounded-2xl">
-          <span class="text-[10px] uppercase font-bold text-zinc-500 block">Rango Óptimo</span>
-          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5">{distribucion.rangoOptimo || rangoAltitudinal || '1.200 - 2.200 m s.n.m.'}</strong>
+          <span class="text-[10px] uppercase font-bold text-zinc-500 block" data-i18n="map.optRange">Rango Óptimo</span>
+          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5" data-species-id={slug} data-species-field="rangoAltitudinal">{distSafe.rangoOptimo || rangoAltitudinal || '1.200 - 2.200 m s.n.m.'}</strong>
         </div>
         <div class="bg-stone-50 border border-emerald-100 p-3 rounded-2xl">
-          <span class="text-[10px] uppercase font-bold text-zinc-500 block">Precipitación Anual</span>
-          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5">{distribucion.precipitacionAnual || '2.200 - 3.800 mm'}</strong>
+          <span class="text-[10px] uppercase font-bold text-zinc-500 block" data-i18n="map.rain">Precipitación Anual</span>
+          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5">{distSafe.precipitacionAnual || '2.200 - 3.800 mm'}</strong>
         </div>
         <div class="bg-stone-50 border border-emerald-100 p-3 rounded-2xl">
-          <span class="text-[10px] uppercase font-bold text-zinc-500 block">Temperatura Media</span>
-          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5">{distribucion.temperaturaMedia || '14 - 20 °C'}</strong>
+          <span class="text-[10px] uppercase font-bold text-zinc-500 block" data-i18n="map.temp">Temperatura Media</span>
+          <strong class="text-[var(--cho-deep,#14301f)] font-bold block mt-0.5">{distSafe.temperaturaMedia || '14 - 20 °C'}</strong>
         </div>
         <div class="bg-stone-50 border border-emerald-100 p-3 rounded-2xl">
-          <span class="text-[10px] uppercase font-bold text-zinc-500 block">Registros de Campo</span>
+          <span class="text-[10px] uppercase font-bold text-zinc-500 block" data-i18n="map.records">Registros de Campo</span>
           <strong class="text-[var(--cho-forest,#1e4d36)] font-black block mt-0.5">{cantRegistros} {cantRegistros === 1 ? 'punto confirmado' : 'puntos confirmados'}</strong>
         </div>
       </div>
@@ -134,10 +135,10 @@ const mapConfigJson = JSON.stringify({
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
           </svg>
-          Visor Cartográfico Interactivo
+          <span data-i18n="map.viewerTitle">Visor Cartográfico Interactivo</span>
         </span>
         <span class="text-zinc-400">|</span>
-        <span class="text-zinc-500 hidden sm:inline">Desplázate y haz zoom sobre las zonas bioclimáticas</span>
+        <span class="text-zinc-500 hidden sm:inline" data-i18n="map.viewerHint">Desplázate y haz zoom sobre las zonas bioclimáticas</span>
       </div>
 
       <div class="flex items-center gap-2">
@@ -150,7 +151,7 @@ const mapConfigJson = JSON.stringify({
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
           </svg>
-          Centrar Especie
+          <span data-i18n="map.centerBtn">Centrar Especie</span>
         </button>
       </div>
     </div>
@@ -166,7 +167,7 @@ const mapConfigJson = JSON.stringify({
       {/* Marca de agua institucional elegante en la esquina inferior */}
       <div class="absolute bottom-2 left-2 z-[400] bg-white/90 backdrop-blur-md px-3 py-1 rounded-xl border border-emerald-200/80 text-[10px] font-bold text-[var(--cho-forest,#1e4d36)] shadow-sm pointer-events-none hidden sm:flex items-center gap-1.5">
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--cho-green,#2e7d52)]"></span>
-        Chocó Andino &middot; {nombreComun}
+        Chocó Andino &middot; <span data-species-id={slug} data-species-field="nombre">{nombreComun}</span>
       </div>
     </div>
 
@@ -177,9 +178,9 @@ const mapConfigJson = JSON.stringify({
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
           </svg>
-          Leyenda del Modelo de Idoneidad Bioclimática
+          <span data-i18n="map.legendTitle">Leyenda del Modelo de Idoneidad Bioclimática</span>
         </h4>
-        <span class="text-[11px] text-zinc-500 font-medium">Haz clic en los filtros para activar o desactivar capas</span>
+        <span class="text-[11px] text-zinc-500 font-medium" data-i18n="map.legendHint">Haz clic en los filtros para activar o desactivar capas</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -195,9 +196,9 @@ const mapConfigJson = JSON.stringify({
           <div class="space-y-0.5">
             <span class="flex items-center gap-1.5 font-bold text-emerald-950">
               <span class="w-3.5 h-3.5 rounded-md bg-[#2e7d32] border border-[#1b5e20] shrink-0"></span>
-              Condición Favorable
+              <span data-i18n="map.highTitle">Condición Favorable</span>
             </span>
-            <p class="text-[10px] text-zinc-600 leading-tight">
+            <p class="text-[10px] text-zinc-600 leading-tight" data-i18n="map.highDesc">
               Alta idoneidad: clima, altitud y vegetación óptimos para la especie.
             </p>
           </div>
@@ -214,9 +215,9 @@ const mapConfigJson = JSON.stringify({
           <div class="space-y-0.5">
             <span class="flex items-center gap-1.5 font-bold text-amber-950">
               <span class="w-3.5 h-3.5 rounded-md bg-[#f59e0b] border border-[#b45309] shrink-0"></span>
-              Condición Intermedia
+              <span data-i18n="map.medTitle">Condición Intermedia</span>
             </span>
-            <p class="text-[10px] text-zinc-600 leading-tight">
+            <p class="text-[10px] text-zinc-600 leading-tight" data-i18n="map.medDesc">
               Idoneidad moderada: ecotonos, bordes y corredores de paso.
             </p>
           </div>
@@ -233,9 +234,9 @@ const mapConfigJson = JSON.stringify({
           <div class="space-y-0.5">
             <span class="flex items-center gap-1.5 font-bold text-rose-950">
               <span class="w-3.5 h-3.5 rounded-md bg-[#dc2626] border border-[#991b1b] shrink-0"></span>
-              Poco Favorable
+              <span data-i18n="map.lowTitle">Poco Favorable</span>
             </span>
-            <p class="text-[10px] text-zinc-600 leading-tight">
+            <p class="text-[10px] text-zinc-600 leading-tight" data-i18n="map.lowDesc">
               Baja idoneidad o límites marginales de tolerancia bioclimática.
             </p>
           </div>
@@ -252,9 +253,9 @@ const mapConfigJson = JSON.stringify({
           <div class="space-y-0.5">
             <span class="flex items-center gap-1.5 font-bold text-[var(--cho-deep,#14301f)]">
               <span class="w-3.5 h-3.5 rounded-full bg-emerald-700 border-2 border-white shadow-sm flex items-center justify-center text-[8px] text-white shrink-0 font-black">●</span>
-              Presencia Confirmada
+              <span data-i18n="map.presenceTitle">Presencia Confirmada</span>
             </span>
-            <p class="text-[10px] text-zinc-600 leading-tight">
+            <p class="text-[10px] text-zinc-600 leading-tight" data-i18n="map.presenceDesc">
               Registros validados en campo, museos, fototrampeo y monitoreo.
             </p>
           </div>

@@ -85,7 +85,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
         <span class="text-emerald-700 hidden sm:inline">•</span>
         <span class="text-emerald-300 font-semibold hidden sm:inline" data-i18n={`cat.${d.categoria}`}>{d.categoria}</span>
         <span class="text-emerald-700 hidden md:inline">•</span>
-        <span class="text-emerald-100 font-medium truncate max-w-[200px] sm:max-w-xs">{d.nombre}</span>
+        <span class="text-emerald-100 font-medium truncate max-w-[200px] sm:max-w-xs" data-species-id={especie.id} data-species-field="nombre">{d.nombre}</span>
       </div>
 
       <div class="flex items-center gap-3 text-[11px] tracking-wider text-emerald-200 font-bold uppercase">
@@ -128,7 +128,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="absolute top-4 left-4 flex flex-wrap gap-2">
               <span class="bg-white/95 backdrop-blur-md text-[var(--cho-deep,#14301f)] text-xs font-black px-4 py-2 rounded-full border border-emerald-200 shadow-md inline-flex items-center gap-2 uppercase tracking-wider">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={iconoCat(d.categoria)}></svg>
-                {d.categoria}
+                <span data-i18n={`cat.${d.categoria}`}>{d.categoria}</span>
               </span>
             </div>
 
@@ -136,7 +136,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end text-xs">
               <div class="bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-emerald-100 text-zinc-800 max-w-[90%] shadow-lg">
                 <p class="text-[10px] uppercase tracking-widest text-[var(--cho-green,#2e7d52)] font-black flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--cho-green,#2e7d52)]"></span> Fotografía verificada
+                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--cho-green,#2e7d52)]"></span> <span data-i18n="slug.verifiedPhoto">Fotografía verificada</span>
                 </p>
                 <p class="text-xs font-serif italic text-emerald-950 font-bold truncate">{d.nombreCientifico}</p>
               </div>
@@ -150,11 +150,11 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.shield}></svg>
               </div>
               <div>
-                <span class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Estado UICN / Ecuador</span>
-                <span class="text-sm font-black text-[var(--cho-deep,#14301f)]">{d.estadoConservacion}</span>
+                <span class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest" data-i18n="slug.iucnLabel">Estado UICN / Ecuador</span>
+                <span class="text-sm font-black text-[var(--cho-deep,#14301f)]" data-species-id={especie.id} data-species-field="estadoConservacion">{d.estadoConservacion}</span>
               </div>
             </div>
-            <span class={`text-[11px] font-black px-3.5 py-1.5 rounded-xl border uppercase tracking-wider ${estadoColorBadge(d.estadoTono)}`}>
+            <span class={`text-[11px] font-black px-3.5 py-1.5 rounded-xl border uppercase tracking-wider ${estadoColorBadge(d.estadoTono)}`} data-species-id={especie.id} data-species-estado-short="1">
               {d.estadoConservacion.split('(')[1]?.replace(')', '') || 'Registrada'}
             </span>
           </div>
@@ -166,9 +166,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="space-y-2">
             <div class="inline-flex items-center gap-2 text-xs font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-widest bg-emerald-100/80 px-3.5 py-1.5 rounded-xl border border-emerald-300/80 shadow-sm">
               <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.leaf}></svg>
-              Especie de la Reserva del Chocó Andino
+              <span data-i18n="slug.reserveSpecies">Especie de la Reserva del Chocó Andino</span>
             </div>
-            <h1 class="text-3xl sm:text-5xl font-black text-[var(--cho-deep,#14301f)] leading-tight tracking-tight">
+            <h1 class="text-3xl sm:text-5xl font-black text-[var(--cho-deep,#14301f)] leading-tight tracking-tight" data-species-id={especie.id} data-species-field="nombre">
               {d.nombre}
             </h1>
             <p class="font-serif italic text-xl sm:text-2xl text-[var(--cho-green,#2e7d52)] font-semibold">
@@ -179,7 +179,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           {/* Introducción general a la especie */}
           <div class="bg-white/90 p-5 sm:p-6 rounded-2xl border border-emerald-200/90 shadow-md relative overflow-hidden">
             <div class="absolute top-0 right-0 w-24 h-24 opacity-5 pointer-events-none" set:html={helechoSvg}></div>
-            <p class="text-zinc-700 text-sm sm:text-base leading-relaxed relative z-10 font-normal">
+            <p class="text-zinc-700 text-sm sm:text-base leading-relaxed relative z-10 font-normal" data-species-id={especie.id} data-species-field="descripcion">
               {d.descripcion}
             </p>
           </div>
@@ -190,33 +190,33 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="bg-white p-4 rounded-2xl border border-emerald-200/80 shadow-sm space-y-1 hover:border-emerald-400 transition-colors">
               <span class="text-[11px] font-bold text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.mountain}></svg>
-                Rango Altitudinal
+                <span data-i18n="slug.altitude">Rango Altitudinal</span>
               </span>
-              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]">{d.rangoAltitudinal}</p>
+              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]" data-species-id={especie.id} data-species-field="rangoAltitudinal">{d.rangoAltitudinal}</p>
             </div>
 
             <div class="bg-white p-4 rounded-2xl border border-emerald-200/80 shadow-sm space-y-1 hover:border-emerald-400 transition-colors">
               <span class="text-[11px] font-bold text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.mapPin}></svg>
-                Hábitat Natural
+                <span data-i18n="slug.habitat">Hábitat Natural</span>
               </span>
-              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]">{d.habitat}</p>
+              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]" data-species-id={especie.id} data-species-field="habitat">{d.habitat}</p>
             </div>
 
             <div class="bg-white p-4 rounded-2xl border border-emerald-200/80 shadow-sm space-y-1 hover:border-emerald-400 transition-colors">
               <span class="text-[11px] font-bold text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.leaf}></svg>
-                {esFlora ? 'Nutrición / Crecimiento' : 'Alimentación'}
+                <span data-i18n={esFlora ? 'slug.nutrition' : 'slug.diet'}>{esFlora ? 'Nutrición / Crecimiento' : 'Alimentación'}</span>
               </span>
-              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]">{d.alimentacion}</p>
+              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]" data-species-id={especie.id} data-species-field="alimentacion">{d.alimentacion}</p>
             </div>
 
             <div class="bg-white p-4 rounded-2xl border border-emerald-200/80 shadow-sm space-y-1 hover:border-emerald-400 transition-colors">
               <span class="text-[11px] font-bold text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
-                {esFlora ? 'Tamaño / Altura' : 'Tamaño / Peso'}
+                <span data-i18n={esFlora ? 'slug.sizeHeight' : 'slug.sizeWeight'}>{esFlora ? 'Tamaño / Altura' : 'Tamaño / Peso'}</span>
               </span>
-              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]">{d.tamanoPeso}</p>
+              <p class="text-xs sm:text-sm font-bold text-[var(--cho-ink,#1b2a22)]" data-species-id={especie.id} data-species-field="tamanoPeso">{d.tamanoPeso}</p>
             </div>
 
           </div>
@@ -227,7 +227,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               href="#guia-completa" 
               class="bg-[var(--cho-forest,#1e4d36)] hover:bg-[var(--cho-deep,#14301f)] text-white font-black px-6 py-3.5 rounded-2xl text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-2 cursor-pointer"
             >
-              Explorar Ficha Científica
+              <span data-i18n="slug.exploreGuide">Explorar Ficha Científica</span>
               <svg class="w-4 h-4 text-[var(--cho-gold,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
             <a 
@@ -235,11 +235,12 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               class="bg-emerald-100 hover:bg-emerald-200 text-[var(--cho-forest,#1e4d36)] font-black px-5 py-3.5 rounded-2xl text-xs sm:text-sm transition-all border border-emerald-300 shadow-sm inline-flex items-center gap-2"
             >
               <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.mapPin}></svg>
-              Mapa de Distribución
+              <span data-i18n="slug.distMapBtn">Mapa de Distribución</span>
             </a>
             <a 
               href="/#catalogo" 
               class="bg-white hover:bg-emerald-50 text-[var(--cho-forest,#1e4d36)] font-bold px-4 py-3.5 rounded-2xl text-xs sm:text-sm transition-all border border-emerald-300 shadow-sm inline-flex items-center gap-2"
+              data-i18n="nav.backCatalog"
             >
               Volver al Catálogo
             </a>
@@ -259,11 +260,11 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-2xl bg-[var(--cho-forest,#1e4d36)] text-white flex items-center justify-center font-black text-sm shadow-md">1</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]">Morfología y Clasificación Biológica</h2>
-              <p class="text-xs text-zinc-500 font-medium">Anatomía, identificación visual y taxonomía formal</p>
+              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec1Title">Morfología y Clasificación Biológica</h2>
+              <p class="text-xs text-zinc-500 font-medium" data-i18n="slug.sec1Sub">Anatomía, identificación visual y taxonomía formal</p>
             </div>
           </div>
-          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200">Guía de Campo</span>
+          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200" data-i18n="slug.fieldGuide">Guía de Campo</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -273,9 +274,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div>
               <h3 class="text-sm font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider mb-2 flex items-center gap-2">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
-                Características Físicas
+                <span data-i18n="slug.physChars">Características Físicas</span>
               </h3>
-              <p class="text-zinc-700 text-sm leading-relaxed">
+              <p class="text-zinc-700 text-sm leading-relaxed" data-species-id={especie.id} data-species-field="caracteristicasFisicas">
                 {d.caracteristicasFisicas}
               </p>
             </div>
@@ -284,9 +285,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="bg-[#f2f8f4] border border-emerald-200 rounded-2xl p-5 space-y-2.5">
               <h4 class="text-xs font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-widest flex items-center gap-2">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic.check}></svg>
-                Rasgos Clave para Reconocerla en Campo
+                <span data-i18n="slug.fieldTraits">Rasgos Clave para Reconocerla en Campo</span>
               </h4>
-              <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed font-medium">
+              <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed font-medium" data-species-id={especie.id} data-species-field="rasgosIdentificacion">
                 {d.rasgosIdentificacion}
               </p>
             </div>
@@ -296,31 +297,31 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               <div class="space-y-4 pt-2 border-t border-emerald-100">
                 <h4 class="text-xs font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-widest flex items-center gap-1.5">
                   <svg class="w-3.5 h-3.5 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.flower}></svg>
-                  Estructura y Órganos Vegetales
+                  <span data-i18n="slug.botanicalStruct">Estructura y Órganos Vegetales</span>
                 </h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {d.caracteristicasBotanicas.hojas && (
                     <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/80">
-                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1">Hojas / Frondas:</strong>
-                      <span class="text-zinc-700 leading-relaxed">{d.caracteristicasBotanicas.hojas}</span>
+                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1" data-i18n="slug.leaves">Hojas / Frondas:</strong>
+                      <span class="text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="caracteristicasBotanicas.hojas">{d.caracteristicasBotanicas.hojas}</span>
                     </div>
                   )}
                   {d.caracteristicasBotanicas.flores && (
                     <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/80">
-                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1">Flores / Inflorescencias:</strong>
-                      <span class="text-zinc-700 leading-relaxed">{d.caracteristicasBotanicas.flores}</span>
+                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1" data-i18n="slug.flowers">Flores / Inflorescencias:</strong>
+                      <span class="text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="caracteristicasBotanicas.flores">{d.caracteristicasBotanicas.flores}</span>
                     </div>
                   )}
                   {d.caracteristicasBotanicas.frutosSemillas && (
                     <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/80">
-                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1">Frutos / Semillas / Esporas:</strong>
-                      <span class="text-zinc-700 leading-relaxed">{d.caracteristicasBotanicas.frutosSemillas}</span>
+                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1" data-i18n="slug.fruits">Frutos / Semillas / Esporas:</strong>
+                      <span class="text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="caracteristicasBotanicas.frutosSemillas">{d.caracteristicasBotanicas.frutosSemillas}</span>
                     </div>
                   )}
                   {d.caracteristicasBotanicas.troncoRaices && (
                     <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/80">
-                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1">Tronco / Tallo / Raíces:</strong>
-                      <span class="text-zinc-700 leading-relaxed">{d.caracteristicasBotanicas.troncoRaices}</span>
+                      <strong class="text-[var(--cho-forest,#1e4d36)] block mb-1" data-i18n="slug.trunk">Tronco / Tallo / Raíces:</strong>
+                      <span class="text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="caracteristicasBotanicas.troncoRaices">{d.caracteristicasBotanicas.troncoRaices}</span>
                     </div>
                   )}
                 </div>
@@ -333,36 +334,36 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div>
               <h3 class="text-sm font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider mb-4 flex items-center gap-2">
                 <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.book}></svg>
-                Clasificación Taxonómica
+                <span data-i18n="slug.taxonomyTitle">Clasificación Taxonómica</span>
               </h3>
 
               <div class="divide-y divide-emerald-100 text-xs sm:text-sm">
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Reino:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.kingdom">Reino:</span>
                   <span class="font-bold text-[var(--cho-deep,#14301f)]">{d.clasificacion.reino}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">{esFlora ? 'División / Filo:' : 'Filo:'}</span>
+                  <span class="text-zinc-500 font-medium" data-i18n={esFlora ? 'slug.division' : 'slug.phylum'}>{esFlora ? 'División / Filo:' : 'Filo:'}</span>
                   <span class="font-bold text-[var(--cho-deep,#14301f)]">{d.clasificacion.filo}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Clase:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.class">Clase:</span>
                   <span class="font-bold text-[var(--cho-deep,#14301f)]">{d.clasificacion.clase}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Orden:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.order">Orden:</span>
                   <span class="font-bold text-[var(--cho-deep,#14301f)]">{d.clasificacion.orden}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Familia:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.family">Familia:</span>
                   <span class="font-bold text-[var(--cho-green,#2e7d52)]">{d.clasificacion.familia}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Género:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.genus">Género:</span>
                   <span class="font-bold text-[var(--cho-deep,#14301f)] italic">{d.clasificacion.genero}</span>
                 </div>
                 <div class="py-2.5 flex justify-between items-center">
-                  <span class="text-zinc-500 font-medium">Especie:</span>
+                  <span class="text-zinc-500 font-medium" data-i18n="slug.species">Especie:</span>
                   <span class="font-bold text-[var(--cho-forest,#1e4d36)] italic">{d.nombreCientifico}</span>
                 </div>
               </div>
@@ -371,9 +372,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="bg-[#f0f7f2] p-4 rounded-2xl border border-emerald-200 text-xs text-emerald-950 leading-relaxed shadow-inner">
               <span class="font-bold text-[var(--cho-forest,#1e4d36)] block mb-1 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.check}></svg>
-                Registro de Biodiversidad:
+                <span data-i18n="slug.bioRecordTitle">Registro de Biodiversidad:</span>
               </span>
-              Especie validada y catalogada dentro del inventario de biodiversidad de la Mancomunidad del Chocó Andino de Pichincha, Ecuador.
+              <span data-i18n="slug.bioRecordDesc">Especie validada y catalogada dentro del inventario de biodiversidad de la Mancomunidad del Chocó Andino de Pichincha, Ecuador.</span>
             </div>
           </div>
 
@@ -386,11 +387,11 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-2xl bg-[var(--cho-forest,#1e4d36)] text-white flex items-center justify-center font-black text-sm shadow-md">2</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]">Ecología, Hábitat y Comportamiento</h2>
-              <p class="text-xs text-zinc-500 font-medium">Dinámica cotidiana, distribución y ciclo de vida en el bosque nublado</p>
+              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec2Title">Ecología, Hábitat y Comportamiento</h2>
+              <p class="text-xs text-zinc-500 font-medium" data-i18n="slug.sec2Sub">Dinámica cotidiana, distribución y ciclo de vida en el bosque nublado</p>
             </div>
           </div>
-          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200">Vida en la Reserva</span>
+          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200" data-i18n="slug.lifeInReserve">Vida en la Reserva</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -401,9 +402,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-[var(--cho-forest,#1e4d36)] flex items-center justify-center border border-emerald-200 shadow-sm">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.mapPin}></svg>
               </div>
-              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]">Distribución en Pichincha</h3>
-              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider">Parroquias y Reservas Locales</p>
-              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.distPichincha">Distribución en Pichincha</h3>
+              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider" data-i18n="slug.parishesReserves">Parroquias y Reservas Locales</p>
+              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="distribucionGeografica">
                 {d.distribucionGeografica}
               </p>
             </div>
@@ -415,9 +416,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-[var(--cho-forest,#1e4d36)] flex items-center justify-center border border-emerald-200 shadow-sm">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
               </div>
-              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]">{esFlora ? 'Condiciones de Crecimiento' : 'Comportamiento y Hábitos'}</h3>
-              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider">{esFlora ? 'Microclima de niebla' : 'Dinámica Diurna / Nocturna'}</p>
-              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]" data-i18n={esFlora ? 'slug.growthTitle' : 'slug.behaviorTitle'}>{esFlora ? 'Condiciones de Crecimiento' : 'Comportamiento y Hábitos'}</h3>
+              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider" data-i18n={esFlora ? 'slug.growthSub' : 'slug.behaviorSub'}>{esFlora ? 'Microclima de niebla' : 'Dinámica Diurna / Nocturna'}</p>
+              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field={esFlora ? 'condicionesCrecimiento' : 'comportamientoHabitos'}>
                 {esFlora ? d.condicionesCrecimiento : d.comportamientoHabitos}
               </p>
             </div>
@@ -429,9 +430,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
               <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-[var(--cho-forest,#1e4d36)] flex items-center justify-center border border-emerald-200 shadow-sm">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.leaf}></svg>
               </div>
-              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]">Reproducción y Ciclo Vital</h3>
-              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider">{esFlora ? 'Polinización y semillas' : 'Crianza y continuidad'}</p>
-              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+              <h3 class="text-base font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.reproTitle">Reproducción y Ciclo Vital</h3>
+              <p class="text-[11px] text-[var(--cho-green,#2e7d52)] font-black uppercase tracking-wider" data-i18n={esFlora ? 'slug.pollinationSub' : 'slug.reproSub'}>{esFlora ? 'Polinización y semillas' : 'Crianza y continuidad'}</p>
+              <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed" data-species-id={especie.id} data-species-field="reproduccionCiclo">
                 {d.reproduccionCiclo}
               </p>
             </div>
@@ -444,9 +445,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="bg-gradient-to-r from-[#eaf4ed] to-[#edf7f0] border border-emerald-200/90 rounded-3xl p-6 sm:p-8 space-y-2 shadow-md">
             <h3 class="text-xs font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-widest flex items-center gap-2">
               <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.tree}></svg>
-              Relación con otros organismos del bosque nublado
+              <span data-i18n="slug.relationTitle">Relación con otros organismos del bosque nublado</span>
             </h3>
-            <p class="text-zinc-800 text-sm sm:text-base leading-relaxed">
+            <p class="text-zinc-800 text-sm sm:text-base leading-relaxed" data-species-id={especie.id} data-species-field="relacionOrganismos">
               {d.relacionOrganismos}
             </p>
           </div>
@@ -459,11 +460,11 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-2xl bg-[var(--cho-forest,#1e4d36)] text-white flex items-center justify-center font-black text-sm shadow-md">3</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]">Distribución Potencial y Registros de Presencia</h2>
-              <p class="text-xs text-zinc-500 font-medium">Zonas de idoneidad ambiental bioclimática y observaciones confirmadas en Ecuador</p>
+              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec3Title">Distribución Potencial y Registros de Presencia</h2>
+              <p class="text-xs text-zinc-500 font-medium" data-i18n="slug.sec3Sub">Zonas de idoneidad ambiental bioclimática y observaciones confirmadas en Ecuador</p>
             </div>
           </div>
-          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200">Mapa Cartográfico Interactivo</span>
+          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200" data-i18n="slug.interactiveMapBadge">Mapa Cartográfico Interactivo</span>
         </div>
 
         <MapaDistribucion
@@ -484,11 +485,11 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-2xl bg-[var(--cho-forest,#1e4d36)] text-white flex items-center justify-center font-black text-sm shadow-md">4</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]">Rol Ecológico e Importancia para la Reserva</h2>
-              <p class="text-xs text-zinc-500 font-medium">Servicios ambientales, interconexión de cuencas y equilibrio biológico</p>
+              <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec4Title">Rol Ecológico e Importancia para la Reserva</h2>
+              <p class="text-xs text-zinc-500 font-medium" data-i18n="slug.sec4Sub">Servicios ambientales, interconexión de cuencas y equilibrio biológico</p>
             </div>
           </div>
-          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200">Equilibrio Natural</span>
+          <span class="text-xs font-black text-[var(--cho-green,#2e7d52)] uppercase tracking-wider hidden sm:inline bg-emerald-100/70 px-3 py-1.5 rounded-xl border border-emerald-200" data-i18n="slug.naturalBalance">Equilibrio Natural</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -496,10 +497,10 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="bg-white border border-emerald-200 rounded-3xl p-6 sm:p-8 space-y-3.5 shadow-md">
             <div class="flex items-center gap-2 text-[var(--cho-forest,#1e4d36)] font-black text-xs uppercase tracking-widest">
               <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
-              Función Ecológica Primaria
+              <span data-i18n="slug.ecoFunctionLabel">Función Ecológica Primaria</span>
             </div>
-            <h3 class="text-lg font-black text-[var(--cho-deep,#14301f)]">Servicios Ecosistémicos</h3>
-            <p class="text-zinc-700 text-sm leading-relaxed">
+            <h3 class="text-lg font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.ecoServices">Servicios Ecosistémicos</h3>
+            <p class="text-zinc-700 text-sm leading-relaxed" data-species-id={especie.id} data-species-field="funcionEcologica">
               {d.funcionEcologica}
             </p>
           </div>
@@ -507,10 +508,10 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="bg-white border border-emerald-200 rounded-3xl p-6 sm:p-8 space-y-3.5 shadow-md">
             <div class="flex items-center gap-2 text-amber-800 font-black text-xs uppercase tracking-widest">
               <svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.shield}></svg>
-              Valor para el Chocó Andino
+              <span data-i18n="slug.chocoValueLabel">Valor para el Chocó Andino</span>
             </div>
-            <h3 class="text-lg font-black text-[var(--cho-deep,#14301f)]">Identidad y Conservación Regional</h3>
-            <p class="text-zinc-700 text-sm leading-relaxed">
+            <h3 class="text-lg font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.regionalIdentity">Identidad y Conservación Regional</h3>
+            <p class="text-zinc-700 text-sm leading-relaxed" data-species-id={especie.id} data-species-field="importanciaChocoAndino">
               {d.importanciaChocoAndino}
             </p>
           </div>
@@ -526,13 +527,13 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div>
             <span class="text-amber-900 font-black text-xs uppercase tracking-widest block flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-              Protegiendo nuestro patrimonio natural
+              <span data-i18n="slug.protectionActive">Protección Activa</span>
             </span>
-            <h2 class="text-xl sm:text-3xl font-black text-[var(--cho-deep,#14301f)]">Amenazas y Acciones de Protección</h2>
+            <h2 class="text-xl sm:text-3xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec5Title">Amenazas y Acciones de Protección</h2>
           </div>
           <div class="inline-flex items-center gap-2 bg-white border border-amber-300 px-4 py-2 rounded-full text-xs font-black text-amber-950 shadow-sm">
             <svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.shield}></svg>
-            Estado: {d.estadoConservacion}
+            <span data-species-id={especie.id} data-species-field="estadoConservacion">{d.estadoConservacion}</span>
           </div>
         </div>
 
@@ -541,9 +542,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="space-y-3">
             <h3 class="text-sm font-black text-rose-950 uppercase tracking-wider flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
-              Principales Amenazas en la Región
+              <span data-i18n="slug.threatsTitle">Amenazas Principales</span>
             </h3>
-            <p class="text-zinc-800 text-sm leading-relaxed bg-white/90 p-5 rounded-2xl border border-rose-200/80 shadow-sm">
+            <p class="text-zinc-800 text-sm leading-relaxed bg-white/90 p-5 rounded-2xl border border-rose-200/80 shadow-sm" data-species-id={especie.id} data-species-field="amenazasPrincipales">
               {d.amenazasPrincipales}
             </p>
           </div>
@@ -551,9 +552,9 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           <div class="space-y-3">
             <h3 class="text-sm font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-wider flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[var(--cho-green,#2e7d52)]"></span>
-              Medidas y Acciones de Protección
+              <span data-i18n="slug.measuresTitle">Medidas y Acciones de Protección</span>
             </h3>
-            <p class="text-zinc-800 text-sm leading-relaxed bg-white/90 p-5 rounded-2xl border border-emerald-200/80 shadow-sm">
+            <p class="text-zinc-800 text-sm leading-relaxed bg-white/90 p-5 rounded-2xl border border-emerald-200/80 shadow-sm" data-species-id={especie.id} data-species-field="medidasProteccion">
               {d.medidasProteccion}
             </p>
           </div>
@@ -568,23 +569,22 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-black text-sm border border-amber-300 shadow-sm">✦</span>
               <div>
-                <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]">¿Sabías que...? Datos Curiosos</h2>
-                <p class="text-xs text-zinc-500 font-medium">Adaptaciones asombrosas y singularidades de la especie</p>
+                <h2 class="text-xl sm:text-2xl font-black text-[var(--cho-deep,#14301f)]" data-i18n="slug.sec6Title">¿Sabías que...? Datos Curiosos</h2>
+                <p class="text-xs text-zinc-500 font-medium" data-i18n="slug.sec6Sub">Adaptaciones asombrosas y singularidades de la especie</p>
               </div>
             </div>
-            <span class="text-xs font-black text-amber-800 uppercase tracking-wider hidden sm:inline bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">Adaptaciones Asombrosas</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {d.datosCuriosos.map((dato, i) => (
               <div class="bg-white border border-emerald-200 rounded-3xl p-6 relative overflow-hidden shadow-md flex flex-col justify-between hover:border-[var(--cho-gold,#d4a63a)] transition-colors">
                 <span class="text-4xl font-black text-emerald-100 absolute top-3 right-4 select-none">#{i + 1}</span>
-                <p class="text-sm text-zinc-800 leading-relaxed relative z-10 pt-2 font-medium">
+                <p class="text-sm text-zinc-800 leading-relaxed relative z-10 pt-2 font-medium" data-species-id={especie.id} data-species-field={`datosCuriosos.${i}`}>
                   {dato}
                 </p>
                 <div class="mt-4 pt-3 border-t border-emerald-100 flex items-center gap-1.5 text-xs text-[var(--cho-forest,#1e4d36)] font-bold">
                   <svg class="w-3.5 h-3.5 text-[var(--cho-gold,#d4a63a)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.sparkles}></svg>
-                  Curiosidad biológica
+                  <span data-i18n="slug.sec6Title">Curiosidad biológica</span>
                 </div>
               </div>
             ))}
@@ -596,7 +596,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
       <section class="bg-white border border-emerald-200 rounded-3xl p-6 sm:p-8 space-y-4 shadow-md">
         <h3 class="text-xs font-black text-[var(--cho-forest,#1e4d36)] uppercase tracking-widest flex items-center gap-2">
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.book}></svg>
-          Fuentes Bibliográficas y Enlaces de Consulta
+          <span data-i18n="slug.sourcesTitle">Fuentes Bibliográficas y Enlaces de Consulta</span>
         </h3>
         
         <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-zinc-700">
@@ -610,7 +610,7 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
                   rel="noopener noreferrer" 
                   class="text-[var(--cho-forest,#1e4d36)] hover:text-[var(--cho-green,#2e7d52)] font-black shrink-0 underline"
                 >
-                  Consultar &rarr;
+                  &rarr;
                 </a>
               )}
             </li>
@@ -627,14 +627,15 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
         >
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.arrowLeft}></svg>
           <div class="text-left">
-            <span class="text-[10px] text-zinc-500 block uppercase font-bold">Anterior</span>
-            <span class="truncate max-w-[150px] inline-block font-black">{prevEspecie.data.nombre}</span>
+            <span class="text-[10px] text-zinc-500 block uppercase font-bold" data-i18n="slug.prevSpecies">Anterior</span>
+            <span class="truncate max-w-[150px] inline-block font-black" data-species-id={prevEspecie.id} data-species-field="nombre">{prevEspecie.data.nombre}</span>
           </div>
         </a>
 
         <a 
           href="/#catalogo" 
           class="w-full sm:w-auto bg-[var(--cho-forest,#1e4d36)] hover:bg-[var(--cho-deep,#14301f)] text-white font-black px-8 py-3.5 rounded-2xl text-xs sm:text-sm transition-all shadow-md text-center"
+          data-i18n="slug.backToCatalogFull"
         >
           Volver al Catálogo del Chocó Andino
         </a>
@@ -644,8 +645,8 @@ const helechoSvg = `<svg class="w-full h-full text-emerald-900/10 pointer-events
           class="w-full sm:w-auto bg-white hover:bg-emerald-50 text-[var(--cho-ink,#1b2a22)] hover:text-[var(--cho-forest,#1e4d36)] px-5 py-3 rounded-2xl border border-emerald-200 text-xs font-bold transition-all flex items-center justify-center sm:justify-end gap-2 shadow-sm text-right"
         >
           <div class="text-right">
-            <span class="text-[10px] text-zinc-500 block uppercase font-bold">Siguiente</span>
-            <span class="truncate max-w-[150px] inline-block font-black">{nextEspecie.data.nombre}</span>
+            <span class="text-[10px] text-zinc-500 block uppercase font-bold" data-i18n="slug.nextSpecies">Siguiente</span>
+            <span class="truncate max-w-[150px] inline-block font-black" data-species-id={nextEspecie.id} data-species-field="nombre">{nextEspecie.data.nombre}</span>
           </div>
           <svg class="w-4 h-4 text-[var(--cho-green,#2e7d52)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.arrowRight}></svg>
         </a>
