@@ -423,252 +423,17 @@ const secciones = [
     reiniciarAsistente();
   });
 
-  // Motor del Asistente Educativo
-  const PRINCIPALES = ['Aves', 'Mamíferos', 'Anfibios', 'Insectos'];
-  const STOP = ['de', 'la', 'el', 'del', 'los', 'las', 'andino', 'andina', 'gigante'];
-  const nuevoEstado = () => ({
-    especie: null as string | null, categoria: null as string | null, recientes: [] as string[],
-    vistas: {} as Record<string, number>, compartidos: {} as Record<string, string[]>,
-    variantes: {} as Record<string, number>, preguntas: [] as string[], historial: [] as any[], region: 0, turnos: 0
-  });
-  let estadoAsistente = nuevoEstado();
-  function reiniciarAsistente() { estadoAsistente = nuevoEstado(); }
-
-  function normalizar(t: string) {
-    return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function singular(w: string) {
-    if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
-    if (w.length > 3 && w.endsWith('s')) return w.slice(0, -1);
-    return w;
-  }
-  const palabras = (n: string) => n.split(' ').filter(Boolean).map(singular);
-  const tiene = (ws: string[], ...claves: string[]) => claves.some((c) => ws.includes(c));
-  const minus1 = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
-  const esFlora = (e: any) => !PRINCIPALES.includes(e.data.categoria);
-  const porId = (id: string | null) => especiesData.find((e: any) => e.id === id);
-  const linea = (etq: string, v: any) => (v ? `• ${etq}: ${v}` : '');
-
-  function variar(clave: string, opciones: string[]) {
-    const v = estadoAsistente.variantes;
-    if (v[clave] === undefined) v[clave] = Math.floor(Math.random() * opciones.length) - 1;
-    v[clave] = (v[clave] + 1) % opciones.length;
-    return opciones[v[clave]];
-  }
-  function visto(clave: string) {
-    const c = estadoAsistente.vistas[clave] || 0;
-    estadoAsistente.vistas[clave] = c + 1;
-    return c;
-  }
-  function marcar(id: string, ...campos: string[]) {
-    const c = estadoAsistente.compartidos;
-    c[id] = c[id] || [];
-    campos.forEach((x) => { if (!c[id].includes(x)) c[id].push(x); });
-  }
-  function recordar(id: string) {
-    const r = estadoAsistente.recientes;
-    const i = r.indexOf(id);
-    if (i >= 0) r.splice(i, 1);
-    r.push(id);
-    if (r.length > 4) r.shift();
+  // Estado del historial de conversación para Gemini (/api/chat)
+  type ChatTurn = { role: 'user' | 'model'; text: string };
+  let chatHistory: ChatTurn[] = [];
+  function reiniciarAsistente() {
+    chatHistory = [];
   }
 
   function spField(e: any, field: string, fallback: string) {
     return (window as any).getSpeciesText ? (window as any).getSpeciesText(e.id, field, fallback) : fallback;
   }
   const isEn = () => document.documentElement.lang === 'en';
-
-  function buscarEspecies(ws: string[]) {
-    const halladas: any[] = [];
-    const spEn = (window as any).__SPECIES_EN__ || {};
-    especiesData.forEach((e: any) => {
-      const d = e.data;
-      const enName = spEn[e.id]?.nombre || '';
-      const toks = normalizar(d.nombre + ' ' + enName + ' ' + d.nombreCientifico).split(' ').map(singular).filter((s) => s.length > 2 && !STOP.includes(s));
-      const pos = ws.findIndex((w) => toks.includes(w));
-      if (pos >= 0) halladas.push({ e, pos });
-    });
-    return halladas.sort((a, b) => a.pos - b.pos).map((h) => h.e);
-  }
-
-  function categoriaDe(ws: string[]) {
-    if (tiene(ws, 'ave', 'pajaro', 'colibri', 'bird', 'hummingbird', 'toucan', 'quetzal')) return 'Aves';
-    if (tiene(ws, 'mamifero', 'mammal', 'bear', 'puma', 'sloth')) return 'Mamíferos';
-    if (tiene(ws, 'anfibio', 'amphibian', 'frog', 'toad')) return 'Anfibios';
-    if (tiene(ws, 'insecto', 'escarabajo', 'insect', 'butterfly', 'beetle', 'ant', 'mantis')) return 'Insectos';
-    if (tiene(ws, 'planta', 'flora', 'flor', 'orquidea', 'arbol', 'vegetacion', 'bromelia', 'plant', 'flower', 'orchid', 'tree', 'palm', 'fern')) return 'Flora';
-    if (tiene(ws, 'animal', 'fauna', 'wildlife')) return 'Fauna';
-    return null;
-  }
-
-  const enCategoria = (c: string) => especiesData.filter((e: any) => (c === 'Flora' ? esFlora(e) : c === 'Fauna' ? !esFlora(e) : e.data.categoria === c));
-
-  function explicarEstado(est: string) {
-    const s = normalizar(est || '');
-    if (isEn()) {
-      if (/datos insuficientes|data deficient/.test(s)) return 'There is not yet enough data to assess its extinction risk.';
-      if (/\bvu\b|vulnerable/.test(s)) return 'It faces a high risk of extinction in the wild.';
-      if (/\bnt\b|casi amenazado|near threatened/.test(s)) return 'It is close to qualifying as threatened if pressures continue.';
-      if (/\blc\b|menor|least concern/.test(s)) return 'It is at lower risk and not currently considered threatened in the wild.';
-      if (/estable|stable/.test(s)) return 'It is recorded with a stable population status.';
-      return '';
-    }
-    if (/datos insuficientes/.test(s)) return 'Todavía no hay información suficiente para evaluar su riesgo de extinción.';
-    if (/\bvu\b|vulnerable/.test(s)) return 'Enfrenta un riesgo alto de extinción en estado silvestre.';
-    if (/\bnt\b|casi amenazado/.test(s)) return 'Está cerca de cumplir los criterios para considerarse amenazada si las presiones continúan.';
-    if (/\blc\b|menor/.test(s)) return 'Es de menor riesgo: por ahora no se la considera amenazada en estado natural.';
-    if (/estable/.test(s)) return 'Se registra en estado poblacional estable.';
-    return '';
-  }
-
-  function fichaTxt(e: any) {
-    const d = e.data;
-    const nombre = spField(e, 'nombre', d.nombre);
-    const hab = spField(e, 'habitat', d.habitat);
-    const ali = spField(e, 'alimentacion', d.alimentacion);
-    const est = spField(e, 'estadoConservacion', d.estadoConservacion);
-    const desc = spField(e, 'descripcion', d.descripcion);
-    const catName = (window as any).t ? (window as any).t('cat.' + d.categoria, d.categoria) : d.categoria;
-    marcar(e.id, 'habitat', 'alimentacion', 'estado', 'cientifico', 'descripcion');
-    if (isEn()) {
-      const ini = variar('ficha', [`Information about **${nombre}**`, `Here is what I know about **${nombre}**`, `Profile of **${nombre}**`]);
-      return [`${ini} (*${d.nombreCientifico}*), from the ${catName} group:`, linea('Habitat', hab), linea('Diet', ali), linea('Conservation', est), desc ? `\n${desc}` : ''].filter(Boolean).join('\n');
-    }
-    const ini = variar('ficha', [`Información sobre **${nombre}**`, `Te cuento sobre **${nombre}**`, `Ficha de **${nombre}**`]);
-    return [`${ini} (*${d.nombreCientifico}*), del grupo ${catName}:`, linea('Hábitat', hab), linea('Alimentación', ali), linea('Conservación', est), desc ? `\n${desc}` : ''].filter(Boolean).join('\n');
-  }
-
-  function habTxt(e: any) {
-    const d = e.data; marcar(e.id, 'habitat');
-    const nombre = spField(e, 'nombre', d.nombre);
-    const hab = spField(e, 'habitat', d.habitat);
-    if (isEn()) return variar('hab', [`Habitat of **${nombre}**: ${minus1(hab)}.`, `Where **${nombre}** lives: ${minus1(hab)}.`]);
-    return variar('hab', [`Hábitat de **${nombre}**: ${minus1(hab)}.`, `Dónde vive **${nombre}**: ${minus1(hab)}.`, `Según el catálogo, el hábitat de **${nombre}** es: ${minus1(hab)}.`]);
-  }
-
-  function aliTxt(e: any) {
-    const d = e.data; marcar(e.id, 'alimentacion');
-    const nombre = spField(e, 'nombre', d.nombre);
-    const ali = spField(e, 'alimentacion', d.alimentacion);
-    if (isEn()) return variar('ali', [`Diet of **${nombre}**: ${minus1(ali)}.`, `About **${nombre}**'s feeding habits: ${minus1(ali)}.`]);
-    return variar('ali', [`Alimentación de **${nombre}**: ${minus1(ali)}.`, `Sobre la dieta de **${nombre}**: ${minus1(ali)}.`]);
-  }
-
-  function estTxt(e: any) {
-    const d = e.data; marcar(e.id, 'estado');
-    const nombre = spField(e, 'nombre', d.nombre);
-    const est = spField(e, 'estadoConservacion', d.estadoConservacion);
-    const exp = explicarEstado(est);
-    if (isEn()) return `**${nombre}** — conservation status: **${est}**. ${exp}`;
-    return `**${nombre}** — estado de conservación: **${est}**. ${exp}`;
-  }
-
-  function cieTxt(e: any) {
-    const d = e.data; marcar(e.id, 'cientifico');
-    const nombre = spField(e, 'nombre', d.nombre);
-    if (isEn()) return `The scientific name of **${nombre}** is *${d.nombreCientifico}*.`;
-    return variar('cie', [`El nombre científico de **${nombre}** es *${d.nombreCientifico}*.`, `Científicamente se clasifica como *${d.nombreCientifico}*.`]);
-  }
-
-  const MEDIDAS = [
-    'Visitar la reserva con guías locales y respetar los senderos establecidos.',
-    'Apoyar el ecoturismo comunitario y comprar a productores sostenibles locales.',
-    'No extraer orquídeas, bromelias ni comprar fauna silvestre.',
-    'Evitar plásticos de un solo uso y no dejar residuos en las fuentes hídricas.'
-  ];
-  const MEDIDAS_EN = [
-    'Visit the reserve with local guides and stay on established trails.',
-    'Support community ecotourism and buy from local sustainable producers.',
-    'Do not harvest orchids or bromeliads, and never buy wild animals.',
-    'Avoid single-use plastics and leave no waste near water sources.'
-  ];
-
-  function proTxt(e: any) {
-    const listSrc = isEn() ? MEDIDAS_EN : MEDIDAS;
-    const lista = listSrc.slice(0, 3).map((m) => `• ${m}`).join('\n');
-    const nombre = e ? spField(e, 'nombre', e.data.nombre) : '';
-    if (isEn()) {
-      const para = e ? `**${nombre}**` : 'the Chocó Andino';
-      return `Ways to help protect ${para}:\n${lista}`;
-    }
-    const para = e ? `**${nombre}**` : 'el Chocó Andino';
-    return `Formas de contribuir a proteger ${e ? 'a ' : ''}${para}:\n${lista}`;
-  }
-
-  function listaTxt(cat: string) {
-    const lista = enCategoria(cat);
-    if (isEn()) {
-      const catLabel = cat === 'Fauna' ? 'animals' : cat === 'Flora' ? 'plants' : ((window as any).t ? (window as any).t('cat.' + cat, cat).toLowerCase() : cat.toLowerCase());
-      if (!lista.length) return `I currently have no ${catLabel} species registered.`;
-      const items = lista.map((e: any) => `• **${spField(e, 'nombre', e.data.nombre)}** (*${e.data.nombreCientifico}*)`).join('\n');
-      return `${catLabel.charAt(0).toUpperCase() + catLabel.slice(1)} species in the catalog:\n${items}\n\nAsk me about any of them to see details.`;
-    }
-    const nombre = cat === 'Fauna' ? 'animales' : cat === 'Flora' ? 'plantas' : cat.toLowerCase();
-    if (!lista.length) return `Por ahora no tengo especies de ${nombre} registradas.`;
-    const items = lista.map((e: any) => `• **${e.data.nombre}** (*${e.data.nombreCientifico}*)`).join('\n');
-    return `Especies de ${nombre} en el catálogo:\n${items}\n\nPregúntame por cualquiera para ver sus detalles.`;
-  }
-
-  function generarRespuesta(texto: string): { texto: string; chips: string[] } {
-    const E = estadoAsistente;
-    const n = normalizar(texto);
-    if (!n) {
-      return isEn()
-        ? { texto: 'Write a question about the Chocó Andino or choose one of the suggestions.', chips: ['Spectacled bear', 'Chocó birds', 'Conservation'] }
-        : { texto: 'Escríbeme una pregunta sobre el Chocó Andino o elige una de las sugerencias.', chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación'] };
-    }
-    const ws = palabras(n);
-    E.turnos++;
-
-    const fl = {
-      ali: /\b(come|comen|comer|comida|aliment\w*|dieta|eat|eats|feed|diet|food)\b/.test(n),
-      hab: /\b(vive|viven|vivir|habita\w*|donde|live|lives|habitat|where)\b/.test(n),
-      est: /\b(peligro|amenaz\w*|riesgo|extin\w*|estado|uicn|endangered|threat\w*|status|iucn)\b/.test(n),
-      pro: /\b(proteg\w*|ayud\w*|cuid\w*|salv\w*|protect|help|save|conserv\w*)\b/.test(n),
-      cie: /\b(cientific\w*|scientific)\b/.test(n)
-    };
-
-    const sp = buscarEspecies(ws);
-    const cat = categoriaDe(ws);
-
-    if (sp.length) {
-      const e = sp[0];
-      recordar(e.id);
-      const nombre = spField(e, 'nombre', e.data.nombre);
-      let t = '';
-      if (fl.cie) t = cieTxt(e);
-      else if (fl.hab) t = habTxt(e);
-      else if (fl.ali) t = aliTxt(e);
-      else if (fl.est) t = estTxt(e);
-      else if (fl.pro) t = proTxt(e);
-      else t = fichaTxt(e);
-      return isEn()
-        ? { texto: t, chips: [`Where does ${nombre} live?`, `What does ${nombre} eat?`, `How to protect ${nombre}?`] }
-        : { texto: t, chips: [`¿Dónde vive ${nombre}?`, `¿De qué se alimenta?`, '¿Cómo protegerlo?'] };
-    }
-
-    if (cat) {
-      return isEn()
-        ? { texto: listaTxt(cat), chips: ['How can we help?', 'Spectacled bear', 'Forest flora'] }
-        : { texto: listaTxt(cat), chips: ['¿Cómo podemos ayudar?', 'Oso de anteojos', 'Flora del bosque'] };
-    }
-
-    if (fl.pro) {
-      return isEn()
-        ? { texto: proTxt(null), chips: ['Chocó birds', 'Spectacled bear', 'Flora & plants'] }
-        : { texto: proTxt(null), chips: ['Aves del Chocó', 'Oso de anteojos', 'Flora y plantas'] };
-    }
-
-    return isEn()
-      ? {
-          texto: 'The Chocó Andino of Pichincha is a UNESCO Biosphere Reserve spanning over 286,000 hectares. You can ask me about birds, mammals, amphibians, insects, flora, or how to help conserve them.',
-          chips: ['Spectacled bear', 'Chocó birds', 'Conservation']
-        }
-      : {
-          texto: 'El Chocó Andino de Pichincha es una Reserva de la Biosfera de la UNESCO con más de 286 mil hectáreas. Puedes preguntarme sobre aves, mamíferos, anfibios, insectos, flora o cómo ayudar a conservarlos.',
-          chips: ['Oso de anteojos', 'Aves del Chocó', 'Conservación']
-        };
-  }
 
   let asistenteOcupado = false;
 
@@ -742,10 +507,44 @@ const secciones = [
     mostrarEscribiendo();
 
     try {
-      const { texto: respuesta, chips } = generarRespuesta(text);
-      await new Promise((ok) => setTimeout(ok, 500));
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          history: chatHistory,
+          lang: isEn() ? 'en' : 'es',
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
       quitarEscribiendo();
-      agregarMensajeIA(respuesta, chips);
+
+      if (!res.ok || !data?.reply) {
+        const fallbackErr =
+          res.status === 429
+            ? isEn()
+              ? 'Too many requests in a short time. Please wait a few seconds and try again.'
+              : 'Has alcanzado temporalmente el límite de consultas. Espera unos segundos e inténtalo de nuevo.'
+            : data?.error ||
+              (isEn()
+                ? 'I could not connect with the AI Assistant right now. Please try again.'
+                : 'No pude obtener respuesta del Asistente IA en este momento. Inténtalo de nuevo.');
+        agregarMensajeIA(fallbackErr, []);
+        return;
+      }
+
+      chatHistory.push({ role: 'user', text });
+      chatHistory.push({ role: 'model', text: data.reply });
+      agregarMensajeIA(data.reply, []);
+    } catch {
+      quitarEscribiendo();
+      agregarMensajeIA(
+        isEn()
+          ? 'Connection error while contacting the AI Assistant. Please try again.'
+          : 'Error de conexión al consultar al Asistente IA. Por favor, inténtalo de nuevo.',
+        []
+      );
     } finally {
       quitarEscribiendo();
       asistenteOcupado = false;
