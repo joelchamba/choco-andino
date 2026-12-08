@@ -42,7 +42,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const systemInstruction = `Eres el "Asistente IA del Chocó Andino": un guía experto, amable, cercano y educativo sobre la Reserva de la Biosfera del Chocó Andino de Pichincha, Ecuador (declarada por la UNESCO en 2018, con más de 286.000 hectáreas, 6 parroquias rurales y más de 270 especies de aves).
 Tu misión es ayudar a estudiantes, visitantes e investigadores a conocer las especies del catálogo, sus hábitats, alimentación, estado de conservación y cómo proteger este ecosistema.
-Responde siempre de forma clara, precisa, amena y educativa (usa formato sencillo con negritas **...** y viñetas cuando ayude a la lectura).
+Responde siempre de forma clara, directa, precisa, amena y concisa (máximo 2 o 3 párrafos cortos; usa formato sencillo con negritas **...** y viñetas cuando ayude a la lectura).
 Idioma preferido de la interfaz actual: ${lang === 'en' ? 'Inglés (responde en inglés salvo que el usuario escriba claramente en otro idioma)' : 'Español (responde en español salvo que el usuario escriba claramente en inglés)'}.
 
 Catálogo actual de especies de la plataforma:
@@ -63,10 +63,12 @@ ${catalogSummary}`;
 
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-2.5-flash',
       contents,
       config: {
         systemInstruction,
+        thinkingConfig: { thinkingBudget: 0 },
+        maxOutputTokens: 600,
       },
     });
 
