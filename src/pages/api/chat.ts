@@ -67,8 +67,8 @@ ${catalogSummary}`;
       contents,
       config: {
         systemInstruction,
-        thinkingConfig: { thinkingBudget: 0 },
         maxOutputTokens: 600,
+        temperature: 0.7,
       },
     });
 
@@ -89,9 +89,9 @@ ${catalogSummary}`;
       status: 200,
       headers: { 'Content-Type': 'application/json' },
     });
-  } catch (err: any) {
-    const statusCode = Number(err?.status || err?.code) || 500;
-    const rawMsg = String(err?.message || err || '');
+  } catch (error: any) {
+    const statusCode = Number(error?.status || error?.code) || 500;
+    const rawMsg = error instanceof Error ? error.message : String(error);
     const isRateLimit =
       statusCode === 429 ||
       /429|RESOURCE_EXHAUSTED|quota|rate limit/i.test(rawMsg);
@@ -109,7 +109,7 @@ ${catalogSummary}`;
     console.error('Error en /api/chat:', rawMsg);
     return new Response(
       JSON.stringify({
-        error: 'Ocurrió un error al consultar al Asistente IA. Intenta de nuevo en un momento.',
+        error: rawMsg,
       }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
