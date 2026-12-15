@@ -1,0 +1,204 @@
+<div class="app-shell" [class.app-shell--collapsed]="sidebarCollapsed()">
+  <!-- Top bar móvil/tablet -->
+  <header class="mobile-topbar no-print">
+    <div class="mobile-topbar__left">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleMobileDrawer()"
+        aria-label="Abrir menú de navegación"
+      >
+        ☰
+      </button>
+      <div class="brand-compact">
+        <span class="brand-dot" aria-hidden="true">FCT</span>
+        <span class="brand-name">Bitácora FCT</span>
+      </div>
+    </div>
+
+    <div class="mobile-topbar__right">
+      <button
+        type="button"
+        class="role-pill"
+        [class.role-pill--tutor]="store.role() === 'tutor'"
+        (click)="setRole(store.role() === 'estudiante' ? 'tutor' : 'estudiante')"
+        title="Cambiar rol activo"
+      >
+        {{ store.role() === 'tutor' ? '👨‍🏫 Tutor' : '🎓 Estudiante' }}
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="store.toggleTheme()"
+        [attr.aria-label]="store.theme() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      >
+        {{ store.theme() === 'dark' ? '☀️' : '🌙' }}
+      </button>
+    </div>
+  </header>
+
+  <!-- Backdrop del drawer móvil -->
+  @if (mobileDrawerOpen()) {
+    <div class="drawer-backdrop no-print" (click)="closeMobileDrawer()"></div>
+  }
+
+  <!-- Sidebar (fija/colapsable en desktop, drawer en móvil/tablet) -->
+  <aside
+    class="sidebar no-print"
+    [class.sidebar--open]="mobileDrawerOpen()"
+    [class.sidebar--collapsed]="sidebarCollapsed()"
+  >
+    <div class="sidebar__header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">FCT</span>
+        @if (!sidebarCollapsed()) {
+          <div class="brand-text">
+            <strong>Bitácora FCT</strong>
+            <span>Pasantías Empresariales</span>
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn desktop-only"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="sidebarCollapsed() ? 'Expandir menú' : 'Colapsar menú'"
+      >
+        {{ sidebarCollapsed() ? '»' : '«' }}
+      </button>
+      <button
+        type="button"
+        class="icon-btn mobile-only"
+        (click)="closeMobileDrawer()"
+        aria-label="Cerrar menú"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Selector de rol -->
+    <div class="sidebar__role" [class.sidebar__role--compact]="sidebarCollapsed()">
+      @if (!sidebarCollapsed()) {
+        <span class="section-label">Modo de vista</span>
+        <div class="role-switch" role="group" aria-label="Selector de rol">
+          <button
+            type="button"
+            class="role-switch__btn"
+            [class.is-active]="store.role() === 'estudiante'"
+            (click)="setRole('estudiante')"
+          >
+            🎓 Estudiante
+          </button>
+          <button
+            type="button"
+            class="role-switch__btn"
+            [class.is-active]="store.role() === 'tutor'"
+            (click)="setRole('tutor')"
+          >
+            👨‍🏫 Tutor
+          </button>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="setRole(store.role() === 'estudiante' ? 'tutor' : 'estudiante')"
+          [title]="'Rol actual: ' + store.role()"
+        >
+          {{ store.role() === 'tutor' ? '👨‍🏫' : '🎓' }}
+        </button>
+      }
+    </div>
+
+    <!-- Navegación principal -->
+    <nav class="sidebar__nav" aria-label="Navegación principal">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          (click)="closeMobileDrawer()"
+          [title]="item.label"
+        >
+          <span class="nav-link__icon" aria-hidden="true">{{ item.icon }}</span>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-link__label">{{ item.label }}</span>
+            @if (item.badgeCount && item.badgeCount() > 0) {
+              <span class="nav-badge">{{ item.badgeCount() }}</span>
+            }
+          }
+        </a>
+      }
+    </nav>
+
+    <!-- Resumen rápido en sidebar -->
+    @if (!sidebarCollapsed()) {
+      <div class="sidebar__summary">
+        <div class="summary-mini">
+          <div class="summary-mini__row">
+            <span>Horas validadas</span>
+            <strong>{{ store.summary().horasValidadas }} / {{ store.summary().horasRequeridas }}h</strong>
+          </div>
+          <div class="summary-mini__bar">
+            <div
+              class="summary-mini__fill"
+              [style.width.%]="store.summary().porcentajeValidadas"
+            ></div>
+          </div>
+          <small>{{ store.config().empresaNombre }}</small>
+        </div>
+      </div>
+    }
+
+    <!-- Controles inferiores -->
+    <div class="sidebar__footer">
+      <button
+        type="button"
+        class="btn btn-ghost footer-btn"
+        (click)="store.toggleTheme()"
+        [title]="store.theme() === 'dark' ? 'Modo claro' : 'Modo oscuro'"
+      >
+        <span>{{ store.theme() === 'dark' ? '☀️' : '🌙' }}</span>
+        @if (!sidebarCollapsed()) {
+          <span>{{ store.theme() === 'dark' ? 'Modo claro' : 'Modo oscuro' }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        class="btn btn-ghost footer-btn"
+        (click)="resetDemo()"
+        title="Restaurar datos de ejemplo"
+      >
+        <span>↺</span>
+        @if (!sidebarCollapsed()) {
+          <span>Restaurar demo</span>
+        }
+      </button>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div class="main-container">
+      <router-outlet />
+    </div>
+  </main>
+
+  <!-- Barra inferior móvil -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Navegación rápida móvil">
+    @for (item of navItems; track item.path) {
+      <a
+        class="bottom-link"
+        [routerLink]="item.path"
+        routerLinkActive="is-active"
+      >
+        <span class="bottom-link__icon" aria-hidden="true">{{ item.icon }}</span>
+        <span class="bottom-link__label">{{ item.shortLabel }}</span>
+        @if (item.badgeCount && item.badgeCount() > 0) {
+          <span class="bottom-badge">{{ item.badgeCount() }}</span>
+        }
+      </a>
+    }
+  </nav>
+</div>

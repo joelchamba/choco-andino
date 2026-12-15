@@ -60,24 +60,31 @@ async function main() {
   }
   console.log('   ✓ Schema y tablas creadas exitosamente.\n');
 
-  // 2. Crear Administrador Inicial
+  // 2. Crear o Actualizar Administrador Inicial
   console.log('2️⃣ Verificando usuario administrador...');
   const defaultUser = (process.env.DEFAULT_ADMIN_USER || 'admin').toLowerCase();
   const defaultPass = process.env.DEFAULT_ADMIN_PASSWORD || 'ChocoAndino2026!';
 
-  const existingUsers = await sql`SELECT COUNT(*)::int AS count FROM usuarios`;
-  if (existingUsers[0].count === 0) {
-    const salt = crypto.randomBytes(16).toString('hex');
-    const hash = crypto.scryptSync(defaultPass, salt, 64).toString('hex');
-    const id = crypto.randomUUID();
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(defaultPass, salt, 64).toString('hex');
 
+  const existingAdmin = await sql`
+    SELECT id FROM usuarios WHERE LOWER(username) = LOWER(${defaultUser}) LIMIT 1
+  `;
+  if (existingAdmin.length === 0) {
+    const id = crypto.randomUUID();
     await sql`
       INSERT INTO usuarios (id, username, password_hash, salt, nombre, email, rol)
       VALUES (${id}, ${defaultUser}, ${hash}, ${salt}, 'Administrador del Chocó', 'admin@chocoandino.org', 'admin')
     `;
-    console.log(`   ✓ Administrador creado: Usuario "${defaultUser}" | Password "${defaultPass}"`);
+    console.log(`   ✓ Administrador creado: Usuario "${defaultUser}"`);
   } else {
-    console.log('   ✓ Usuario administrador ya existente.');
+    await sql`
+      UPDATE usuarios
+      SET password_hash = ${hash}, salt = ${salt}, rol = 'admin'
+      WHERE id = ${existingAdmin[0].id}
+    `;
+    console.log(`   ✓ Credenciales de administrador actualizadas para "${defaultUser}".`);
   }
 
   // 3. Sembrado de las 40 Especies Iniciales
