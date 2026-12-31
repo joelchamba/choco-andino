@@ -2,6 +2,8 @@
 // Catálogo científico de distribución potencial y registros de campo del Chocó Andino
 // Modelado bioclimático MaxEnt / Envolventes climáticas de Ecuador y registros biológicos validados
 
+import { buildOrRepairDistribucion, type EspecieGeoInput } from '../lib/distribucionEngine';
+
 export interface RegistroPresencia {
   id?: string;
   localidad: string;
@@ -21,7 +23,7 @@ export interface ZonaIdoneidad {
   color: string;
   opacidad: number;
   borde: string;
-  coordenadas: [number, number][]; // [lat, lng] polígono cerrado
+  coordenadas: [number, number][] | [number, number][][]; // [lat, lng] anillo simple o polígono con huecos
 }
 
 export interface DistribucionPotencialData {
@@ -7380,142 +7382,44 @@ export const distribucionesEspecies: Record<string, DistribucionPotencialData> =
 };
 
 /**
- * Genera un modelo potencial inteligente para especies nuevas o agregadas dinámicamente desde el panel admin
+ * Genera un modelo potencial basado en relieve real (SRTM 90m) y nicho ecológico
+ * para especies nuevas o agregadas dinámicamente desde el panel admin.
  */
 export function generarDistribucionEspecie(
   nombre: string,
   nombreCientifico: string,
   categoria: string,
   rangoAltitudinal?: string,
-  habitat?: string
+  habitat?: string,
+  distribucionGeografica?: string
 ): DistribucionPotencialData {
-  const altText = (rangoAltitudinal || '').toLowerCase();
-  const esPisoBajo = altText.includes('400') || altText.includes('500') || altText.includes('800') || altText.includes('1.000');
-  const esPisoAlto = altText.includes('2.500') || altText.includes('3.000') || altText.includes('páramo');
-
-  let centroMapa: [number, number] = [0.060, -78.710];
-  let zoom = 11;
-  let rangoOpt = rangoAltitudinal || '1.200 - 2.200 m s.n.m.';
-  let precipitacion = '2.400 - 3.600 mm';
-  let temperatura = '14 - 20 °C';
-
-  let alta: [number, number][];
-  let media: [number, number][];
-  let baja: [number, number][];
-
-  if (esPisoBajo) {
-    centroMapa = [0.150, -78.830];
-    precipitacion = '3.000 - 4.500 mm';
-    temperatura = '19 - 25 °C';
-    alta = [
-      [0.220, -78.850], [0.200, -78.760], [0.140, -78.740], [0.070, -78.760],
-      [0.030, -78.810], [0.050, -78.880], [0.120, -78.920], [0.180, -78.910],
-      [0.220, -78.850]
-    ];
-    media = [
-      [0.260, -78.820], [0.240, -78.710], [0.160, -78.690], [0.040, -78.720],
-      [-0.010, -78.780], [0.010, -78.920], [0.100, -78.960], [0.210, -78.950],
-      [0.260, -78.820]
-    ];
-    baja = [
-      [0.300, -78.790], [0.270, -78.660], [0.180, -78.640], [0.010, -78.680],
-      [-0.050, -78.750], [-0.030, -78.950], [0.080, -79.010], [0.240, -78.990],
-      [0.300, -78.790]
-    ];
-  } else if (esPisoAlto) {
-    centroMapa = [0.010, -78.600];
-    precipitacion = '1.600 - 2.800 mm';
-    temperatura = '8 - 14 °C';
-    alta = [
-      [0.100, -78.620], [0.080, -78.540], [0.000, -78.530], [-0.070, -78.560],
-      [-0.110, -78.600], [-0.090, -78.680], [-0.020, -78.690], [0.050, -78.680],
-      [0.100, -78.620]
-    ];
-    media = [
-      [0.150, -78.650], [0.120, -78.500], [0.020, -78.490], [-0.100, -78.520],
-      [-0.160, -78.560], [-0.130, -78.720], [-0.050, -78.740], [0.070, -78.730],
-      [0.150, -78.650]
-    ];
-    baja = [
-      [0.200, -78.680], [0.160, -78.450], [0.040, -78.440], [-0.130, -78.470],
-      [-0.200, -78.520], [-0.170, -78.760], [-0.080, -78.790], [0.090, -78.780],
-      [0.200, -78.680]
-    ];
-  } else {
-    alta = [
-      [0.150, -78.680], [0.130, -78.610], [0.070, -78.600], [0.010, -78.630],
-      [-0.030, -78.670], [-0.020, -78.740], [0.040, -78.780], [0.110, -78.760],
-      [0.150, -78.680]
-    ];
-    media = [
-      [0.190, -78.710], [0.160, -78.570], [0.080, -78.550], [-0.020, -78.590],
-      [-0.070, -78.650], [-0.060, -78.780], [0.010, -78.830], [0.120, -78.810],
-      [0.190, -78.710]
-    ];
-    baja = [
-      [0.240, -78.740], [0.200, -78.520], [0.090, -78.500], [-0.050, -78.540],
-      [-0.110, -78.610], [-0.100, -78.830], [-0.020, -78.890], [0.100, -78.870],
-      [0.240, -78.740]
-    ];
-  }
-
-  return {
-    disponible: true,
-    estadoValidacion: 'en_evaluacion',
-    rangoOptimo: rangoOpt,
-    ecosistemasClave: [habitat || 'Bosque Nublado Montano', 'Laderas húmedas de la Reserva Chocó Andino'],
-    precipitacionAnual: precipitacion,
-    temperaturaMedia: temperatura,
-    resumenDistribucion: `Distribución estimada en el Chocó Andino de Pichincha y vertientes adyacentes de los Andes del noroeste para ${nombre} (${nombreCientifico}).`,
-    explicacionHabitat: `Habita el piso bioclimático de ${rangoOpt}, asociado a ecosistemas de ${habitat || 'bosque nublado'}.`,
-    centroMapa,
-    zoomInicial: zoom,
-    zonas: [
-      {
-        nivel: 'alta',
-        nombre: 'Condiciones Potencialmente Favorables (Alta Idoneidad)',
-        descripcion: 'Zonas que coinciden con el rango altitudinal y humedad requerida por la especie.',
-        color: '#2e7d32',
-        opacidad: 0.45,
-        borde: '#1b5e20',
-        coordenadas: alta
-      },
-      {
-        nivel: 'media',
-        nombre: 'Condiciones Intermedias (Moderada Idoneidad)',
-        descripcion: 'Franjas de amortiguamiento y transición altitudinal.',
-        color: '#f59e0b',
-        opacidad: 0.35,
-        borde: '#b45309',
-        coordenadas: media
-      },
-      {
-        nivel: 'baja',
-        nombre: 'Condiciones Poco Favorables (Baja Idoneidad)',
-        descripcion: 'Zonas límite o de idoneidad ambiental marginal.',
-        color: '#dc2626',
-        opacidad: 0.25,
-        borde: '#991b1b',
-        coordenadas: baja
-      }
-    ],
-    registrosPresencia: [
-      {
-        localidad: 'Reserva de Biosfera Chocó Andino (Pichincha)',
-        lat: centroMapa[0],
-        lng: centroMapa[1],
-        altitud: rangoOpt.split('-')[0]?.trim() || '1.400 m s.n.m.',
-        fuente: 'Inventario de Biodiversidad / Registro en Evaluación',
-        tipoRegistro: 'Observación en campo',
-        detalles: `Registro base ingresado para ${nombre} (${nombreCientifico}).`
-      }
-    ],
-    notaMetodologica: 'Modelo preliminar generado a partir del rango altitudinal y bioma reportado en el catálogo. Se encuentra en proceso de validación con registros geoespaciales adicionales.'
-  };
+  return buildOrRepairDistribucion(undefined, {
+    nombre,
+    nombreCientifico,
+    categoria,
+    rangoAltitudinal,
+    habitat,
+    distribucionGeografica,
+  });
 }
 
 /**
- * Obtiene los datos de distribución para una especie por su identificador o slug
+ * Recalcula o repara las zonas de distribución de una especie conservando
+ * sus registros GPS confirmados y metadatos existentes.
+ */
+export function regenerarDistribucionConZonas(
+  distribucionActual: Partial<DistribucionPotencialData> | undefined,
+  datosEspecie: EspecieGeoInput,
+  forceRecalculateZones = false
+): DistribucionPotencialData {
+  return buildOrRepairDistribucion(distribucionActual, datosEspecie, {
+    forceRecalculateZones,
+  });
+}
+
+/**
+ * Obtiene los datos de distribución para una especie por su identificador o slug,
+ * generando polígonos topográficos reales en todos los casos y preservando registros GPS.
  */
 export function getDistribucionPorSlug(
   slug: string,
@@ -7525,16 +7429,28 @@ export function getDistribucionPorSlug(
     categoria?: string;
     rangoAltitudinal?: string;
     habitat?: string;
+    distribucionGeografica?: string;
   }
 ): DistribucionPotencialData {
-  if (distribucionesEspecies[slug]) {
-    return distribucionesEspecies[slug];
-  }
-
-  // Si existe en las 40 especies pero con slug normalizado
   const normSlug = slug.toLowerCase().trim();
-  if (distribucionesEspecies[normSlug]) {
-    return distribucionesEspecies[normSlug];
+  const baseData = distribucionesEspecies[slug] || distribucionesEspecies[normSlug];
+
+  if (baseData) {
+    // Preservar registros GPS y metadatos validados de las 40 especies iniciales,
+    // pero reemplazar polígonos estáticos por zonas topográficas reales (SRTM 90m)
+    return buildOrRepairDistribucion(
+      baseData,
+      {
+        nombre: datosEspecie?.nombre || slug,
+        nombreCientifico: datosEspecie?.nombreCientifico || '',
+        categoria: datosEspecie?.categoria,
+        rangoAltitudinal: datosEspecie?.rangoAltitudinal || baseData.rangoOptimo,
+        rangoOptimo: baseData.rangoOptimo,
+        habitat: datosEspecie?.habitat || baseData.explicacionHabitat || baseData.ecosistemasClave?.join(', '),
+        distribucionGeografica: datosEspecie?.distribucionGeografica || baseData.resumenDistribucion,
+      },
+      { forceRecalculateZones: true }
+    );
   }
 
   // Generación automática para nuevas especies agregadas desde el admin/BD
@@ -7543,6 +7459,7 @@ export function getDistribucionPorSlug(
     datosEspecie?.nombreCientifico || 'Especie sp.',
     datosEspecie?.categoria || 'Aves',
     datosEspecie?.rangoAltitudinal,
-    datosEspecie?.habitat
+    datosEspecie?.habitat,
+    datosEspecie?.distribucionGeografica
   );
 }

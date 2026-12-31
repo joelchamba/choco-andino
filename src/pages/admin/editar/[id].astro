@@ -25,6 +25,12 @@ if (!especie) {
 const d = especie.data;
 const esFlora = d.categoria === 'Flora';
 const bot = d.caracteristicasBotanicas || {};
+const tax = d.clasificacion || {};
+const dist = d.distribucionPotencial || {};
+const registrosIniciales = Array.isArray(dist.registrosPresencia) ? dist.registrosPresencia : [];
+const centroLat = Array.isArray(dist.centroMapa) ? dist.centroMapa[0] : 0.065;
+const centroLng = Array.isArray(dist.centroMapa) ? dist.centroMapa[1] : -78.71;
+const zoomInicial = typeof dist.zoomInicial === 'number' ? dist.zoomInicial : 10;
 ---
 
 <Layout title={`Editar ${d.nombre} | Panel Chocó Andino`}>
@@ -182,6 +188,98 @@ const bot = d.caracteristicasBotanicas || {};
                 />
               </div>
 
+            </div>
+
+            {/* Subsección: Clasificación Taxonómica */}
+            <div class="bg-stone-50/80 border border-emerald-200/80 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-2">
+                <span class="text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]">
+                  Clasificación Taxonómica
+                </span>
+                <span class="text-[11px] text-zinc-500">
+                  Se muestra en el cuadro taxonómico de la ficha pública.
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                  <label for="taxReino" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Reino
+                  </label>
+                  <input
+                    type="text"
+                    id="taxReino"
+                    name="taxReino"
+                    value={tax.reino || (esFlora ? 'Plantae' : 'Animalia')}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxFilo" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Filo o División
+                  </label>
+                  <input
+                    type="text"
+                    id="taxFilo"
+                    name="taxFilo"
+                    value={tax.filo || (esFlora ? 'Tracheophyta' : d.categoria === 'Insectos' ? 'Arthropoda' : 'Chordata')}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxClase" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Clase
+                  </label>
+                  <input
+                    type="text"
+                    id="taxClase"
+                    name="taxClase"
+                    value={tax.clase || ''}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxOrden" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Orden
+                  </label>
+                  <input
+                    type="text"
+                    id="taxOrden"
+                    name="taxOrden"
+                    value={tax.orden || ''}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxFamilia" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Familia
+                  </label>
+                  <input
+                    type="text"
+                    id="taxFamilia"
+                    name="taxFamilia"
+                    value={tax.familia || ''}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxGenero" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Género
+                  </label>
+                  <input
+                    type="text"
+                    id="taxGenero"
+                    name="taxGenero"
+                    value={tax.genero || ''}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm italic focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -482,12 +580,15 @@ const bot = d.caracteristicasBotanicas || {};
             </div>
           </div>
 
-          {/* SECCIÓN: MAPA DE DISTRIBUCIÓN POTENCIAL */}
-          <div class="space-y-3 pt-2">
-            <div class="border-b border-emerald-200 pb-2 flex items-center justify-between">
-              <h2 class="text-sm font-black text-emerald-900 uppercase tracking-wide">
-                Mapa de Distribución Potencial
-              </h2>
+          {/* SECCIÓN 6: MAPA DE DISTRIBUCIÓN POTENCIAL Y REGISTROS GPS */}
+          <div class="space-y-5 pt-2">
+            <div class="border-b border-emerald-200 pb-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-[var(--cho-forest,#1e4d36)] text-white text-xs font-black flex items-center justify-center">6</span>
+                <h2 class="text-base font-black text-[var(--cho-deep,#14301f)] uppercase tracking-wide">
+                  Mapa de Distribución Potencial y Registros GPS
+                </h2>
+              </div>
               <a 
                 href={`/especies/${especie.id}#distribucion-potencial`} 
                 target="_blank" 
@@ -496,15 +597,224 @@ const bot = d.caracteristicasBotanicas || {};
                 Ver mapa interactivo en la ficha pública &rarr;
               </a>
             </div>
-            
-            <div class="bg-stone-50 border border-emerald-100 p-4 rounded-2xl text-xs text-zinc-700 space-y-1.5">
-              <div class="font-bold text-[var(--cho-forest,#1e4d36)] flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                Modelo Bioclimático Activo
+
+            <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]">
+                  Parámetros de Distribución Potencial
+                </span>
+                <span class="text-[11px] text-zinc-600">
+                  Si modificas el rango altitudinal o hábitat, las zonas (Verde, Naranja, Rojo) se actualizarán automáticamente.
+                </span>
               </div>
-              <p>
-                El visor cartográfico individual utiliza OpenStreetMap y Leaflet con polígonos de idoneidad ambiental (Verde, Amarillo, Rojo) y marcadores de presencia confirmados para <em>{d.nombre}</em>.
-              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                  <label for="distEstadoValidacion" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Estado de Validación
+                  </label>
+                  <select
+                    id="distEstadoValidacion"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold text-[var(--cho-deep,#14301f)] focus:outline-none focus:border-emerald-500"
+                  >
+                    <option value="validado" selected={dist.estadoValidacion === 'validado'}>Modelo Bioclimático Validado</option>
+                    <option value="en_evaluacion" selected={dist.estadoValidacion === 'en_evaluacion' || !dist.estadoValidacion}>En Proceso de Validación</option>
+                    <option value="pendiente" selected={dist.estadoValidacion === 'pendiente'}>Pendiente / Datos Preliminares</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distRangoOptimo" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Rango Altitudinal Óptimo
+                  </label>
+                  <input
+                    type="text"
+                    id="distRangoOptimo"
+                    value={dist.rangoOptimo || d.rangoAltitudinal || ''}
+                    placeholder="Ej: 1.000 - 2.100 m s.n.m."
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distPrecipitacion" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Precipitación Anual
+                  </label>
+                  <input
+                    type="text"
+                    id="distPrecipitacion"
+                    value={dist.precipitacionAnual || ''}
+                    placeholder="Ej: 2.400 - 3.800 mm"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distTemperatura" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Temperatura Media
+                  </label>
+                  <input
+                    type="text"
+                    id="distTemperatura"
+                    value={dist.temperaturaMedia || ''}
+                    placeholder="Ej: 14 - 19 °C"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distCentroLat" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Centro del Mapa (Latitud)
+                  </label>
+                  <input
+                    type="number"
+                    step="any"
+                    id="distCentroLat"
+                    value={centroLat}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distCentroLng" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Centro del Mapa (Longitud)
+                  </label>
+                  <input
+                    type="number"
+                    step="any"
+                    id="distCentroLng"
+                    value={centroLng}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="distZoom" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Zoom Inicial (7 - 16)
+                  </label>
+                  <input
+                    type="number"
+                    min="7"
+                    max="16"
+                    id="distZoom"
+                    value={zoomInicial}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div class="space-y-1 sm:col-span-2">
+                  <label for="distResumen" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Resumen de Distribución Geográfica (Visor)
+                  </label>
+                  <input
+                    type="text"
+                    id="distResumen"
+                    value={dist.resumenDistribucion || d.distribucionGeografica || ''}
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label for="distExplicacionHabitat" class="block text-[11px] font-bold uppercase text-zinc-700">
+                  Explicación de Microhábitat (Visor)
+                </label>
+                <textarea
+                  id="distExplicacionHabitat"
+                  rows="2"
+                  class="w-full bg-white border border-emerald-200 rounded-xl p-2.5 text-xs focus:outline-none focus:border-emerald-500"
+                >{dist.explicacionHabitat || ''}</textarea>
+              </div>
+
+              <label class="flex items-center gap-2.5 pt-1 cursor-pointer text-xs font-bold text-[var(--cho-deep,#14301f)]">
+                <input
+                  type="checkbox"
+                  id="distRecalcularZonas"
+                  class="rounded text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+                />
+                <span>Forzar recálculo de polígonos de idoneidad (Verde / Naranja / Rojo) con el relieve del Chocó Andino al guardar</span>
+              </label>
+            </div>
+
+            {/* Registros de Presencia Confirmada (GPS) */}
+            <div class="bg-stone-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+                <div>
+                  <span class="text-xs font-black uppercase tracking-wider text-[var(--cho-deep,#14301f)] block">
+                    Registros de Presencia Confirmada (Puntos GPS)
+                  </span>
+                  <span class="text-[11px] text-zinc-600">
+                    Estos marcadores se muestran por separado de las zonas de idoneidad potencial.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="btnAddGps"
+                  class="bg-[var(--cho-forest,#1e4d36)] hover:bg-[var(--cho-deep,#14301f)] text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors cursor-pointer shadow-sm"
+                >
+                  + Agregar punto GPS
+                </button>
+              </div>
+
+              <div id="gpsListContainer" class="space-y-3">
+                {registrosIniciales.length === 0 ? (
+                  <p id="gpsEmptyMsg" class="text-xs text-zinc-500 italic py-2">
+                    No hay puntos GPS confirmados registrados todavía. Usa "+ Agregar punto GPS" para añadir uno.
+                  </p>
+                ) : (
+                  registrosIniciales.map((reg: any, idx: number) => (
+                    <div class="gps-record-card bg-white border border-emerald-200 rounded-xl p-4 space-y-3 shadow-sm">
+                      <div class="flex items-center justify-between border-b border-emerald-50 pb-2">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800">
+                          Registro GPS #{idx + 1}
+                        </span>
+                        <button
+                          type="button"
+                          class="btn-remove-gps text-[11px] font-bold text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 cursor-pointer"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="space-y-1 sm:col-span-2">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Localidad / Reserva</label>
+                          <input type="text" class="gps-localidad w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.localidad || ''} placeholder="Ej: Reserva Maquipucuna" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Latitud</label>
+                          <input type="number" step="any" class="gps-lat w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.lat ?? ''} placeholder="0.1250" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Longitud</label>
+                          <input type="number" step="any" class="gps-lng w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.lng ?? ''} placeholder="-78.6310" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Altitud</label>
+                          <input type="text" class="gps-altitud w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.altitud || ''} placeholder="1.450 m s.n.m." />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Tipo de Registro</label>
+                          <select class="gps-tipo w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs">
+                            <option value="Observación en campo" selected={reg.tipoRegistro === 'Observación en campo'}>Observación en campo</option>
+                            <option value="Espécimen de herbario/museo" selected={reg.tipoRegistro === 'Espécimen de herbario/museo'}>Espécimen de herbario/museo</option>
+                            <option value="Fototrampeo" selected={reg.tipoRegistro === 'Fototrampeo'}>Fototrampeo</option>
+                            <option value="Monitoreo acústico" selected={reg.tipoRegistro === 'Monitoreo acústico'}>Monitoreo acústico</option>
+                          </select>
+                        </div>
+                        <div class="space-y-1 sm:col-span-2">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Fuente del Registro GPS</label>
+                          <input type="text" class="gps-fuente w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.fuente || ''} placeholder="Ej: INABIO / BioWeb / Monitoreo 2026" />
+                        </div>
+                        <div class="space-y-1 sm:col-span-4">
+                          <label class="block text-[10px] font-bold uppercase text-zinc-600">Observaciones de Campo</label>
+                          <input type="text" class="gps-detalles w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value={reg.detalles || ''} placeholder="Detalles de avistamiento, sustrato o comportamiento" />
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
           </div>
 
@@ -610,6 +920,85 @@ const bot = d.caracteristicasBotanicas || {};
       }
     });
 
+    // Gestión dinámica de puntos GPS en el editor
+    const gpsListContainer = document.getElementById('gpsListContainer')!;
+    const btnAddGps = document.getElementById('btnAddGps')!;
+
+    function renumberGpsCards() {
+      const cards = gpsListContainer.querySelectorAll('.gps-record-card');
+      cards.forEach((card, idx) => {
+        const title = card.querySelector('span');
+        if (title) title.textContent = `Registro GPS #${idx + 1}`;
+      });
+      const emptyMsg = document.getElementById('gpsEmptyMsg');
+      if (emptyMsg) {
+        emptyMsg.style.display = cards.length === 0 ? 'block' : 'none';
+      }
+    }
+
+    gpsListContainer.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.classList.contains('btn-remove-gps')) {
+        const card = target.closest('.gps-record-card');
+        if (card) {
+          card.remove();
+          renumberGpsCards();
+        }
+      }
+    });
+
+    btnAddGps.addEventListener('click', () => {
+      const emptyMsg = document.getElementById('gpsEmptyMsg');
+      if (emptyMsg) emptyMsg.style.display = 'none';
+
+      const altDefault = (document.getElementById('rangoAltitudinal') as HTMLInputElement)?.value.trim() || '1.400 m s.n.m.';
+      const count = gpsListContainer.querySelectorAll('.gps-record-card').length + 1;
+      const card = document.createElement('div');
+      card.className = 'gps-record-card bg-white border border-emerald-200 rounded-xl p-4 space-y-3 shadow-sm';
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-emerald-50 pb-2">
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800">Registro GPS #${count}</span>
+          <button type="button" class="btn-remove-gps text-[11px] font-bold text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 cursor-pointer">Eliminar</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-1 sm:col-span-2">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Localidad / Reserva</label>
+            <input type="text" class="gps-localidad w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" placeholder="Ej: Reserva Maquipucuna" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Latitud</label>
+            <input type="number" step="any" class="gps-lat w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" placeholder="0.1250" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Longitud</label>
+            <input type="number" step="any" class="gps-lng w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" placeholder="-78.6310" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Altitud</label>
+            <input type="text" class="gps-altitud w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" value="${altDefault.replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Tipo de Registro</label>
+            <select class="gps-tipo w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="Observación en campo" selected>Observación en campo</option>
+              <option value="Espécimen de herbario/museo">Espécimen de herbario/museo</option>
+              <option value="Fototrampeo">Fototrampeo</option>
+              <option value="Monitoreo acústico">Monitoreo acústico</option>
+            </select>
+          </div>
+          <div class="space-y-1 sm:col-span-2">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Fuente del Registro GPS</label>
+            <input type="text" class="gps-fuente w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" placeholder="Ej: INABIO / Monitoreo 2026" />
+          </div>
+          <div class="space-y-1 sm:col-span-4">
+            <label class="block text-[10px] font-bold uppercase text-zinc-600">Observaciones de Campo</label>
+            <input type="text" class="gps-detalles w-full bg-stone-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs" placeholder="Detalles de avistamiento, sustrato o comportamiento" />
+          </div>
+        </div>
+      `;
+      gpsListContainer.appendChild(card);
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       formAlert.classList.add('hidden');
@@ -629,6 +1018,45 @@ const bot = d.caracteristicasBotanicas || {};
         };
       }
 
+      const registrosPresencia: any[] = [];
+      gpsListContainer.querySelectorAll('.gps-record-card').forEach((card) => {
+        const lat = parseFloat((card.querySelector('.gps-lat') as HTMLInputElement)?.value || '');
+        const lng = parseFloat((card.querySelector('.gps-lng') as HTMLInputElement)?.value || '');
+        if (isNaN(lat) || isNaN(lng)) return;
+        const localidad = (card.querySelector('.gps-localidad') as HTMLInputElement)?.value.trim() || 'Registro en el Chocó Andino';
+        const altitud = (card.querySelector('.gps-altitud') as HTMLInputElement)?.value.trim() || '1.400 m s.n.m.';
+        const tipoRegistro = (card.querySelector('.gps-tipo') as HTMLSelectElement)?.value || 'Observación en campo';
+        const fuente = (card.querySelector('.gps-fuente') as HTMLInputElement)?.value.trim() || 'Registro de Campo';
+        const detalles = (card.querySelector('.gps-detalles') as HTMLInputElement)?.value.trim();
+        registrosPresencia.push({
+          localidad,
+          lat,
+          lng,
+          altitud,
+          tipoRegistro,
+          fuente,
+          detalles: detalles || undefined,
+        });
+      });
+
+      const centroLatVal = parseFloat((document.getElementById('distCentroLat') as HTMLInputElement)?.value || '');
+      const centroLngVal = parseFloat((document.getElementById('distCentroLng') as HTMLInputElement)?.value || '');
+      const zoomVal = parseInt((document.getElementById('distZoom') as HTMLInputElement)?.value || '10', 10);
+
+      const distribucionPotencial = {
+        disponible: true,
+        estadoValidacion: (document.getElementById('distEstadoValidacion') as HTMLSelectElement)?.value || 'en_evaluacion',
+        rangoOptimo: (document.getElementById('distRangoOptimo') as HTMLInputElement)?.value.trim(),
+        precipitacionAnual: (document.getElementById('distPrecipitacion') as HTMLInputElement)?.value.trim(),
+        temperaturaMedia: (document.getElementById('distTemperatura') as HTMLInputElement)?.value.trim(),
+        resumenDistribucion: (document.getElementById('distResumen') as HTMLInputElement)?.value.trim(),
+        explicacionHabitat: (document.getElementById('distExplicacionHabitat') as HTMLTextAreaElement)?.value.trim(),
+        centroMapa: [!isNaN(centroLatVal) ? centroLatVal : 0.065, !isNaN(centroLngVal) ? centroLngVal : -78.71],
+        zoomInicial: !isNaN(zoomVal) ? zoomVal : 10,
+        registrosPresencia,
+        recalcularZonas: (document.getElementById('distRecalcularZonas') as HTMLInputElement)?.checked || false,
+      };
+
       const payload = {
         nombre: (document.getElementById('nombre') as HTMLInputElement).value.trim(),
         nombreCientifico: (document.getElementById('nombreCientifico') as HTMLInputElement).value.trim(),
@@ -636,6 +1064,14 @@ const bot = d.caracteristicasBotanicas || {};
         estadoConservacion: (document.getElementById('estadoConservacion') as HTMLInputElement).value.trim(),
         rangoAltitudinal: (document.getElementById('rangoAltitudinal') as HTMLInputElement)?.value.trim(),
         tamanoPeso: (document.getElementById('tamanoPeso') as HTMLInputElement)?.value.trim(),
+        clasificacion: {
+          reino: (document.getElementById('taxReino') as HTMLInputElement)?.value.trim() || (cat === 'Flora' ? 'Plantae' : 'Animalia'),
+          filo: (document.getElementById('taxFilo') as HTMLInputElement)?.value.trim() || (cat === 'Flora' ? 'Tracheophyta' : cat === 'Insectos' ? 'Arthropoda' : 'Chordata'),
+          clase: (document.getElementById('taxClase') as HTMLInputElement)?.value.trim() || '',
+          orden: (document.getElementById('taxOrden') as HTMLInputElement)?.value.trim() || '',
+          familia: (document.getElementById('taxFamilia') as HTMLInputElement)?.value.trim() || '',
+          genero: (document.getElementById('taxGenero') as HTMLInputElement)?.value.trim() || '',
+        },
         imagen: imagenFinalInput.value.trim(),
         altImagen: (document.getElementById('altImagen') as HTMLInputElement)?.value.trim(),
         descripcion: (document.getElementById('descripcion') as HTMLTextAreaElement).value.trim(),
@@ -651,6 +1087,7 @@ const bot = d.caracteristicasBotanicas || {};
         amenazasPrincipales: (document.getElementById('amenazasPrincipales') as HTMLTextAreaElement)?.value.trim(),
         medidasProteccion: (document.getElementById('medidasProteccion') as HTMLTextAreaElement)?.value.trim(),
         caracteristicasBotanicas,
+        distribucionPotencial,
       };
 
       try {

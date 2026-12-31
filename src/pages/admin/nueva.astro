@@ -163,6 +163,100 @@ if (!user) {
               </div>
 
             </div>
+
+            {/* Subsección: Clasificación Taxonómica */}
+            <div class="bg-stone-50/80 border border-emerald-200/80 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-2">
+                <span class="text-xs font-black uppercase tracking-wider text-[var(--cho-forest,#1e4d36)]">
+                  Clasificación Taxonómica
+                </span>
+                <span class="text-[11px] text-zinc-500">
+                  Se mostrará en el cuadro taxonómico de la ficha pública (junto al Nombre Científico).
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                  <label for="taxReino" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Reino
+                  </label>
+                  <input
+                    type="text"
+                    id="taxReino"
+                    name="taxReino"
+                    value="Animalia"
+                    placeholder="Ej: Animalia / Plantae"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxFilo" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Filo o División
+                  </label>
+                  <input
+                    type="text"
+                    id="taxFilo"
+                    name="taxFilo"
+                    value="Chordata"
+                    placeholder="Ej: Chordata / Tracheophyta / Arthropoda"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxClase" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Clase
+                  </label>
+                  <input
+                    type="text"
+                    id="taxClase"
+                    name="taxClase"
+                    placeholder="Ej: Aves / Mammalia / Magnoliopsida"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxOrden" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Orden
+                  </label>
+                  <input
+                    type="text"
+                    id="taxOrden"
+                    name="taxOrden"
+                    placeholder="Ej: Passeriformes / Apodiformes"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxFamilia" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Familia
+                  </label>
+                  <input
+                    type="text"
+                    id="taxFamilia"
+                    name="taxFamilia"
+                    placeholder="Ej: Cotingidae / Trochilidae"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label for="taxGenero" class="block text-[11px] font-bold uppercase text-zinc-700">
+                    Género
+                  </label>
+                  <input
+                    type="text"
+                    id="taxGenero"
+                    name="taxGenero"
+                    placeholder="Ej: Rupicola / Ensifera"
+                    class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs sm:text-sm italic focus:outline-none focus:border-emerald-500 transition-all"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* SECCIÓN 2: FOTOGRAFÍA ESPECÍFICA */}
@@ -784,6 +878,27 @@ if (!user) {
         };
       }
 
+      const catSelect = document.getElementById('categoria') as HTMLSelectElement;
+      const taxReinoInput = document.getElementById('taxReino') as HTMLInputElement;
+      const taxFiloInput = document.getElementById('taxFilo') as HTMLInputElement;
+      if (catSelect && taxReinoInput && taxFiloInput) {
+        catSelect.addEventListener('change', () => {
+          const v = catSelect.value;
+          const r = taxReinoInput.value.trim();
+          const f = taxFiloInput.value.trim();
+          if (v === 'Flora') {
+            if (!r || r === 'Animalia') taxReinoInput.value = 'Plantae';
+            if (!f || f === 'Chordata' || f === 'Arthropoda') taxFiloInput.value = 'Tracheophyta';
+          } else if (v === 'Insectos') {
+            if (!r || r === 'Plantae') taxReinoInput.value = 'Animalia';
+            if (!f || f === 'Chordata' || f === 'Tracheophyta') taxFiloInput.value = 'Arthropoda';
+          } else {
+            if (!r || r === 'Plantae') taxReinoInput.value = 'Animalia';
+            if (!f || f === 'Tracheophyta' || f === 'Arthropoda') taxFiloInput.value = 'Chordata';
+          }
+        });
+      }
+
       const payload = {
         nombre: (document.getElementById('nombre') as HTMLInputElement).value.trim(),
         nombreCientifico: (document.getElementById('nombreCientifico') as HTMLInputElement).value.trim(),
@@ -791,6 +906,14 @@ if (!user) {
         estadoConservacion: (document.getElementById('estadoConservacion') as HTMLInputElement).value.trim(),
         rangoAltitudinal: (document.getElementById('rangoAltitudinal') as HTMLInputElement)?.value.trim(),
         tamanoPeso: (document.getElementById('tamanoPeso') as HTMLInputElement)?.value.trim(),
+        clasificacion: {
+          reino: (document.getElementById('taxReino') as HTMLInputElement)?.value.trim() || (cat === 'Flora' ? 'Plantae' : 'Animalia'),
+          filo: (document.getElementById('taxFilo') as HTMLInputElement)?.value.trim() || (cat === 'Flora' ? 'Tracheophyta' : cat === 'Insectos' ? 'Arthropoda' : 'Chordata'),
+          clase: (document.getElementById('taxClase') as HTMLInputElement)?.value.trim() || '',
+          orden: (document.getElementById('taxOrden') as HTMLInputElement)?.value.trim() || '',
+          familia: (document.getElementById('taxFamilia') as HTMLInputElement)?.value.trim() || '',
+          genero: (document.getElementById('taxGenero') as HTMLInputElement)?.value.trim() || '',
+        },
         imagen,
         altImagen: (document.getElementById('altImagen') as HTMLInputElement)?.value.trim(),
         descripcion: (document.getElementById('descripcion') as HTMLTextAreaElement).value.trim(),
@@ -814,7 +937,7 @@ if (!user) {
           const lng = parseFloat((document.getElementById('gpsLng') as HTMLInputElement)?.value || '');
           const fuente = (document.getElementById('gpsFuente') as HTMLInputElement)?.value.trim();
           const detalles = (document.getElementById('gpsDetalles') as HTMLInputElement)?.value.trim();
-          if (loc && !isNaN(lat) && !isNaN(lng)) {
+          if (!isNaN(lat) && !isNaN(lng)) {
             return {
               disponible: true,
               estadoValidacion: 'en_evaluacion',
@@ -822,7 +945,7 @@ if (!user) {
               zoomInicial: 11,
               registrosPresencia: [
                 {
-                  localidad: loc,
+                  localidad: loc || 'Punto de presencia en el Chocó Andino',
                   lat,
                   lng,
                   altitud: (document.getElementById('rangoAltitudinal') as HTMLInputElement)?.value.trim() || '1.400 m s.n.m.',

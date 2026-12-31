@@ -1,6 +1,10 @@
 import { getDb, hasDb } from './connection';
 import { especies as especiesIniciales, type Especie, type EspecieData } from '../data/especies';
-import { getDistribucionPorSlug, type DistribucionPotencialData } from '../data/distribucionPotencial';
+import {
+  getDistribucionPorSlug,
+  regenerarDistribucionConZonas,
+  type DistribucionPotencialData,
+} from '../data/distribucionPotencial';
 
 export interface SpeciesInput {
   id?: string;
@@ -98,14 +102,19 @@ export function rowToEspecie(row: any): Especie {
       undefined
     );
   }
+  const geoInput = {
+    nombre: row.nombre,
+    nombreCientifico: row.nombre_cientifico,
+    categoria: row.categoria,
+    rangoAltitudinal: row.rango_altitudinal,
+    habitat: row.habitat,
+    distribucionGeografica: row.distribucion_geografica,
+  };
   if (!distribucionPotencial) {
-    distribucionPotencial = getDistribucionPorSlug(row.slug || row.id, {
-      nombre: row.nombre,
-      nombreCientifico: row.nombre_cientifico,
-      categoria: row.categoria,
-      rangoAltitudinal: row.rango_altitudinal,
-      habitat: row.habitat,
-    });
+    distribucionPotencial = getDistribucionPorSlug(row.slug || row.id, geoInput);
+  } else if (!Array.isArray(distribucionPotencial.zonas) || distribucionPotencial.zonas.length === 0) {
+    // Repara registros guardados sin zonas conservando sus puntos GPS y centroMapa
+    distribucionPotencial = regenerarDistribucionConZonas(distribucionPotencial, geoInput, true);
   }
 
   const data: EspecieData & {
@@ -248,18 +257,36 @@ export async function getSpeciesBySlug(slug: string): Promise<Especie | null> {
   // Búsqueda en catálogo base estático
   const match = especiesIniciales.find((e) => e.id === slug);
   if (!match) return null;
+  const geoInput = {
+    nombre: match.data.nombre,
+    nombreCientifico: match.data.nombreCientifico,
+    categoria: match.data.categoria,
+    rangoAltitudinal: match.data.rangoAltitudinal,
+    habitat: match.data.habitat,
+    distribucionGeografica: match.data.distribucionGeografica,
+  };
   if (!match.data.distribucionPotencial) {
     return {
       ...match,
       data: {
         ...match.data,
-        distribucionPotencial: getDistribucionPorSlug(match.id, {
-          nombre: match.data.nombre,
-          nombreCientifico: match.data.nombreCientifico,
-          categoria: match.data.categoria,
-          rangoAltitudinal: match.data.rangoAltitudinal,
-          habitat: match.data.habitat,
-        }),
+        distribucionPotencial: getDistribucionPorSlug(match.id, geoInput),
+      },
+    };
+  }
+  if (
+    !Array.isArray(match.data.distribucionPotencial.zonas) ||
+    match.data.distribucionPotencial.zonas.length === 0
+  ) {
+    return {
+      ...match,
+      data: {
+        ...match.data,
+        distribucionPotencial: regenerarDistribucionConZonas(
+          match.data.distribucionPotencial,
+          geoInput,
+          true
+        ),
       },
     };
   }
@@ -354,6 +381,18 @@ export async function createSpecies(input: SpeciesInput): Promise<Especie> {
   }
 
   const estadoTono = input.estadoTono || determineEstadoTono(input.estadoConservacion);
+  const distribucionFinal = regenerarDistribucionConZonas(
+    input.distribucionPotencial,
+    {
+      nombre: input.nombre.trim(),
+      nombreCientifico: input.nombreCientifico.trim(),
+      categoria: input.categoria,
+      rangoAltitudinal: input.rangoAltitudinal?.trim(),
+      habitat: input.habitat.trim(),
+      distribucionGeografica: input.distribucionGeografica?.trim(),
+    },
+    true
+  );
 
   await sql`
     INSERT INTO especies (
@@ -396,7 +435,7 @@ export async function createSpecies(input: SpeciesInput): Promise<Especie> {
       ${input.relacionOrganismos?.trim() ?? null},
       ${JSON.stringify(input.datosCuriosos || [])},
       ${JSON.stringify(input.fuentes || [])},
-      ${input.distribucionPotencial ? JSON.stringify(input.distribucionPotencial) : null}
+      ${JSON.stringify(distribucionFinal)}
     )
   `;
 
@@ -443,7 +482,38 @@ export async function updateSpecies(
   const relacionOrganismos       = input.relacionOrganismos       !== undefined ? input.relacionOrganismos.trim()       : d.relacionOrganismos;
   const datosCuriosos            = input.datosCuriosos            !== undefined ? input.datosCuriosos                   : d.datosCuriosos;
   const fuentes                  = input.fuentes                  !== undefined ? input.fuentes                         : d.fuentes;
-  const distribucionPotencial    = input.distribucionPotencial    !== undefined ? input.distribucionPotencial           : (d as any).distribucionPotencial;
+
+  const ecoChanged =
+    (input.rangoAltitudinal !== undefined && input.rangoAltitudinal.trim() !== (d.rangoAltitudinal || '').trim()) ||
+    (input.habitat !== undefined && input.habitat.trim() !== (d.habitat || '').trim()) ||
+    (input.distribucionGeografica !== undefined && input.distribucionGeografica.trim() !== (d.distribucionGeografica || '').trim());
+
+  const incomingDist = input.distribucionPotencial as (Partial<DistribucionPotencialData> & { recalcularZonas?: boolean }) | undefined;
+  const baseDist = incomingDist !== undefined
+    ? { ...(d.distribucionPotencial || {}), ...incomingDist }
+    : (d.distribucionPotencial as Partial<DistribucionPotencialData> | undefined);
+
+  const forceRecalc =
+    incomingDist?.recalcularZonas === true ||
+    ecoChanged ||
+    !baseDist?.zonas ||
+    baseDist.zonas.length === 0;
+
+  const distribucionPotencial = regenerarDistribucionConZonas(
+    baseDist,
+    {
+      nombre,
+      nombreCientifico,
+      categoria,
+      rangoAltitudinal,
+      rangoOptimo: baseDist?.rangoOptimo,
+      habitat,
+      distribucionGeografica,
+      comportamientoHabitos,
+      condicionesCrecimiento,
+    },
+    forceRecalc
+  );
 
   await sql`
     UPDATE especies SET
@@ -468,7 +538,7 @@ export async function updateSpecies(
       reproduccion_ciclo       = ${reproduccionCiclo},
       funcion_ecologica        = ${funcionEcologica},
       importancia_choco_andino = ${importanciaChocoAndino},
-      amenazasPrincipales     = ${amenazasPrincipales},
+      amenazas_principales     = ${amenazasPrincipales},
       medidas_proteccion       = ${medidasProteccion},
       familia_botanica         = ${familiaBotanica ?? null},
       caracteristicas_botanicas = ${caracteristicasBotanicas ? JSON.stringify(caracteristicasBotanicas) : null},
@@ -476,7 +546,7 @@ export async function updateSpecies(
       relacion_organismos      = ${relacionOrganismos ?? null},
       datos_curiosos           = ${JSON.stringify(datosCuriosos)},
       fuentes                  = ${JSON.stringify(fuentes)},
-      distribucion_potencial   = ${distribucionPotencial ? JSON.stringify(distribucionPotencial) : null},
+      distribucion_potencial   = ${JSON.stringify(distribucionPotencial)},
       updated_at               = NOW()
     WHERE slug = ${current.id} OR id = ${current.id}
   `;
